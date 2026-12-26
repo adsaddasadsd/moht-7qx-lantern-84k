@@ -1,1 +1,1 @@
-# thailand-1946-game
+# notes
