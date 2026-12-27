@@ -295,9 +295,12 @@ window.LD=(()=>{const F=window.fetch.bind(window),M={"img/adm2.bin":[651254,"580
  const $=i=>document.getElementById(i);L.say=(t,f)=>{const a=$("ldt"),b=$("ldb");if(a&&a.textContent!==t)a.textContent=t;if(b&&f!=null)b.style.transform=`scaleX(${Math.max(.02,Math.min(1,f)).toFixed(3)})`;};
  L.up=()=>{if(L.st)return;const[h,t]=L.sum(L.need);L.say(`กำลังเปิดแผนที่ ${(h/1e6).toFixed(0)} จาก ${(t/1e6).toFixed(0)} MB`,.35*h/t);};
  L.fail=()=>{L.st=1;L.say("โหลดตัวเกมไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดลองใหม่");const b=$("ldg");if(b){b.textContent="ลองใหม่";b.disabled=false;b.onclick=()=>location.reload();}};
+ /* ตัวเกมพังตอนเปิด: บอกผู้เล่นและให้คัดลอกเซฟเก็บได้ ไม่ปล่อยให้แถบค้าง */
+ L.bug=e=>{if(L.st===2)return;L.st=2;L.say("เปิดเซฟนี้ไม่สำเร็จ เซฟยังอยู่ครบ ลองใหม่ได้ ถ้ายังไม่ได้ให้ส่งข้อความนี้มา: "+String(e&&e.message||e).slice(0,90));const b=$("ldg");if(b){b.textContent="ลองใหม่";b.disabled=false;b.onclick=()=>location.reload();}};
+ addEventListener("error",e=>{if(!L.st&&e.message)L.bug(e.error||e.message);});
  return L;})();
 </script>
-<script src="game.js?v=8d5a9f35e3" defer onerror="LD.fail()"></script>
+<script src="game.js?v=9570e0e32b" defer onerror="LD.fail()"></script>
 <div id="app">
   <header id="hud"></header>
   <main id="main"></main>

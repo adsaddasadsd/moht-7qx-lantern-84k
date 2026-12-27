@@ -3035,7 +3035,7 @@ function report(R){
 const NS="http://www.w3.org/2000/svg",VB0={x:0,y:0,w:560,h:1025};let vb={...VB0},cent={},pathEl={},BB={},PRJ=null,Z={},raf=0,wEl=[],WBB=[],ACT={};
 const RVB={all:VB0,N:{x:60,y:0,w:330,h:420},NE:{x:250,y:180,w:310,h:330},C:{x:140,y:330,w:200,h:220},E:{x:230,y:420,w:190,h:190},S:{x:60,y:560,w:330,h:465},asia:{x:-1700,y:-1400,w:3900,h:3300},world:{x:-18700,y:-5200,w:24300,h:11000}};
 const merc=f=>Math.log(Math.tan(Math.PI/4+f*Math.PI/360));
-function xy(lat,lon){return[PRJ.x0+(lon-97.3436)/(105.637-97.3436)*(PRJ.x1-PRJ.x0),PRJ.y0+(merc(20.465)-merc(lat))/(merc(20.465)-merc(5.6128))*(PRJ.y1-PRJ.y0)];}
+var PRJ_=()=>PRJ;const PRJ0={x0:.25840428471565247,y0:.29255032539367676,x1:559.318359375,y1:1024.2626953125};function xy(lat,lon){const PRJ=PRJ_()||PRJ0;return[PRJ.x0+(lon-97.3436)/(105.637-97.3436)*(PRJ.x1-PRJ.x0),PRJ.y0+(merc(20.465)-merc(lat))/(merc(20.465)-merc(5.6128))*(PRJ.y1-PRJ.y0)];}
 let cvb=null,cT=0;
 function setVB(v,live){const w=clamp(v.w,window.z3Mn?z3Mn():.8,23600),h=w*(v.h/v.w);vb={x:v.x,y:clamp(v.y,-5800,6400),w,h};const m=$("#map");if(!m)return;
   if(live&&cvb&&document.body.classList.contains("m3r")){document.body.classList.add("panning");clearTimeout(cT);cT=setTimeout(z3Cv,160);return;}
@@ -28875,7 +28875,7 @@ z3Draw=(o=>(...a)=>ldzWa()?undefined:o(...a))(z3Draw);
 if(!load())newGame();
 function bootFix(){S.cr=S.cr||[];S.nf=S.nf||{};S.riv=S.riv||Object.fromEntries(Object.keys(RIV).map(c=>[c,RIV[c][1]]));S.lost=S.lost||[];if(S.old==null)S.old=14.8;S.px=S.px||{};S.ipo=S.ipo||{};S.nfq=S.nfq||{};S.space=S.space||0;S.host=S.host||{};S.back=S.back||0;if(!S.vt||S.vt.length!==VTN.length)S.vt=VT0.slice();S.abr=S.abr||{};S.abx=S.abx||[];if(S.sxm==null||S.sxm>SXT.length){const t0=sexTot(calc());S.sxm=SXT.filter(t=>t<=t0).length;}if(!S.uj){S.uj=1;for(const u of allUni()){const x=S.uni[u[0]];if(x.score<12&&x.score===x.pub){x.score=x.pub=Math.max(3,x.score+(seedRnd("j"+u[0])()-.75)*3);}}}if(Array.isArray(S.abr)||Object.values(S.abr).some(v=>typeof v!=="number"||!EMB[v]))S.abr={};for(const id in S.prov)S.prov[id].b=S.prov[id].b.filter(s=>s.k!=="b"||BLD[s.id]);S.oly=S.oly||{};if(S.pol.sexind&&!S.pol.sexzone)delete S.pol.sexind;delete S.pol.canna;delete S.pol.recanna;}
 bootFix();
-uniCount();render();
+uniCount();try{render();}catch(e){console.error(e);try{if(!PRJ){tab="map";buildMap();}render();}catch(x){console.error(x);window.LD&&LD.bug&&LD.bug(x);}}
 if(S.q===0&&!S.last)brief();
 
 
