@@ -16492,7 +16492,7 @@ function scTn(R){const s=scS(),y=yN(),rf=scRef(y);/* ปีที่ประเ
 eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{scTn(R);}catch(e){console.error(e);}})(eraEvents);
 /* ===== หน้าโรงเรียน ===== */
 const scMv=(l,id,r)=>{const s=S.scl,p=s.v&&s.v[l+id];if(!p)return r<=50&&Object.keys(s.v||{}).length?' <span class="up">▲</span>':"";const d=p-r;return d?` <span class="${d>0?"up":"down"}">${d>0?"▲":"▼"}${Math.abs(d)}</span>`:"";},
-scYr=o=>o.id[0]==="c"?(S.scl.x[o.id]?"คุณสั่งเปิดก่อนของจริง":o.y?`ตั้ง ค.ศ. ${o.y}`:"มีก่อน ค.ศ. 1946"):o.q!=null?`สร้าง ค.ศ. ${Math.floor(1946+o.q/4)}`:"",
+scYr=o=>o.id[0]==="c"?(S.scl.x[o.id]?"คุณสั่งเปิดก่อนของจริง":o.y?`ตั้ง ค.ศ. ${o.y}`:"เปิดมาก่อนปี 2027"):o.q!=null?`สร้าง ค.ศ. ${Math.floor(1946+o.q/4)}`:"",
 scRow=(x,l,i)=>{const o=x[0],r=scR().R[l][o.id],g=S.scl.g[o.id]||0,og=S.scl.og[o.id];return nwR(`<span class="num" style="display:inline-block;min-width:2.2em">${r}</span><b>${o.n}</b>${scMv(l,o.id,r)}<p>${[PV[o.pv][0],scYr(o),`เด่น${SCJ[o.j]||"รอบด้าน"}`,S.scl.t[o.id]?`แชมป์ ${S.scl.t[o.id]} ครั้ง`:"",og&&og[0]?`ทองโอลิมปิก ${og[0]}`:""].filter(Boolean).join(" · ")}</p>`,`<span class="num">${f1(x[1])}</span> ${nwB("sclz",o.id,"ดูที่ตั้ง")} ${g>=5?nwT("เต็ม","on"):nwB("sclg",o.id,`พัฒนา ${bt(scGc(g))}`)}`,i);},
 SCRG={C:"กลาง",N:"เหนือ",NE:"อีสาน",E:"ตะวันออก",W:"ตะวันตก",S:"ใต้"},SCMD=["","ทองแดง","เงิน","ทอง"],SCCO=["#eef3e2","#d3e4b4","#a6cc82","#69a85c","#357d49","#174f36"],scCo2=v=>SCCO[clamp(Math.floor(v*6),0,5)],
 scIm=i=>tnkI("scl_ev_"+i,"sch_ev_"+[0,1,2,3,4,3][i]);
