@@ -1168,7 +1168,7 @@ function sys2Calc(e){s2i();const w=S.step.wage||0;
  e.aidg=Object.values(S.aid).reduce((a,b)=>a+b,0)*.0004;e.g+=e.aidg;}
 const MET2=[["nma","โคราช"],["kkn","ขอนแก่น"],["ska","หาดใหญ่"],["cmi","เชียงใหม่"],["udn","อุดรธานี"],["cbi","ชลบุรี–พัทยา"],["pkt","ภูเก็ต"],["plk","พิษณุโลก"]];
 function sys2Turn(R,e){s2i();S.met2=S.met2||{};for(const[id,n]of MET2){if(S.met2[id])continue;const r=railLvl(id);if(tierOf(id)>=4&&(r.l>=1||r.m)&&S.prov[id].b.filter(b=>!b.left).length>=6){S.met2[id]=S.q;S.perm+=.05;S.soft=Math.min(100,(S.soft||0)+1);R.news.push(`${n}ก้าวขึ้นเป็นมหานครรองของประเทศ คนรุ่นใหม่ไม่ต้องย้ายเข้ากรุงเทพฯ อีกต่อไป`);S.log.push({q:S.q,t:n+"กลายเป็นมหานครรอง",k:"g"});}}
- const fv=S.fxv;{const K=bhK(),b=S.fxv*K;S.fxv=clamp(b+(33-b)*.08+(Math.random()-.5)*1.2-(e.growth-3)*.15+(S.oil-80)*.01+(e.debt>70?.4:0),26,45)/K;}
+ const fv=S.fxv;{const K=bhK(),b=S.fxv*K;S.fxv=clamp(b+(33+lkA("bht")-b)*.08+(Math.random()-.5)*1.2-(e.growth-3)*.15+(S.oil-80)*.01+(e.debt>70?.4:0),26,45)/K;}
  const d=S.fxv-fv;if(Math.abs(d)>1)R.news.push(d>0?`เงินบาทอ่อนค่าลงแตะ ${f1(S.fxv)} บาทต่อดอลลาร์ ผู้ส่งออกและโรงแรมยิ้ม แต่ของนำเข้าแพงขึ้น`:`เงินบาทแข็งค่าขึ้นเป็น ${f1(S.fxv)} บาทต่อดอลลาร์ ผู้ส่งออกบ่นขายของยาก`);
  const w=S.step.wage||0;
  S.gini=clamp(S.gini-(w-1)*.08-(S.pol.welfare?.1:0)-((e.edu||50)-55)*.004+(e.growth>5?.05:0)+(Math.random()-.5)*.1,25,55);
@@ -4019,6 +4019,7 @@ function tWorld(){
   else if(wTab==="rnw")h=rnwView();
   else if(wTab==="swg")h=swgView();
   else if(wTab==="kcr")h=kcrView();
+  else if(wTab==="lkx")h=lkView();
   else if(wTab==="zqbx")h=zqbView();
   else if(wTab==="wir")h=wirView();
   else if(wTab==="ife")h=ifeView();
@@ -4033,7 +4034,7 @@ function tWorld(){
   else h=`<div class="card"><h3>เป้าหมาย</h3>${goals().map(([n,ok])=>`<div class="goal ${ok?"ok":""}"><i>${ok?"✓":""}</i><span>${n}${S.won[n]?` <span class="mut">(${dateTxt(S.won[n])})</span>`:""}</span></div>`).join("")}</div>
   <button class="btn" data-act="svx">ย้ายเซฟไปเล่นที่อื่น</button><button class="btn" data-act="svxi">วางรหัสเซฟ</button><button class="btn" data-act="reset">ล้างเซฟและเริ่มเกมใหม่</button>
   <p class="note">ชื่อบริษัท มหาวิทยาลัย สถานที่ และงานอีเวนต์เป็นของจริง แต่การตัดสินใจลงทุน เงื่อนไข ท่าทีของประเทศต่าง ๆ และตัวเลขผลกระทบเป็นการจำลองของเกม <button class="btn sm" data-act="srcs">ที่มาของตัวเลข</button></p>`;
-  if(window.vwC)h=vwC(wTab)+h;if(window.FNH===1){window.FNH=h;return;}$("#main").innerHTML=`<div class="pad">${wNav()}${pxT(wTab)}${h}</div>`;
+  if(window.vwC)h=vwC(wTab)+h;if(window.lkC)h+=lkC(wTab);if(window.FNH===1){window.FNH=h;return;}$("#main").innerHTML=`<div class="pad">${wNav()}${pxT(wTab)}${h}</div>`;
 }
 function brief(){const e=calc();openSheet("สรุปสถานการณ์",`${S.q===0?pic("sc_01","ประเทศไทย 2027"):""}${decCards()}<div class="card"><table>
  <tr><td>GDP</td><td class="r num">$${f1(S.gdp)} พันล้าน (อันดับ ${gdpRank()})</td></tr><tr><td>GDP ต่อหัว</td><td class="r num">$${f0(pcv())} (อันดับ ${pcRank()})</td></tr>
@@ -4313,7 +4314,7 @@ function eraOrg(R,y){for(const id in PV){const p=S.prov[id],mx=y<1960?6:y<1980?1
  const rs=[...new Set(R.lines.filter(l=>/เปิดใช้งาน เขื่อน/.test(l)))];if(rs.length)WTRST=1;}
 let WTRST=0;
 function eraEcon(R,e){const b=oB();S.oil=S.oil||b;S.oil=clamp(b+(S.oil-b)*.7+(Math.random()-.5)*b*.12,b*.6,b*1.7);S.infl=clamp((yN()<1949?9:yN()>1972&&yN()<1982?8:3)+(S.oil/b-1)*10+(Math.random()-.5)*2,-2,24);
- const w=S.step.wage||0;if(yN()>=1997.5){const rel=S.fxv/FXB(yN())*33;S.fxv=clamp(rel+(33-rel)*.1+(Math.random()-.5)*.8,28,40)/33*FXB(yN()+.25);}else S.fxv=FXB(yN()+.25);
+ const w=S.step.wage||0;if(yN()>=1997.5){const rel=S.fxv/FXB(yN())*33;S.fxv=clamp(rel+(33+lkA("bht")-rel)*.1+(Math.random()-.5)*.8,28,40)/33*FXB(yN()+.25);}else S.fxv=FXB(yN()+.25);
  S.gini=clamp(S.gini+(yN()<1992?.02:-.03)-(S.pol.landref?.03:0)-(w-1)*.02+(Math.random()-.5)*.1,25,55);if(S.pol.engEd)S.eng=Math.min(620,S.eng+1);S.soft=clamp(S.soft*.985+(S.pol.softpower?.8:.1),0,100);
  S.pisaH.push(394+(e.edu-EB("edu"))*1.5);if(S.pisaH.length>80)S.pisaH.shift();
  for(const c in S.aid)if(S.aid[c]>=1)S.cash+=S.aid[c]*.006;
@@ -9667,7 +9668,7 @@ nxC("mkx","ชื่อเสียงสินค้า",d=>{const c=MKC.find(c
  if(d.t==="b")return{t:"ห้างใหญ่ในอเมริกาอยากได้"+c[1]+"ไทย",x:"เขาสั่งล้านชิ้น ขอแค่ลอกป้าย ทำในไทย ออกแล้วแปะป้ายเขาแทน",o:[["ยอม เอาเงินก่อน",{m:.008},()=>{x.r=clamp(x.r-3,3,100);}],["ขายแต่ต้องมีชื่อไทย",{m:.002},()=>{x.r=clamp(x.r+4,3,100);}],["ไม่ขาย ทำแบรนด์เอง",{c:.003},()=>{x.r=clamp(x.r+6,3,100);x.q+=2;}]]};
  if(d.t==="f")return{t:"มีคนปลอม"+c[1]+"ไทย",x:"ของปลอมติดธงชาติไทยผืนใหญ่กว่าของจริง",o:[["ฟ้องทุกประเทศที่ขาย",{c:.002},()=>{x.r=clamp(x.r+2,3,100);}],["ทำตราที่ปลอมไม่ได้",{c:.003},()=>{x.r=clamp(x.r+4,3,100);}],["ถือว่าเราดังแล้ว",{ap:.2},()=>{x.r=clamp(x.r-4,3,100);}]]};
  return{t:c[1]+"ไทยมีปัญหา",x:`${c[5]} ลูกค้าในสามประเทศถ่ายรูปไว้แล้ว`,o:[["เรียกคืนทั้งหมด เปลี่ยนให้ใหม่",{c:.005},()=>{x.r=clamp(x.r+3,3,100);x.q=clamp(x.q+5,3,100);s.rc++;}],["เปลี่ยนให้เฉพาะคนที่ร้องเรียน",{c:.001},()=>{x.r=clamp(x.r-4,3,100);}],["บอกว่าไม่มีอะไร",{},()=>{s.hd.push([d.c,S.q+Math.floor(rn(3,10))]);}]]};});
-function mkTurn(R){const s=mkS(),y=yN();for(const c of mkL()){const x=s.c[c[0]];if(x.r0==null)x.r0=x.r;const cap=[38,mkBs(y)+14,100][x.s]+MKT[s.ts][2]*12;let d=MKSt[x.s][1]*.26+MKT[s.ts][2]*.3+(S.pol.upskill?.04:0);if(x.q>cap)d=Math.min(d,(cap-x.q)*.05);if(x.s===1)d=(Math.max(mkBs(y)+2,x.q)-x.q)*.06+.04+MKT[s.ts][2]*.3*(x.q<cap?1:0);x.q=clamp(x.q+d+rn(-.25,.25),4,100);
+function mkTurn(R){const s=mkS(),y=yN();for(const c of mkL()){const x=s.c[c[0]];if(x.r0==null)x.r0=x.r;const cap=[38,mkBs(y)+14,100][x.s]+MKT[s.ts][2]*12;let d=MKSt[x.s][1]*.26+MKT[s.ts][2]*.3+(S.pol.upskill?.04:0);if(x.q>cap)d=Math.min(d,(cap-x.q)*.05);if(x.s===1)d=(Math.max(mkBs(y)+2,x.q)-x.q)*.06+.04+MKT[s.ts][2]*.3*(x.q<cap?1:0);x.q=clamp(x.q+d+lkA("mkx")+rn(-.25,.25),4,100);
   /* ชื่อเสียงตามคุณภาพช้ากว่าราวสามปี ตอนลงเร็วกว่าตอนขึ้น */
   const o=x.r;x.r=clamp(x.r+(x.q-x.r)*(x.q>x.r?.055:.1)+(s.ad>S.q?.2:0)+(s.lb&&x.q>40?.05:0),3,100);for(const[t,n]of MKR)if(t>0&&o<t&&x.r>=t&&(x.bt||0)<t){x.bt=t;const m=`${c[1]}ไทยขึ้นชั้น: ${n}`;R.inv.push(m);S.log.push({q:S.q,t:m,k:"g"});}}
  for(const h of s.hd.filter(h=>h[1]<=S.q))if(Math.random()<.6&&s.c[h[0]])dkAdd("mkx",{t:"x",c:h[0]},2);s.hd=s.hd.filter(h=>h[1]>S.q);
@@ -10129,7 +10130,7 @@ tRail=(o=>()=>{o();if(railTy!=="m"&&railTy!=="h")return;const c=document.querySe
 RAIL.sort((a,b)=>{const p=rwK(a),q=rwK(b);return p&&q&&a.ty===b.ty?RWL[p][0]-RWL[q][0]:0;});
 /* ===== ประชากร ถนนปลอดภัย และบริการทางเพศ: ตัวเลือกของรัฐ ===== */
 /* ตัวเลือก: [ชื่อ, คำอธิบาย, {c: ส่วนของรายได้รัฐต่อปี, g: โตต่อปี, ap: ความชอบตอนเปลี่ยน, ...}] */
-const pgC=(P,s)=>Object.keys(P).reduce((a,k)=>a+(P[k].pv?0:P[k][1][s.p[k]][2].c||0),0),pgS=(P,p,f)=>Object.keys(P).reduce((a,k)=>a+(P[k][1][p[k]][2][f]||0),0),
+const pgC=(P,s)=>Object.keys(P).reduce((a,k)=>a+(P[k].pv?0:P[k][1][s.p[k]][2].c||0),0),pgS=(P,p,f)=>Object.keys(P).reduce((a,k)=>a+(P[k][1][p[k]][2][f]||0),window.lkB?window.lkB(P,p,f):0),
 pgV=(P,s,act,rec,fc,I,skip)=>Object.keys(P).map(k=>skip&&skip(k)?"":P[k].pv?ceoPv(P,s,k,fc):(R=>`<div class="card"><h3>${P[k][0]}</h3>${P[k][1].map((o,i)=>nwR(`<b>${o[0]}</b> ${nxRc(i===R)}<p>${o[1]}</p><p>${[fc(k,i),o[2].c?`${o[2].c<0?"ได้เงิน":"ใช้"} ${bt(Math.abs(o[2].c)*I)} ต่อปี`:""].filter(Boolean).join(" · ")}</p>`,s.p[k]===i?nwT("ใช้อยู่","on"):nwB(act,k+"|"+i,"เลือก"),i)).join("")}</div>`)(rec(k))).join(""),
 pgA=(A,s,act,I,done)=>`<div class="card">${Object.keys(A).map((k,i)=>{const a=A[k],c=s.cd[k]??-99;return nwR(`<b>${a[0]}</b><p>${a[2]}</p>`,done(k)?nwT("ทำแล้ว","on"):c>S.q?nwT(`ทำอีกได้ใน ${c-S.q} ไตรมาส`):nwB(act,k,bt(a[1]*I),S.cash<a[1]*I),i);}).join("")}</div>`,
 ceoPv=(P,s,k,fc)=>{const i=s.p[k]||0,o=P[k][1][i],z=S.ceo&&S.ceo.z[P[k][0]],w=P[k].pv;return`<div class="card"><h3>${P[k][0]}</h3>${nwR(`<b>${o[0]}</b><p>${o[1]}</p><p>${fc(k,i)||""}</p>${z?`<p>เปลี่ยนเมื่อ ${dateTxt(z.q)} เพราะ${z.w}</p>`:""}`,nwT("บริษัทเลือกเอง"),0)}</div>`;},
@@ -10211,7 +10212,7 @@ sk:["สงกรานต์และปีใหม่",[["ปล่อยต�
 RSA={hel:["แจกหมวกหนึ่งล้านใบ",.002,"คนใส่หมวกมากขึ้นทันที"],bus:["เปลี่ยนรถทัวร์เก่าทั้งหมด",.007,"รถสองชั้นไม่คว่ำอีก ทำได้ครั้งเดียว ลดคนตายถาวร 3%"],sch:["รถรับส่งนักเรียนที่ปลอดภัย",.004,"ไม่มีเด็กยืนห้อยท้าย ทำได้ครั้งเดียว ลดคนตายถาวร 2%"]},
 rsS=()=>S.rsx||(S.rsx={p:{hm:0,sp:0,dr:0,lc:0,rd:0,am:0,sk:0},r:{hm:1,sp:1,dr:1,lc:1,rd:1,am:1},z:{},one:{},tot:0,yr:0,cd:{},H:[],v:[],cq:S.q}),
 rsEn=()=>clamp(1-leak()/110,.6,1),rsTg=(k,i)=>{const r=RSP[k][1][i][2].r;return["sp","dr","lc","hm"].includes(k)?1-(1-r)*rsEn():r;},
-rsB=()=>ip(RSD,ip(RSV,pcv()))*ip(RSY,yN()),rsX=()=>avxDe()*(S.pol.roadsafe?.8:1)*(S.pol.walk?.94:1)*(S.pol.autodrive?.95:1)*(S.pol.av?.85:1)*(S.rsx.one.bus?.97:1)*(S.rsx.one.sch?.98:1)*(1-Math.min(.12,Object.values(S.rsx.z).reduce((a,b)=>a+b,0)*.006)),
+rsB=()=>ip(RSD,ip(RSV,pcv()))*ip(RSY,yN()),rsX=()=>lkF("rsx")*avxDe()*(S.pol.roadsafe?.8:1)*(S.pol.walk?.94:1)*(S.pol.autodrive?.95:1)*(S.pol.av?.85:1)*(S.rsx.one.bus?.97:1)*(S.rsx.one.sch?.98:1)*(1-Math.min(.12,Object.values(S.rsx.z).reduce((a,b)=>a+b,0)*.006)),
 rsF=(r,sk)=>{let a=0;for(const k in RSC)a+=RSC[k][1]*r[k];return a*(1+(RSP.sk[1][sk][2].k-1.5)*.12);},
 rsN=()=>rsB()*rsX()*rsF(rsS().r,S.rsx.p.sk)*(window.hmRd?hmRd():1),rsLt=(o={})=>{const s=rsS(),p={...s.p,...o},r={};for(const k in RSC)r[k]=rsTg(k,p[k]);return rsB()*rsX()*rsF(r,p.sk);},
 rsGr=()=>S.rsx?clamp((rsB()-rsN())*.006,0,.22)+pgS(RSP,S.rsx.p,"g"):0,
@@ -10279,7 +10280,7 @@ const SWEv=[
 ["นักเรียนกลางคืนรุ่นแรกเรียนจบ","สิบสองคนเปิดร้านทำผม สามคนเป็นบัญชี คนหนึ่งสอนวิชาต่อราคา",[["ขยายทุกภาค",{c:.001,ap:.6},()=>{S.swx.x=Math.min(.45,S.swx.x+.03);}],["ให้ใบประกาศ",{ap:.3}],["จ้างคนสุดท้ายไปเจรจาการค้า",{ap:.5,g:[.02,8]}]],0,"มีคนรอเรียนเยอะกว่าที่นั่ง",()=>S.swx&&S.swx.x>.03]];
 function swLs(i){const s=swIni();delete S.pol.sexw;delete S.pol.sexzone;if(i!==3)delete S.pol.sexind;s.lw=i;if(i===2)S.pol.sexw=1;if(i===3)S.pol.sexzone=1;const t="กฎหมายบริการทางเพศ: "+SWL[i][0];nwL(t);pgL(s,t);}
 pgE("swx","บริการทางเพศ",SWEv,()=>!!swIni());
-function swTurn(R){const s=swIni(),g=swTg(swLw(),s.p),y=yN();s.s+=(g.s-s.s)*.1;s.d+=(g.d-s.d)*.12;s.t+=(g.t-s.t)*.09;s.x=clamp(s.x*.985+(s.p.tx===1&&swLe(swLw())?.004:0),0,.45);if(s.kb&&s.kb<S.q)s.kb=0;
+function swTurn(R){const s=swIni(),g=swTg(swLw(),s.p),y=yN();s.s+=(g.s-s.s)*.1;s.d+=(g.d-s.d)*.12;s.t+=(g.t*frcX()-s.t)*.09;s.x=clamp(s.x*.985+(s.p.tx===1&&swLe(swLw())?.004:0),0,.45);if(s.kb&&s.kb<S.q)s.kb=0;
  if(s.s<30)nwAp(-.04);if(s.t<2)S.soft=Math.min(100,(S.soft||0)+.03);
  s.v.unshift([Math.round(swN()),+s.s.toFixed(1),+s.d.toFixed(1),+s.t.toFixed(2)]);s.v.length=Math.min(5,s.v.length);
  if(s.aq&&!s.kp&&swLw()===4&&S.q-s.aq>=3&&!dkHas("swx")){s.aq=0;swLs(0);R.news.push("ไม่มีคำสั่งจากรัฐบาล สภาจึงผ่านกฎหมายให้การขายบริการทางเพศผิดกฎหมาย");}
@@ -10288,7 +10289,7 @@ const swAd=()=>{const s=swIni(),L=[],l=swRl(),I=nwIn();if(l!==swLw())L.push([swS
  return L.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);};
 const swTi=()=>{const t=S.swx.t;return t<1.8?["ระดับ 1 ดีสุด","on"]:t<3.2?["ระดับ 2","" ]:t<5?["ระดับ 2 เฝ้าระวัง","uc"]:["ระดับ 3 แย่สุด","uc"];};
 function swView(){const s=swIni(),I=nwIn(),l=swLw(),g=swTg(l,s.p),v=s.v[4]||[],n=swN(),mo=swMo(),bb=g.b*(s.kb?.6:1),ti=swTi(),rl=swRl(),m=(t,a,b)=>`<tr><td>${t}</td><td class="r num">${a}${b||""}</td></tr>`;
- return`<div class="card"><table>${m("คนทำงานนี้ รวมทำเป็นครั้งคราว",f0(n)+" คน",v[0]!=null?pgD(n,v[0],1,0):"")}${m("เงินหมุนเวียนต่อปี","$"+(mo<1?f0(mo*1000)+"M":f1(mo)+"B"))}${m("จ่ายเป็นส่วย",f0(bb*100)+"% ของรายได้")}${m("ความปลอดภัย",f0(s.s)+" จาก 100",pgD(s.s,v[1],1))}${m("ติดโรคจากงาน",f0(s.d)+"%",pgD(s.d,v[2],1,-1))}${m("ถูกบังคับหรือถูกหลอกมา",f0(n*s.t/100)+" คน",v[3]!=null?pgD(n*s.t/100,v[0]*v[3]/100,1,-1):"")}${m("คนแถวบ้านบ่น",f0(g.n)+" จาก 100")}${m("ปราบค้ามนุษย์",nwT(ti[0],ti[1]))}${s.x>.005?m("เปลี่ยนไปทำงานอื่นได้",f0(s.x*100)+"%"):""}</table></div>
+ return`<div class="card"><table>${m("คนทำงานนี้ รวมทำเป็นครั้งคราว",f0(n)+" คน",v[0]!=null?pgD(n,v[0],1,0):"")}${m("เงินหมุนเวียนต่อปี","$"+(mo<1?f0(mo*1000)+"M":f1(mo)+"B"))}${m("จ่ายเป็นส่วย",f0(bb*100)+"% ของรายได้")}${m("ความปลอดภัย",f0(s.s)+" จาก 100",pgD(s.s,v[1],1))}${m("ติดโรคจากงาน",f0(s.d)+"%",pgD(s.d,v[2],1,-1))}${frcR()}${m("คนแถวบ้านบ่น",f0(g.n)+" จาก 100")}${m("ปราบค้ามนุษย์",nwT(ti[0],ti[1]))}${s.x>.005?m("เปลี่ยนไปทำงานอื่นได้",f0(s.x*100)+"%"):""}</table></div>
  <div class="card">${nwR("<b>งานกลางคืน</b><p>ทำงานที่ไหน เงินไปที่ใคร ย่านไหน และสิทธิของคนทำงาน</p>",nwB("wtab","nlx","ดู"),0)}</div>
  ${nxAd(swAd(),"กติกาตอนนี้ดีที่สุดในทางเลือกที่มี")}
  <h3 class="cat">กฎหมาย</h3><div class="card">${SWL.map((o,i)=>i===4&&l!==4?"":nwR(`<b>${o[0]}</b> ${nxRc(i===rl)}<p>${o[1]}</p><p>${i===l?"":swDf(i,s.p)}</p>`,i===l?nwT("ใช้อยู่","on"):nwB("swl",i,"เลือก"),i)).join("")}<p class="note" style="margin-bottom:0">ไม่ว่าเลือกแบบไหน คนอายุต่ำกว่า 20 และการบังคับผิดกฎหมายเสมอ</p></div>
@@ -13731,7 +13732,7 @@ fcnRv=()=>S.fcx?Math.max(0,S.fcx.v-25)*.00009+fcnN()*.00035-(S.fcx.J.tax===1?.00
 fcnRisk=()=>{const s=fcnS();return clamp((s.hot*.7+s.bub*.6)*FCNR[s.r][2]*(s.o===2?1.15:s.o?.6:.15),0,100);};
 calc=(o=>()=>{const e=o();if(S.fcx){e.growth+=fcnG()-(S.fcx.cr&&S.q-S.fcx.cr<8?1.6*(1-(S.q-S.fcx.cr)/8):0);e.net+=e.income*fcnRv();if(S.fcx.J.sch===1)e.rp+=.25;}return e;})(calc);
 const fcnJc=j=>FCNJ[j][1],fcnDc=k=>FCND[k][2],fcnAv=j=>!FCNJ[j][3]||yN()>=FCNJ[j][3];
-function fcnTurn(R){const s=fcnS(),y=yN();let ap=0;s.v+=(fcnV0()-s.v)*.06;
+function fcnTurn(R){const s=fcnS(),y=yN();let ap=0;s.v+=(fcnV0()+lkA("fcx")-s.v)*.06;
  if(s.ds===1&&S.q>=s.dq){s.ds=2;ap+=.8;R.news.push(`ย่านการเงิน${FCND[s.d][0]}เปิดแล้ว ร้านกาแฟเปิดก่อนธนาคารสามเดือน และกำไรดีกว่า`);}
  for(const j in s.J)if(s.J[j]!==1&&S.q>=s.J[j]){s.J[j]=1;R.news.push(`${FCNJ[j][0]}เริ่มใช้แล้ว`);}
  for(const b of FCNB)if(!s.B[b[0]]&&y>=b[3]&&s.v>=b[2]&&(S.rel[b[1]]??50)>22&&S.q-(s.bq??-9)>1&&Math.random()<.16){s.B[b[0]]=S.q;s.bq=S.q;R.news.push(`${b[0]}ตั้งสำนักงานในกรุงเทพฯ ${fcnN()===1?"นายธนาคารคนแรกถามหาห้องแอร์":"พนักงานจองโต๊ะร้านส้มตำไว้แล้วทั้งชั้น"}`);S.rel[b[1]]=clamp((S.rel[b[1]]??45)+1,0,100);break;}
@@ -14206,7 +14207,7 @@ axS=()=>{if(S.aix)return S.aix;const s=S.aix={m:{},l:{},d:0,b:null,v:{},ed:{},H:
 axW=k=>yN()<AXO[k][2][0][0]?0:ip(AXO[k][2],yN()),axOn=k=>axW(k)>=2,axMo=k=>axS().m[k]??1,
 axT=k=>Math.min(100,axW(k)*AXK[axMo(k)]),
 axA=()=>{let a=0,b=0;for(const k in AXO)if(axOn(k)){const w=Math.sqrt(AXO[k][1]);a+=axS().l[k]*w;b+=w;}return b?a/b:0;},
-axSc=()=>{const s=axS(),B=s.b!=null&&yN()>=2018?AXB[s.b][1]:0;let v=3+clamp(wiX()*9,0,14)+B;for(const k in AXV)v+=(s.v[k]||0)*AXV[k][3];if(S.rx)v+=S.rx.g*3.2;if(S.bmx)v+=["aya","pri","lpn","pte"].reduce((a,i)=>a+(S.bmx.k[i+"chp"]||0),0)*.012;return clamp(v,1,99);},
+axSc=()=>{const s=axS(),B=s.b!=null&&yN()>=2018?AXB[s.b][1]:0;let v=3+lkA("axx")+clamp(wiX()*9,0,14)+B;for(const k in AXV)v+=(s.v[k]||0)*AXV[k][3];if(S.rx)v+=S.rx.g*3.2;if(S.bmx)v+=["aya","pri","lpn","pte"].reduce((a,i)=>a+(S.bmx.k[i+"chp"]||0),0)*.012;return clamp(v,1,99);},
 axRk=()=>{const L=Object.keys(AXC).map(c=>[AXC[c][0],yN()<AXC[c][1][0][0]?0:ip(AXC[c][1],yN())]);L.push(["ไทย",axSc(),1]);return L.sort((a,b)=>b[1]-a[1]);},axN=()=>axRk().findIndex(x=>x[2])+1,
 /* เทียบกับการทำคู่กันทุกอาชีพ */
 axG=()=>{if(!S.aix)return 0;const s=S.aix;let g=0;for(const k in AXO)if(axOn(k))g+=(s.l[k]-axW(k)*AXK[1])/100*Math.sqrt(AXO[k][1])*.016;const A=axA()/100;g+=[.022,-.006,-.004,.006][s.d]*A;if(yN()>1995)g+=clamp((axSc()-14)*.0007,0,.045);return clamp(g-s.er*.0012,-.1,.11);},
@@ -14968,7 +14969,7 @@ nxW("pop","vgx",["คนไทยแปดกลุ่ม","ใครชอบ�
 /* หมวด ชื่อ คำอธิบาย หน้าในเรื่อง ผลต่อระดับ (g โต ap นิยม inc รายได้รัฐ co ราคางานรัฐ rp วิจัย inf เงินเฟ้อ gi เหลื่อมล้ำ sf ภาพลักษณ์) */
 const HUB={now:["ประเทศของเรา","โต๊ะทำงานนายกฯ","เรื่องน่าทำ เป้าหมาย และระบบราชการ",["fnx","qkx","goal","bux"],{ap:.2,inc:.0015}],
 rec:["ประเทศของเรา","บันทึกประเทศ","ข่าว หนังสือพิมพ์ เรื่องยาว และชื่อของแต่ละยุค",["hty","news","paper","sto","fnd","yzx","img"],{ap:.12}],
-rank:["ประเทศของเรา","ไทยอยู่ตรงไหนของโลก","GDP รายได้ต่อหัว และดัชนีโลก",["rkx","gdp","pc","gpp","idx","nat","city"],{sf:.03}],
+rank:["ประเทศของเรา","ไทยอยู่ตรงไหนของโลก","GDP รายได้ต่อหัว และดัชนีโลก",["lkx","rkx","gdp","pc","gpp","idx","nat","city"],{sf:.03}],
 mon:["เศรษฐกิจ","เงิน หนี้ และวิกฤต","ค่าเงิน ธนาคาร หนี้ และใครได้เงิน",["ife","bnx","bht","debt","cri","fcx","jzx"],{g:.008,inf:-.03,gi:-.006}],
 trd:["เศรษฐกิจ","ขายของให้โลก","การค้า แบรนด์ ร้านค้า และซื้อกิจการ",["brd","trade","ind","mkx","rtx","rnx","gqx","tcw"],{g:.011,inc:.0015}],
 biz:["เศรษฐกิจ","บริษัทไทย","เครือใหญ่ บริษัทใหม่ และศึกแย่งตลาด",["ceo","chb","coz","nco","cpx","wcx","tqc","frc","fas","gam"],{g:.012,inc:.001}],
@@ -15391,7 +15392,7 @@ hzS=()=>{if(S.hzx)return S.hzx;const s=S.hzx={p:{by:0,nb:0,hm:0,id:0,cl:0},w:1,w
 hzSr=k=>{let v=ip(HZB[k][1],yN())/100*clamp(1-((hzS().r||{})[k]||0),.16,1);{const c={mm:"104",la:"418",kh:"116",id:"360"}[k];if(c&&S.wfr)v*=clamp(1-(S.wfr.d[c]||0)*.03,.6,1.4);}if(k==="th"&&S.lnd){const m=ldST().m;v*=[1,1.25,.85,.55][m.N||0]*.6+[1,1.2,.9,.7][m.NE||0]*.4;}return v;},
 hzSe=(z,q)=>z==="S"?[.03,.06,.85,.15][q]:[1,.3,.02,.12][q],
 /* ฝุ่นเฉลี่ยของไตรมาสนั้น หน่วยไมโครกรัมต่อลูกบาศก์เมตร */
-hzV=(z,q)=>{q=q==null?S.q%4:q;const s=hzS(),b=ip([[1946,8],[1980,13],[2005,17],[2026,13],[2060,9]],yN());let v=0;for(const k in HZW[z])v+=HZW[z][k]*hzSr(k);return b+v*HZM[z]*hzSe(z,q)*(z==="S"?s.wi:s.w);},
+hzV=(z,q)=>{q=q==null?S.q%4:q;const s=hzS(),b=ip([[1946,8],[1980,13],[2005,17],[2026,13],[2060,9]],yN());let v=0;for(const k in HZW[z])v+=HZW[z][k]*hzSr(k);return b+v*lkF("hzx")*HZM[z]*hzSe(z,q)*(z==="S"?s.wi:s.w);},
 hzYr=z=>[0,1,2,3].reduce((a,q)=>a+hzV(z,q),0)/4,HZN={N:12,NE:22,C:17,E:5,W:4,S:9.5},hzAv=q=>{let a=0,n=0;for(const z in HZN){a+=HZN[z]*(q===-1?hzYr(z):hzV(z,q));n+=HZN[z];}return a/n;},
 /* เทียบกับโลกจริงปีเดียวกันที่ไม่ได้ทำอะไรเพิ่ม */
 hzRf=()=>{const b=ip([[1946,8],[1980,13],[2005,17],[2026,13],[2060,9]],yN());let a=0,n=0;for(const z in HZN){let v=0;for(const k in HZW[z])v+=HZW[z][k]*ip(HZB[k][1],yN())/100;a+=HZN[z]*(b+v*HZM[z]*[0,1,2,3].reduce((t,q)=>t+hzSe(z,q),0)/4);n+=HZN[z];}return a/n;},
@@ -16724,7 +16725,7 @@ zkL=()=>S.otk?S.otk.W:[],
 zkSk=()=>{const y=yN(),s=S.otk;return clamp(16+(y-1946)*.42+(s.m.k||0)*1.35+Math.min(14,zkL().filter(w=>w.f>45).length*2.2),5,96);},
 /* คนไทยกี่ % ที่ติดอย่างน้อยหนึ่งอย่าง */
 zkFn=()=>S.otk?clamp(ip([[1946,3],[1960,7],[1975,14],[1990,22],[2005,30],[2020,46],[2040,55]],yN())*(1+(S.otk.m.a||0)*2)+zkL().reduce((a,w)=>a+w.f*.03,0)+zkVv()*.25,1,82):0,
-zkPw=()=>S.otk?clamp(1+(window.ydPw?Math.min(8,window.ydPw("com")*.06):0)+zkSk()*.09+zkL().slice().sort((a,b)=>b.f-a.f).slice(0,8).reduce((a,w,i)=>a+Math.pow(w.f/100,1.6)*(19-i*1.4)*(w.m.ani?1:.6),0)+zkVv()*.4,1,120):0,
+zkPw=()=>S.otk?clamp(1+lkA("otk")+(window.ydPw?Math.min(8,window.ydPw("com")*.06):0)+zkSk()*.09+zkL().slice().sort((a,b)=>b.f-a.f).slice(0,8).reduce((a,w,i)=>a+Math.pow(w.f/100,1.6)*(19-i*1.4)*(w.m.ani?1:.6),0)+zkVv()*.4,1,120):0,
 zkRk=()=>1+Object.values(ZKC).filter(c=>ip(c[1],yN())>zkPw()).length,
 zkVv=()=>S.otk?S.otk.V.reduce((a,v)=>a+(v.x?v.f*.2:v.f),0):0,
 zkLo=()=>S.otk&&yN()>=2016?Math.min(5,zkVv()*.22+(S.otk.V.some(v=>v.t===5&&!v.x)?1.2:0)):0,
@@ -16937,7 +16938,7 @@ pgE("ydn","ย่านดัง",[
 ["คนในย่านขอเปลี่ยนชื่อถนนเป็นชื่อตัวการ์ตูน","ไปรษณีย์บอกว่าไม่มีปัญหา เขาส่งถูกอยู่แล้ว เพราะมีรูปปั้นสูงสี่เมตร",[["ให้ใช้เป็นชื่อเล่นของถนน",{ap:.5,s:.1}],["เปลี่ยนเป็นชื่อทางการ",{ap:.1,s:.2}],["ไม่ให้",{ap:-.3}]],0,"แฟนได้ชื่อ แท็กซี่ไม่หลง",()=>ydA().some(a=>a[1].t==="com"&&a[1].h>35)]],()=>!!S.ydn);
 function ydTn(R){const s=ydS(),y=yN();for(const f of["r","h","to","s","g"]){const t=pgS(YDP,s.p,f);s.m[f]=+((s.m[f]||0)+(t-(s.m[f]||0))*.08).toFixed(4);}
  const say=t=>{R.news.push(t);pgL(s,t);};
- for(const i in s.A){const a=s.A[i],o=YDS[i],T=ydTg(o,a.t);
+ for(const i in s.A){const a=s.A[i],o=YDS[i],T=ydTg(o,a.t)+lkA("ydn");
   if(a.o){a.h=Math.max(8,a.h-1.1);a.r+=(1-a.r)*.035;if(a.r<1.5||a.h<=9){(a.w||(a.w=[])).push([a.t,a.q,S.q]);if(a.w.length>4)a.w.shift();s.fr=s.fr||{};s.fr[i]=[S.q,a.w];delete s.A[i];}continue;}
   a.h=clamp(a.h+(T-a.h)*(a.h<T?.045:.03)+(Math.random()-.5)*2.4,3,100);a.r=clamp(a.r+(1+Math.max(0,a.h-18)/22-a.r)*.05*(1-(s.m.r||0)),.8,8);
   const lv=a.h<38?0:a.h<58?1:a.h<76?2:3;if(lv>(a.l||0)){a.l=lv;const k=YDT[a.t][0];if(lv>1||y<1975)say(lv===1?`${o.n}กลายเป็นย่าน${k}ที่คนทั้งเมืองพูดถึง ${YDT[a.t][3]}`:lv===2?`ย่าน${k}ที่${o.n}ดังทั้งประเทศ คนขึ้นรถทัวร์มาเดินแล้วกลับในวันเดียว`:`${o.n}ติดรายชื่อย่านเท่ที่สุดของโลก คนท้องถิ่นเพิ่งรู้ว่าตัวเองเท่`);if(lv>=2){S.soft=Math.min(100,(S.soft||0)+.5);S.temp.push({g:.02,q:8});}}
@@ -16983,7 +16984,7 @@ VYN=[["ลาว",.95],["กัมพูชา",.8],["เมียนมา",.75
 VYF=[[1948,"ผงหอมศรีจันทร์เริ่มขาย คนทั้งตลาดหน้าขาวเท่ากันในหนึ่งสัปดาห์",3],[1965,"อาภัสรา หงสกุล เป็นนางงามจักรวาลคนแรกของไทย คนทั้งประเทศฟังข่าวหน้าวิทยุ",6],[1988,"ภรณ์ทิพย์ นาคหิรัญกนก เป็นนางงามจักรวาลคนที่สองของไทย ปีเดียวกับที่สาวมิสทินเริ่มกดกริ่งทุกบ้าน",6],[2004,"ซีรีส์และเพลงเกาหลีมาแรง ร้านทำผมทั่วเอเชียมีรูปดาราเกาหลีติดผนัง",0],[2020,"เกาหลีใต้ส่งออกเครื่องสำอาง 7,570 ล้านดอลลาร์ เป็นอันดับ 3 ของโลก รองจากฝรั่งเศสและสหรัฐฯ",0],[2025,"เกาหลีใต้ส่งออกเครื่องสำอาง 11,400 ล้านดอลลาร์ แซงสหรัฐฯ ขึ้นอันดับ 2 รองจากฝรั่งเศส",0]],
 vyS=()=>S.bty||(S.bty={p:Object.fromEntries(Object.keys(VYP).map(k=>[k,0])),m:{},H:[],Y:[],cq:S.q,le:-1,w:0,lr:0,bs:0}),
 /* แรงแฟชั่นและความงามไทย 0-100 */
-vyTh=()=>{const s=S.bty;if(!s)return 5;return clamp(3+(S.soft||0)*.34+(S.otk?Math.min(16,zkPw()*.14+zkVv()*.25):0)+(s.m.p||0)*1.15+(window.ydPw?Math.min(10,(window.ydPw("clo")+window.ydPw("bea"))*.055):0)+(s.bs>S.q?s.bv||0:0)+(window.cloE?window.cloE().b*.35:0),2,98);},
+vyTh=()=>{const s=S.bty;if(!s)return 5;return clamp(3+lkA("bty")+(S.soft||0)*.34+(S.otk?Math.min(16,zkPw()*.14+zkVv()*.25):0)+(s.m.p||0)*1.15+(window.ydPw?Math.min(10,(window.ydPw("clo")+window.ydPw("bea"))*.055):0)+(s.bs>S.q?s.bv||0:0)+(window.cloE?window.cloE().b*.35:0),2,98);},
 vyRk=()=>1+Object.values(VYC).filter(c=>yN()>=c[1][0][0]&&ip(c[1],yN())>vyTh()).length,
 /* คนไทยแต่งตัวตามใคร */
 vyWh=()=>{const y=yN(),L=Object.values(VYC).filter(c=>y>=c[1][0][0]).map(c=>[c[0],Math.pow(ip(c[1],y),1.7)]).concat([["ไทยเอง",Math.pow(vyTh()*1.05+6,1.7),1]]),t=L.reduce((a,x)=>a+x[1],0);return L.map(x=>[x[0],x[1]/t*100,x[2]]).sort((a,b)=>b[1]-a[1]);},
@@ -17575,7 +17576,7 @@ pgE("nct","เมืองกลางคืน",[
 ["เศรษฐีมาเก๊าถามว่าขอซื้อถนนทั้งเส้นได้ไหม","เขาวางกระเป๋าเงินไว้บนโต๊ะ โต๊ะเอียง",[["ให้เช่าตึก แต่ห้ามเปิดบ่อน",{c:-.0006,ap:.1},()=>{S.nct.C.bkk.b+=2;}],["ขายทั้งถนน",{c:-.0015,ap:-1}],["ขอโต๊ะไว้เป็นของที่ระลึก",{ap:.3}]],0,"ได้เงินลงทุน โดยถนนยังเป็นของไทย",()=>yN()>=1995],
 ["คนทำงานกลางคืนจากหกเมืองนัดประชุมสหภาพโลกที่กรุงเทพฯ","วาระแรกคือค่าแรง วาระสองคือใครเอาไมค์คาราโอเกะไป",[["เป็นเจ้าภาพ และรับข้อเสนอเรื่องความปลอดภัย",{c:.0001,ap:.2,s:.4},()=>{S.nct.p.sf=1;}],["ส่งไมค์ไปให้เพิ่ม",{ap:.3}],["ไม่ออกวีซ่าให้",{ap:-.3,s:-.4}]],0,"เมืองที่คนทำงานปลอดภัย ลูกค้าก็กล้ามา",()=>yN()>=1985&&!S.nct.p.sf]],()=>!!S.nct);
 function nctTn(R){const s=nctS(),y=yN(),old={};nctR().forEach((r,i)=>{old[r[0].id]=i+1;});const m=nctM("v"),lw=swLe(swLw());let nws=0;
- for(const c of NCT){const x=s.C[c.id];let t=nctB(c)+x.a+x.b;if(c.th){const sf=S.swx?(S.swx.s-40)*.0022:0,ex=(S.nud?clamp(nudH()*.00002,0,.04):0)+(S.trz?clamp(trwX()/4e5,0,.05):0);t*=1+m-(s.p.id===1&&!lw?.07:0)+(lw?.08:0)+clamp(sf,-.06,.1)+ex+((S.soft||0)-20)*.001+(s.tg?.02:0);t+=y>1960?m*6:0;if(!s.p.sf&&y>1970&&Math.random()<.012){x.a-=6;R.news.push(`${c.n}โดนข่าวโกงนักท่องเที่ยว บิลเบียร์สองขวดเท่าตั๋วเครื่องบิน`);}}
+ for(const c of NCT){const x=s.C[c.id];let t=nctB(c)+x.a+x.b;if(c.th){t*=lkF("nct");const sf=S.swx?(S.swx.s-40)*.0022:0,ex=(S.nud?clamp(nudH()*.00002,0,.04):0)+(S.trz?clamp(trwX()/4e5,0,.05):0);t*=1+m-(s.p.id===1&&!lw?.07:0)+(lw?.08:0)+clamp(sf,-.06,.1)+ex+((S.soft||0)-20)*.001+(s.tg?.02:0);t+=y>1960?m*6:0;if(!s.p.sf&&y>1970&&Math.random()<.012){x.a-=6;R.news.push(`${c.n}โดนข่าวโกงนักท่องเที่ยว บิลเบียร์สองขวดเท่าตั๋วเครื่องบิน`);}}
   else{if(s.tg===c.id)t*=.93;if(m>.2)t*=1-(m-.2)*.12;if(Math.random()<.028&&nctB(c)>12){const K=Object.keys(NCTA).filter(k=>!(k==="lg"&&(nctLw(c)===3||nctLw(c)===0))),k=rpick(K),A=NCTA[k];x.a+=A[1];x.b=clamp(x.b+A[2],-14,14);x.n=A[0];x.nq=S.q;if(!nws&&x.v>35){nws=1;R.news.push(`${c.n}${A[0]} ${A[3]}`);}}}
   x.a*=.9;x.b*=.992;x.v=clamp(x.v+(t-x.v)*.16,0,120);if(x.lw==null)x.lw=nctLw(c);else if(!c.th&&x.lw!==nctLw(c)){x.lw=nctLw(c);if(x.v>20)R.news.push(`${c.cn}เปลี่ยนกฎหมายบริการทางเพศเป็น ${NCTL[x.lw]} กระทบ${c.n}`);}}
  const L=nctR();if(S.q%4===0){L.forEach((r,i)=>{r[1].r=r[1].r1||i+1;r[1].r1=i+1;});const b=L[0][0],th=L.findIndex(r=>r[0].th)+1;if(s.top&&s.top!==b.id)R.news.push(`${b.n}ขึ้นเป็นเมืองกลางคืนอันดับหนึ่งของโลก แทน${NCT.find(c=>c.id===s.top).n}`);s.top=b.id;s.Y.push([S.q,+nctTh().toFixed(3),th,b.id]);if(s.Y.length>90)s.Y.shift();if(th===1&&!s.f.one){s.f.one=1;pgL(s,"เมืองไทยเป็นเมืองกลางคืนอันดับหนึ่งของโลก");S.soft=Math.min(100,(S.soft||0)+1);}}
@@ -17785,7 +17786,7 @@ gmxM=f=>S.gmx?pgS(GMXP,S.gmx.p,f):0,
 gmxFn=()=>S.gmx?clamp(ip([[1973,0],[1980,1.2],[1990,9],[2000,17],[2010,29],[2021,46],[2040,58]],yN())*(1+gmxM("f")),0,78):0,
 /* ฝีมือค่ายไทย */
 gmxSk=()=>{const y=yN();return y<1978||!S.gmx?0:clamp((y-1978)*.62+S.gmx.k*.95+(window.zkPw?Math.min(8,window.zkPw()*.12):0)+Math.min(9,(S.gmx.W||[]).filter(w=>w.v>=1).length*1.4),1,96);},
-gmxPw=()=>S.gmx&&yN()>=1978?clamp(gmxSk()*.42+(gmxM("m")*4+gmxM("x")*10)*clamp(gmxSk()/34,0,1)+(S.gmx.ch||0)*1.2+(S.gmx.W||[]).slice(0,40).reduce((a,w)=>a+Math.min(9,Math.sqrt(w.v)*2.4)*Math.pow(.965,(S.q-w.q)),0)*.8,.5,100):0,
+gmxPw=()=>S.gmx&&yN()>=1978?clamp(lkA("gmx")+gmxSk()*.42+(gmxM("m")*4+gmxM("x")*10)*clamp(gmxSk()/34,0,1)+(S.gmx.ch||0)*1.2+(S.gmx.W||[]).slice(0,40).reduce((a,w)=>a+Math.min(9,Math.sqrt(w.v)*2.4)*Math.pow(.965,(S.q-w.q)),0)*.8,.5,100):0,
 gmxB=k=>{const s=S.gmx;return clamp(ip(GMC[k][1],yN())+((s&&s.bs[k])||0),0,110);},
 gmxR=()=>Object.keys(GMC).map(k=>[k,GMC[k][0],gmxB(k)]).concat([["th","ไทย",gmxPw()]]).filter(r=>r[2]>1.6&&(r[0]==="th"||yN()>=GMC[r[0]][1][0][0])).sort((a,b)=>b[2]-a[2]),
 /* เกมไทยออกปีละกี่เกม ขายได้กี่ล้านชุดต่อปี */
@@ -18055,7 +18056,7 @@ cos:["คอสเพลย์",[["ปล่อยแฟนทำเอง","ช
 srBe=k=>({fd:yN()>=2014?2:1,wr:1,dub:1,bl:yN()>=2014?1:0,cos:yN()>=1998?1:0})[k],
 srS=()=>S.srx||(S.srx={p:Object.fromEntries(Object.keys(SRP_).map(k=>[k,0])),W:{},H:[],Y:[],cq:S.q,le:-1,wc:0,f:{}}),
 srM=f=>S.srx?pgS(SRP_,S.srx.p,f):0,
-srSk=()=>clamp((yN()-1950)*.72+srM("q")+(window.ydPw?Math.min(10,window.ydPw("drm")*.05+window.ydPw("mov")*.05):0)+Object.values(S.srx.W).filter(w=>w.r>=8.4).length*1.6,6,97),
+srSk=()=>clamp((yN()-1950)*.72+srM("q")+lkA("srx")+(window.ydPw?Math.min(10,window.ydPw("drm")*.05+window.ydPw("mov")*.05):0)+Object.values(S.srx.W).filter(w=>w.r>=8.4).length*1.6,6,97),
 /* คนดูทั่วโลกหนึ่งซีซัน ล้านคน */
 srV=(r,y)=>Math.max(.2,ip([[1955,.6],[1975,2],[1995,3],[2010,5],[2020,16],[2035,27],[2070,38]],y)*Math.pow(clamp(r-4.2,.1,5.8)/3.6,2.3)*(1+srM("w")+(window.sozV?window.sozV():0))),
 srL=()=>S.srx?Object.entries(S.srx.W).map(([i,w])=>({d:SRX[i],w})).filter(o=>o.d):[],
@@ -18473,7 +18474,7 @@ mvBe=k=>({rb:yN()>=1970?2:1,pe:1,tn:1,sc:1,du:1,th:1})[k],
 mvS=()=>S.mvw||(S.mvw={p:Object.fromEntries(Object.keys(MVP).map(k=>[k,0])),H:[],Y:[],T:[],B:[],cq:S.q,le:-1,f:0}),
 mvM=f=>S.mvw?pgS(MVP,S.mvw.p,f):0,
 /* ส่วนแบ่งโรงของหนังไทย และเงินกองถ่ายต่างชาติ ล้านบาทต่อปี */
-mvSh=()=>clamp(ip([[1946,8],[1957,22],[1970,38],[1978,52],[1986,46],[1994,18],[1998,10],[2001,26],[2010,30],[2013,38],[2019,18],[2024,46],[2046,46]],yN())+mvM("t")*(S.mvw&&S.mvw.p.sc===2&&yN()>=1977&&yN()<1981?.5:1)+(S.mvw?S.mvw.f:0),3,86),
+mvSh=()=>clamp(ip([[1946,8],[1957,22],[1970,38],[1978,52],[1986,46],[1994,18],[1998,10],[2001,26],[2010,30],[2013,38],[2019,18],[2024,46],[2046,46]],yN())+mvM("t")*(S.mvw&&S.mvw.p.sc===2&&yN()>=1977&&yN()<1981?.5:1)+(S.mvw?S.mvw.f:0)+lkA("mvw"),3,86),
 mvMo=()=>ip([[1946,.02],[1957,.8],[1974,14],[1990,120],[2000,480],[2010,1870],[2019,4860],[2021,4000],[2024,6500],[2025,7200],[2026,10100],[2046,20000]],yN())*(1+mvM("v")*(yN()<2025?1:.45)),
 /* เมืองที่ดังจากหนัง: จังหวัด→% */
 mvFm=()=>{const o={},y=yN(),a=(v,k,t)=>{if(y>=t&&y<t+14)o[v]=(o[v]||0)+k*(1-(y-t)/14);};for(const m of MVS)a(m.v,m.k,m.y);if(S.mvw)for(const m of S.mvw.T)a(m[2],m[3],1946+m[0]/4);return o;},
@@ -23786,7 +23787,7 @@ dr:["บินตรงไปได้ไกลแค่ไหน",[["แวะ�
 cg:["สินค้าทางอากาศ",[["ฝากไปใต้ท้องเครื่องโดยสาร","กล้วยไม้ไปถึงบ้างเฉาบ้าง",{e:"ไม่มีผล"}],["อาคารสินค้าพร้อมห้องเย็น","กล้วยไม้และกุ้งถึงโตเกียวเช้าวันรุ่งขึ้น",{g:.014,c:.0003,ap:.2,y:1972,e:"ส่งออกของสดและเสื้อผ้าเพิ่ม"}],["ศูนย์พัสดุด่วนทำงานทั้งคืน","ชิ้นส่วนอิเล็กทรอนิกส์ออกได้ทุกชั่วโมง",{g:.028,c:.0005,y:1995,e:"ส่งออกอิเล็กทรอนิกส์และของสดเพิ่มอีก"}]]],
 ns:["บ้านใต้แนวบิน",[["อยู่กันไปแบบเดิม","คุยโทรศัพท์ต้องหยุดทุกสองนาที",{e:"คนใต้แนวบินนอนไม่พอ"}],["ติดกระจกกันเสียงให้ทุกบ้านและโรงเรียน","ครูสอนจบประโยคได้",{hl:.3,c:.0003,ap:.5,y:1970,e:"สุขภาพดีขึ้น คนต้านการขยายสนามบินน้อยลง"}]]]},
 airBe=k=>{const y=yN(),L=AIRQ[k][1];let r=0;L.forEach((o,i)=>{if((o[2].y||0)<=y)r=i;});return r;},airS=()=>S.air||(S.air={p:{rw:0,im:0,dr:0,cg:0,ns:0},x:0,H:[],lc:-9,dn:{}}),airM=f=>S.air?pgS(AIRQ,S.air.p,f):0,
-airTh=()=>S.air?(1+airM("q")*S.air.x)*clamp(Math.pow(S.gdp/GH(yN()),.3),.65,1.6):1,
+airTh=()=>S.air?lkF("air")*(1+airM("q")*S.air.x)*clamp(Math.pow(S.gdp/GH(yN()),.3),.65,1.6):1,
 /* ผู้โดยสารล้านคนต่อปี */AIRX={ORD:1.95,LAX:1.55,JFK:1.7,LHR:1.7,ATL:.87,FRA:1.5,SFO:1.5,HND:.62,LAS:.45,MCO:.35,CLT:.35,SEA:.75,PHX:.7,MIA:1.4,EWR:1.1,CPH:2,FCO:1.4},airPx=(o,y=yN())=>y<o.o?0:o.p*(AIRX[o.k]?ip([[1980,AIRX[o.k]],[2010,1]],y):1)*ip(AIRG[airGp(o.cc)],y)*clamp(.35+(y-o.o)*.13,.35,1)*(o.cc==="th"?airTh():1)*(o.k==="DMK"&&y<2006?1.9:1),
 airE=()=>S.air?{g:airM("g")*S.air.x,t:airM("to")*S.air.x*ip([[1946,.2],[1970,.7],[1990,1]],yN()),c:pgC(AIRQ,S.air)}:{g:0,t:0,c:0},
 airEr=y=>y<1958?0:y<1972?1:y<2000?2:3,airOn=o=>yN()>=o.o&&!(window.clwAh&&clwAh(o));
@@ -24231,7 +24232,7 @@ de:["ห้างที่คนเลิกเดิน",[["ปล่อยใ�
 malBe=k=>{const y=yN();return{lv:y>=1995?2:1,tr:y>=1999?2:1,ab:y>=2000?2:y>=1985?1:0,de:y>=1998?2:y>=1980?1:0}[k];},malS=()=>S.mal||(S.mal={p:{lv:0,tr:0,ab:0,de:0},o:{},H:[],T:[],dn:{},x:0,le:-1,cq:-9,b:{}}),malM=f=>S.mal?pgS(MALQ,S.mal.p,f):0,
 malOk=o=>{const y=yN();return y>=o.y0&&(!o.y1||y<o.y1+9);},malDd=o=>o.y1&&yN()>=o.y1&&!(S.mal&&S.mal.o[o.k]),
 /* 0–100 คนเดินห้างนี้หนาแน่นแค่ไหน */
-malHe=(o,y=yN())=>{if(y<o.y0||malDd(o))return 0;const s=S.mal,a=y-o.y0,own=s&&s.o[o.k],th=o.cc==="th";let v=ip(MALT_[malZ(o)],y)*100;v*=1-clamp(a-8,0,40)*.0055;v+=(sfH(o.i,41)-.5)*22;if(a<3)v+=12-a*4;if("ghdv".includes(o.t))v+=5;if(malAr(o)>300)v+=5;if(o.y1)v-=clamp(12-(o.y1-y),0,12)*5;if(o.k==="nsc")v-=ip([[2005,70],[2014,55],[2020,20],[2030,5]],y);if(s){v+=((s.b[o.k]||0));if(own)v+=14;if(th||own){v+=malM("x")*100*s.x;if(S.rtx)v+=clamp((S.rtx.s.dep-rtzNat().dep)*140,-15,12);}}return clamp(v,3,99);},
+malHe=(o,y=yN())=>{if(y<o.y0||malDd(o))return 0;const s=S.mal,a=y-o.y0,own=s&&s.o[o.k],th=o.cc==="th";let v=ip(MALT_[malZ(o)],y)*100;v*=1-clamp(a-8,0,40)*.0055;v+=(sfH(o.i,41)-.5)*22+(th?lkA("mal"):0);if(a<3)v+=12-a*4;if("ghdv".includes(o.t))v+=5;if(malAr(o)>300)v+=5;if(o.y1)v-=clamp(12-(o.y1-y),0,12)*5;if(o.k==="nsc")v-=ip([[2005,70],[2014,55],[2020,20],[2030,5]],y);if(s){v+=((s.b[o.k]||0));if(own)v+=14;if(th||own){v+=malM("x")*100*s.x;if(S.rtx)v+=clamp((S.rtx.s.dep-rtzNat().dep)*140,-15,12);}}return clamp(v,3,99);},
 malVs=(o,y=yN())=>malAr(o)*malHe(o,y)/100*.115*(malZ(o)==="us"?.62:1),/* ล้านครั้งต่อปี */
 malWd=v=>v>=78?"คนแน่น":v>=55?"ไปได้ดี":v>=36?"เงียบลง":v>=1?"ใกล้ปิด":"ปิดแล้ว",
 malE=()=>{const s=S.mal;if(!s)return{g:0,c:0,to:0,inc:0,n:0};const T=MALL.filter(o=>o.cc==="th"&&o.y0<=yN()),h=T.length?T.reduce((a,o)=>a+malHe(o),0)/T.length:0;let inc=0,n=0;for(const k in s.o){const o=MALX[k];n++;inc+=malCo(o,1)*(malHe(o)-42)/100*.14;}return{h,g:malM("g")*s.x+clamp((h-60)*.0006,-.02,.02)*Math.min(1,T.length/6),c:pgC(MALQ,s),to:clamp((h-55)*.0006,-.01,.02)*Math.min(1,T.length/6)+n*.0008,inc,n};},
@@ -24377,7 +24378,7 @@ syd|ซิดนีย์ พอร์ตบอตานี|-33.9700|151.2100|19
 PWOW=[[1956,0],[1966,.6],[1970,4.4],[1975,17],[1980,36],[1985,56],[1990,88],[1995,144],[2000,236],[2005,399],[2010,560],[2015,695],[2019,811],[2020,798],[2021,857],[2024,920],[2040,1300],[2060,1650],[2100,1900]],
 /* ท่าที่มีเส้นทางเฉพาะตัว ล้านตู้ */
 PWOK={hkg:[[1972,.3],[1980,1.5],[1990,5.1],[2000,18.1],[2007,24],[2011,24.4],[2019,18.3],[2024,13.7],[2060,9]],sin:[[1998,8],[2005,17],[2011,24],[2019,32],[2024,37],[2030,34],[2040,5],[2100,2]],tjp:[[1972,.1],[1980,.9],[1990,5.2],[1997,12],[2005,6],[2017,3],[2024,4],[2027,0]],sha:[[2005,0],[2006,3],[2010,10],[2017,16],[2024,26],[2060,38]],wgq:[[1993,.9],[2000,5.6],[2005,18],[2010,19],[2024,25],[2060,24]],kao:[[1970,.1],[1980,1],[1990,3.5],[2000,7.4],[2008,9.7],[2024,9.2],[2060,9]],kob:[[1967,.05],[1975,.9],[1980,1.5],[1990,2.6],[1994,2.9],[1995,1.4],[2005,2.3],[2024,2.8],[2060,2.8]],yok:[[1968,.05],[1980,.7],[1990,1.6],[2008,3.5],[2024,3],[2060,3]],nyc:[[1962,.1],[1970,.9],[1980,1.9],[1990,1.9],[2000,3],[2010,5.3],[2021,9],[2024,8.7],[2060,12]],bkn:[[1981,.1],[2024,.1],[2060,0]],lon:[[1968,.05],[1980,.3],[2024,.6],[2060,.8]],oak:[[1962,.02],[1970,.5],[1980,.8],[1990,1.2],[2006,2.4],[2024,2.3],[2060,2.6]],rte:[[1967,.1],[1975,1],[1985,2.6],[2000,4],[2024,4],[2060,3]],rtm:[[1984,.1],[1990,1],[2000,2.6],[2010,7],[2024,9.8],[2060,15]],klt:[[1977,.1],[1985,.4],[1991,1.1],[1997,1.1],[2024,1.3],[2060,1]],lcb:[[1991,.02],[1995,.5],[2000,2.1],[2010,5.1],[2019,8],[2024,9.5],[2060,17]],ptp:[[1999,0],[2001,2],[2010,6.5],[2024,12.3],[2060,18]],jbl:[[1979,.1],[1990,.9],[2000,3],[2008,11.8],[2015,15.6],[2024,15.5],[2060,24]],flx:[[1967,.05],[1980,.4],[1990,1.4],[2000,2.8],[2024,4],[2060,5]],gda:[[2007,.1],[2014,1.2],[2024,2.2],[2060,4]]},
-pwoU=(o,y=yN())=>{if(y<o.y0)return 0;let v;if(PWOK[o.k])v=ip(PWOK[o.k],y);else{const w=ip(PWOW,y)/920,p="cn vn in bd kh id pl ma eg".includes(o.cc)?1.35:"us gb de be au jp".includes(o.cc)?.62:1;v=o.t*Math.pow(w,p)*clamp((y-o.y0+1)/6,.15,1);}if(o.cc==="th")v*=Math.pow(clamp(S.gdp/GH(yN()),.4,4),.6);return v;},
+pwoU=(o,y=yN())=>pwoU0(o,y)*(o.cc==="th"?lkF("pwo"):1),pwoU0=(o,y=yN())=>{if(y<o.y0)return 0;let v;if(PWOK[o.k])v=ip(PWOK[o.k],y);else{const w=ip(PWOW,y)/920,p="cn vn in bd kh id pl ma eg".includes(o.cc)?1.35:"us gb de be au jp".includes(o.cc)?.62:1;v=o.t*Math.pow(w,p)*clamp((y-o.y0+1)/6,.15,1);}if(o.cc==="th")v*=Math.pow(clamp(S.gdp/GH(yN()),.4,4),.6);return v;},
 /* สินค้าแบกหาม ล้านตันต่อปี */pwoB=(o,y=yN())=>o.b*2.2*ip([[1946,.4],[1955,.8],[1966,1.2],[1975,.9],[1990,.4],[2024,.2],[2100,.15]],y)*(y>o.y0?clamp(1-(y-o.y0)/25,.12,1):1),
 /* เหตุที่ทำให้ท่าเรือโลกติดจริง: [ปีเริ่ม, ปีจบ, ท่า, แรง, ชื่อ, ต้นเหตุ] */
 PWOE=[[1971.5,1972.15,"lax lgb oak sea",55,"คนงานท่าเรือฝั่งตะวันตกของสหรัฐฯ หยุดงาน","เรื่องค่าจ้างและตู้สินค้าที่ใช้คนน้อยลง"],[1975.25,1976.75,"los",92,"เรือปูนซีเมนต์หลายร้อยลำติดหน้าท่าลากอส","รัฐบาลไนจีเรียสั่งปูนเกินที่ท่ารับได้หลายเท่า"],[1976,1978,"jed khi",70,"เรือรอเข้าเจดดาห์เป็นเดือน","เงินน้ำมันซื้อของเร็วกว่าที่ท่าขนลงได้"],[1995,1997,"kob",95,"แผ่นดินไหวทำลายท่าเรือโกเบ","ปั้นจั่นล้มและพื้นท่าทรุดทั้งเกาะ"],[2002.7,2003,"lax lgb oak sea",60,"นายจ้างปิดท่าเรือฝั่งตะวันตกของสหรัฐฯ สิบวัน","ขัดแย้งเรื่องเครื่องสแกนแทนคน"],[2014.75,2015.35,"lax lgb oak sea",52,"ท่าเรือฝั่งตะวันตกของสหรัฐฯ ทำงานช้าลงครึ่งหนึ่ง","เจรจาสัญญาจ้างยืดเยื้อ"],[2016.6,2017,"bus sin lgb",38,"สายเรือฮันจินล้มละลาย เรือเข้าท่าไม่ได้","ท่าเรือกลัวไม่ได้ค่าบริการ"],[2020.5,2022.5,"lax lgb",88,"เรือรอเข้าลอสแอนเจลิสและลองบีชเกินร้อยลำ","คนอยู่บ้านสั่งของมากกว่าที่ท่าเคยรับ"],[2020.75,2022.25,"flx sav nyc rtm ham anr",48,"ตู้สินค้าหมุนไม่ทันทั้งโลก","คนขับรถขาดและตู้เปล่าอยู่ผิดประเทศ"],[2021.2,2021.45,"psd rtm pir sin",58,"เรือเอเวอร์กิฟเวนขวางคลองสุเอซหกวัน","เรือสี่ร้อยลำต่อคิวสองฝั่งคลอง"],[2021.4,2021.65,"ytn hkg nsa",80,"ท่าเหยียนเถียนปิดเกือบหมดเพราะโควิด","ทำงานได้หนึ่งในสามอยู่เกือบเดือน"],[2022.2,2022.6,"sha wgq ngb",66,"เซี่ยงไฮ้ปิดเมืองสองเดือน","ท่าเปิดแต่รถบรรทุกเข้าไม่ได้"],[2024,2025.75,"sin cmb ptp pkl tgr alg",50,"เรืออ้อมแอฟริกาเพราะทะเลแดงไม่ปลอดภัย","เส้นทางยาวขึ้นสิบวัน เรือมาถึงพร้อมกัน"],[2024.75,2024.85,"nyc sav hou mia",55,"คนงานท่าเรือฝั่งตะวันออกของสหรัฐฯ หยุดงานสามวัน","เรื่องค่าจ้างและเครื่องจักรอัตโนมัติ"]],
@@ -24679,7 +24680,7 @@ cbSq=()=>S.cbx||(S.cbx={p:{vs:0,dc:0,tg:0,yg:0},C:{},H:[],Y:[],cq:-9,le:-1,sc:0,
 cbOnq=()=>CBC.filter(c=>yN()>=c[2]&&!(S.cbx.C[c[0]]&&S.cbx.C[c[0]].x)),
 cbC=c=>{const s=cbSq();return s.C[c[0]]||(s.C[c[0]]={b:1,r:c[4][1],c:30,L:[],o:[]});},
 /* ชื่อเสียงหมอไทย 0-100 */
-cbRp=()=>{const s=cbSq(),A=cbOnq();let r=0,w=0;for(const c of A){const q=cbC(c);r+=q.r*Math.sqrt(q.b);w+=Math.sqrt(q.b);}return clamp((w?r/w:30)+pgS(CBP,s.p,"p")*.9+(S.bty?(S.bty.m.p||0)*.5:0)-s.sc,3,99);},
+cbRp=()=>{const s=cbSq(),A=cbOnq();let r=0,w=0;for(const c of A){const q=cbC(c);r+=q.r*Math.sqrt(q.b);w+=Math.sqrt(q.b);}return clamp(lkA("cbx")+(w?r/w:30)+pgS(CBP,s.p,"p")*.9+(S.bty?(S.bty.m.p||0)*.5:0)-s.sc,3,99);},
 /* ดาราและย่านกลางคืนดันความต้องการ */
 cbLk=()=>{const o=S.cbx;if(o.lk&&o.lk.q===S.q)return o.lk;if(cbLkc)return o.lk||{st:1,tr:0,sw:0,x:1};cbLkc=1;try{const y=yN(),st=clamp((S.soft||0)/100,0,1),tn=trwN()/Math.max(1,S.pop*1e6)*1000,sw=swN()/Math.max(1,S.pop*1e6)*1000;o.lk={q:S.q,st:1+st*.35,tr:tn,sw,x:1+st*.35+clamp(tn*.012,0,.16)+clamp(sw*.004,0,.1)};return o.lk;}finally{cbLkc=0;}},
 /* คนไข้ต่างชาติต่อปี */
@@ -25438,7 +25439,7 @@ enkS=()=>S.enk||(S.enk={p:{na:0,bu:0,ar:0,to:0,sc:0},vz:{},m:{},n:{},d:{},r:0,H:
 enkF=f=>S.enk?pgS(ENKP,S.enk.p,f):0,
 enkPo=()=>ip([[1946,17400],[1960,27000],[1970,36000],[1990,55000],[2010,66000],[2025,66000]],yN()),
 /* คนชาติ o ในไทยตอนนี้ พันคน และถ้าไม่เปลี่ยนอะไรเลย */
-enkB=(o,y=yN())=>ip(ENKR[o],y),enkN=o=>{const s=S.enk;return Math.max(0,enkB(o)*((s&&s.m[o])||1));},enkNz=o=>enkN(o)+((S.enk&&S.enk.n[o])||0),
+enkB=(o,y=yN())=>ip(ENKR[o],y),enkN=o=>{const s=S.enk;return Math.max(0,enkB(o)*((s&&s.m[o])||1)*lkF("enk"));},enkNz=o=>enkN(o)+((S.enk&&S.enk.n[o])||0),
 enkTo=()=>Object.keys(ENKR).reduce((a,o)=>a+enkN(o),0),
 enkZ=(d,y=yN())=>{const s=S.enk,m=1+((s&&s.d[d.k])||0);if(d.th){if(y<d.s)return 0;const v=enkNz(d.o);return v<d.mn?0:v*d.sh*Math.min(1,.25+(y-d.s)/14)*m;}
  if(y<d.s)return 0;const e=t=>t<=0?0:t>=1?1:t*t*(3-2*t);let v=y<d.m?d.P*Math.max(.04,e((y-d.s)/(d.m-d.s))):d.m>=2025?d.P:d.P+(d.N-d.P)*clamp((y-d.m)/(2025-d.m),0,1);return v*m;},
@@ -27301,7 +27302,7 @@ bksBe=k=>{const y=yN();return{pr:y>=1955?2:1,dj:y>=2000?2:y>=1975?1:0,ad:2,ug:y>
 bksOp=o=>o.th?S.bks.o[o.k]!=null&&!(o.t==="d"&&!(S.bks.p.ad&&S.bks.p.dj))&&!(o.t==="u"&&!S.bks.p.ug):yN()>=o.y0&&yN()<o.y1,
 /* ร้านเปิดเพิ่มเมื่อคนมีเงินและชอบพอ และปิดเมื่อขายไม่ออก */bksSy=R=>{const s=bksS(),d=bksDo(),y=yN();for(const o of BKTH){const can=(o.t!=="d"||s.p.ad&&s.p.dj)&&(o.t!=="u"||s.p.ug)&&(o.t!=="a"||y>=1975),q=s.o[o.k];if(q==null&&can&&d*(o.t==="u"&&s.p.ug>1?1.35:1)>=o.th){s.o[o.k]=S.q;if(R){const t=`${o.n} เปิดแล้ว${o.t==="d"?` โดจินทั่วไปอยู่ชั้นล่าง โซน 20+ ${s.p.ad===1?"อยู่หลังม่าน":"อยู่ชั้นบน"}`:""}`;R.news.push(t);pgL(s,t);}}else if(q!=null&&(!can||d<o.th*.62)){delete s.o[o.k];if(R)R.news.push(`${o.n} ปิดตัว ${can?"คนมีเงินซื้อน้อยลง":"หลังเปลี่ยนกติกา"}`);}}},
 bksNx=()=>BKTH.filter(o=>S.bks.o[o.k]==null&&(o.t!=="d"||S.bks.p.ad&&S.bks.p.dj)&&(o.t!=="u"||S.bks.p.ug)).sort((a,b)=>a.th-b.th)[0],
-bksEx=()=>ip([[1946,0],[1980,.004],[2000,.03],[2015,.12],[2025,.3],[2060,.9]],yN())*(1+bksM("sp")*4),/* พันล้านบาทปี 2025 ต่อปี */
+bksEx=()=>lkF("bks")*ip([[1946,0],[1980,.004],[2000,.03],[2015,.12],[2025,.3],[2060,.9]],yN())*(1+bksM("sp")*4),/* พันล้านบาทปี 2025 ต่อปี */
 bksG=()=>S.bks?bksM("g")+bksEx()*.006+bksM("sp")*.012:0,bksI=i=>tnkI("bks_ev_"+i,["ang_ev_0","ang_ev_3","str_ev_1","ang_ev_1","mkt_ev_2","ang_ev_2"][i]);
 calc=(o=>()=>{const e=o();if(S.bks)try{e.growth+=bksG();e.net-=e.income*(bksCo()-bksM("m"));if(e.edu!=null)e.edu=clamp(e.edu+bksM("ed")*2,0,100);if(e.rd!=null)e.rd+=bksM("rd");}catch(q){console.error(q);}return e;})(calc);
 tourism=(o=>e=>{const t=o(e);if(!S.bks||!t)return t;const x=1+bksM("t")*.012+bksM("sp")*.006;t.total*=x;t.nat.forEach(n=>{n[1]*=x;});t.pv.forEach(p=>{p[1]*=x;});return t;})(tourism);
@@ -30106,7 +30107,7 @@ function swgView(){swIni();const s=swgS(),I=nwIn(),a=swgN(),z=trwZ(),Y=s.Y.lengt
  row=(n,v,i,c)=>nwR(`<b>${n}</b>${n27Bar(v/a.a*100,c)}`,`<span class="num">${f0(v)} คน</span>${Y&&i?n27D(v,Y[i],pp,50):""}`,1);
  return`${pxF(trzI(s.r>.5?1:0),`ผู้หญิง ${f0(a.f)} คน · สาวประเภทสอง ${f0(a.t)} คน`,`สาวประเภทสองทำงานนี้ ${f0(z*100)}% ของทั้งหมด`,1)}
  <div class="card"><h3>คนทำงานบริการทางเพศทั้งหมด ${f0(a.a)} คน</h3>${row("ผู้หญิง",a.f,1,"#c9568a")}${row("สาวประเภทสอง",a.t,2,"#8a5fc0")}<p><b>ผู้ชายขอใบอนุญาตไม่ได้</b> ต้องข้ามเพศเป็นสาวประเภทสองก่อน อายุ 20 ปีขึ้นไป ใช้ฮอร์โมนโดยสมัครใจและมีแพทย์ดูแล</p><p>ข้ามเพศแล้วได้ใบอนุญาต ${f0(a.c)} คน (นับรวมในสาวประเภทสอง) ที่เหลือย้ายไปทำงานอื่น</p></div>
- <div class="card"><table><tr><td>สาวประเภทสองที่ทำงานนี้</td><td class="r num">${f1(z*100)}%${Y?n27D(z*100,Y[3],v=>f1(v)+" จุด"):""}</td></tr><tr><td>นโยบายตอนนี้จะพาไปถึง</td><td class="r num">${f0(clamp(zt,0,.95)*100)}%</td></tr><tr><td>ผู้หญิงจะเพิ่มเป็น</td><td class="r num">${f1(1+swgM("w")*L)} เท่าของเดิม</td></tr><tr><td>รายได้ต่อคน</td><td class="r num ${pr<.98?"down":pr>1.02?"up":""}">${f0(pr*100)}% ของเดิม</td></tr><tr><td>ลูกค้า</td><td class="r num">${f0((1+s.d)*100)}% ของเดิม</td></tr><tr><td>คนที่ถูกบังคับ (ประมาณ)</td><td class="r num">${f1(S.swx.t)}%</td></tr><tr><td>เงินหมุนในธุรกิจนี้</td><td class="r num">$${f1(swMo())} พันล้านต่อปี</td></tr><tr><td>รัฐจ่าย</td><td class="r num">${bt(pgC(SWGP,s)*I)} ต่อปี</td></tr></table>${mx?nwT("เร่งวิธีถูกกฎหมายครบแล้ว","on"):nwB("swgx",1,"เร่งวิธีถูกกฎหมายทุกข้อ")} ${Object.keys(SWGP).every(k=>!SWGB.test(k)||s.p[k]===2)?nwT("เปิดด้านมืดครบแล้ว","on"):nwB("swgd",1,"เปิดด้านมืดทุกข้อ")} ${swgM("bad")?nwB("swgn",1,"ล้างด้านมืด",0,1):""} ${swgOn()?nwB("swg0",1,"หยุดทุกข้อ",0,1):""}</div>
+ <div class="card"><table><tr><td>สาวประเภทสองที่ทำงานนี้</td><td class="r num">${f1(z*100)}%${Y?n27D(z*100,Y[3],v=>f1(v)+" จุด"):""}</td></tr><tr><td>นโยบายตอนนี้จะพาไปถึง</td><td class="r num">${f0(clamp(zt,0,.95)*100)}%</td></tr><tr><td>ผู้หญิงจะเพิ่มเป็น</td><td class="r num">${f1(1+swgM("w")*L)} เท่าของเดิม</td></tr><tr><td>รายได้ต่อคน</td><td class="r num ${pr<.98?"down":pr>1.02?"up":""}">${f0(pr*100)}% ของเดิม</td></tr><tr><td>ลูกค้า</td><td class="r num">${f0((1+s.d)*100)}% ของเดิม</td></tr>${frcR()}<tr><td>เงินหมุนในธุรกิจนี้</td><td class="r num">$${f1(swMo())} พันล้านต่อปี</td></tr><tr><td>รัฐจ่าย</td><td class="r num">${bt(pgC(SWGP,s)*I)} ต่อปี</td></tr></table>${mx?nwT("เร่งวิธีถูกกฎหมายครบแล้ว","on"):nwB("swgx",1,"เร่งวิธีถูกกฎหมายทุกข้อ")} ${Object.keys(SWGP).every(k=>!SWGB.test(k)||s.p[k]===2)?nwT("เปิดด้านมืดครบแล้ว","on"):nwB("swgd",1,"เปิดด้านมืดทุกข้อ")} ${swgM("bad")?nwB("swgn",1,"ล้างด้านมืด",0,1):""} ${swgOn()?nwB("swg0",1,"หยุดทุกข้อ",0,1):""}</div>
  <div class="card"><h3>ไปดูย่านบนแผนที่</h3>${NLGL.map(o=>nwB("nlgo",o.k,o.n)).join(" ")}</div>
  ${le?"":`<div class="card">${nwR("<b>ตอนนี้ยังผิดกฎหมาย</b><p>ทุกข้อข้างล่างได้ผลแค่ 30%</p>",nwB("swgl",1,"ออกใบอนุญาตทั่วประเทศ"),0)}</div>`}
  ${window.swiW?swiW():""}
@@ -30839,11 +30840,12 @@ ZQBF=[0,8,14,22,32],ZQBK=Object.keys(ZQBP),
 zqbS=()=>S.zqbx||(S.zqbx={p:Object.fromEntries(ZQBK.map(k=>[k,0])),u:{},C:{},v:0,dg:0,H:[],Y:[],cq:-9,le:-1}),
 /* ผลมาตามเวลา u 0-1 ต่อธุรกิจ คิดจากค่าที่สะสมแล้ว */
 zqbE=f=>S&&S.zqbx?ZQBK.reduce((a,k)=>a+((S.zqbx.u[k]||{})[f]||0),0):0,zqbUp=id=>{const c=S.zqbx&&S.zqbx.C[id];return c&&S.q>=c.q?c.l:0;},
-zqbLv=()=>Object.keys(ZQBC).reduce((a,k)=>a+zqbUp(k),0),zqbRm=l=>[0,60,110,180,260][l],
-zqbCr=()=>Object.keys(ZQBC).reduce((a,k)=>a+zqbRm(zqbUp(k))*(S.zqbx.C[k]?S.zqbx.C[k].o:0)*365*3*70/1e9,0)*clamp(pcv()/8400,.5,4),
+zqbLv=()=>Object.keys(ZQBC).reduce((a,k)=>a+zqbUp(k),0),zqbRm=(l,id)=>Math.round([0,60,110,180,260][l]*({usm:.3,cnx:.6,hhn:.6,pkt:.8}[id]||1)),
+/* เมืองเตี้ยต่อออกข้าง เมืองใหญ่ต่อขึ้น */zqbFl=(id,l)=>({pkt:[0,4,5,6,7],cnx:[0,3,4,5,6],hhn:[0,3,4,5,6],usm:[0,2,2,3,4]}[id]||ZQBF)[l],
+zqbCr=()=>Object.keys(ZQBC).reduce((a,k)=>a+zqbRm(zqbUp(k),k)*(S.zqbx.C[k]?S.zqbx.C[k].o:0)*365*3*70/1e9,0)*clamp(pcv()/8400,.5,4),
 zqbM=f=>{const s=S&&S.zqbx;if(!s)return 0;const l=zqbLv(),c={w:.001,z:.0004,d:.006,t:-.006,to:.0004,h:.015}[f]||0;return zqbE(f)+l*c;},
 zqbCo=()=>pgC(ZQBP,S.zqbx),
-zqbRv=()=>(zqbE("r")*S.gdp/611*(S.zqbx.p.fr===2?1.08:1)+zqbCr())*swgL(),zqbN=()=>Math.round((zqbE("n")*1e3+Object.keys(ZQBC).reduce((a,k)=>a+zqbRm(zqbUp(k))*4.5,0))*swgL()),
+zqbRv=()=>(zqbE("r")*S.gdp/611*(S.zqbx.p.fr===2?1.08:1)+zqbCr())*swgL(),zqbN=()=>Math.round((zqbE("n")*1e3+Object.keys(ZQBC).reduce((a,k)=>a+zqbRm(zqbUp(k),k)*4.5,0))*swgL()),
 zqbBe=k=>k==="rb"&&yN()<2029?1:2,
 zqbBc=id=>.00016+.00005*ZQBC[id][4];
 window.inxK=(o=>f=>(o?o(f):0)+zqbM(f))(window.inxK);
@@ -30860,8 +30862,8 @@ function zqbHit(k,m){const u=S.zqbx.u[k];if(u)for(const f in u)u[f]*=m;}
 pgE("zqbx","ธุรกิจผู้ใหญ่แบบใหม่",ZQBV,()=>!!S.zqbx);
 function zqbTn(R){const s=zqbS();for(const k of ZQBK){const t=ZQBP[k][1][s.p[k]][2],u=s.u[k]||(s.u[k]={});for(const f of["w","z","d","t","to","h","r","n"]){const g=t[f]||0,v=u[f]||0;if(g||v){u[f]=+(v+(g-v)*.18).toFixed(5);if(Math.abs(g-u[f])<Math.abs(g)*.02+1e-5)u[f]=g;}}}
  const say=t=>{R.news.push(t);pgL(s,t);};
- for(const id in s.C){const c=s.C[id];if(S.q===c.q)say(`อาคารครบวงจร${ZQBC[id][3]}เปิดแล้ว ${ZQBF[1]} ชั้น`);if(S.q<c.q)continue;
-  /* คนเต็มแล้วต่อชั้นเอง */const dm=ZQBC[id][4]*46*(1+S.swg.d*.5+zqbE("d")*.4)*swgL()*(swLe(swLw())?1:.6),t=clamp(dm/zqbRm(c.l),.12,.97);c.o=+(c.o+(t-c.o)*.3).toFixed(3);if(c.l<4&&c.o>.82&&S.q-c.u>=6){c.l++;c.u=S.q;c.o=+(c.o*.72).toFixed(3);say(`อาคารครบวงจร${ZQBC[id][3]}คนเต็ม ต่อเป็น ${ZQBF[c.l]} ชั้น`);}}
+ for(const id in s.C){const c=s.C[id];if(S.q===c.q)say(`อาคารครบวงจร${ZQBC[id][3]}เปิดแล้ว ${zqbFl(id,1)} ชั้น`);if(S.q<c.q)continue;
+  /* คนเต็มแล้วต่อชั้นเอง */const dm=ZQBC[id][4]*46*(1+S.swg.d*.5+zqbE("d")*.4)*swgL()*(swLe(swLw())?1:.6),t=clamp(dm/zqbRm(c.l),.12,.97);c.o=+(c.o+(t-c.o)*.3).toFixed(3);if(c.l<4&&c.o>.82&&S.q-c.u>=6){c.l++;c.u=S.q;c.o=+(c.o*.72).toFixed(3);say(`อาคารครบวงจร${ZQBC[id][3]}คนเต็ม ต่อเติมเป็น ${zqbFl(id,c.l)} ชั้น ${zqbRm(c.l,id)} ห้อง`);}}
  if(S.swx&&!swgOn()&&zqbM("t"))S.swx.t=clamp(S.swx.t*(1+zqbM("t")*.05),.2,22);
  const v0=s.v;s.v=+zqbRv().toFixed(3);s.dg=+(s.dg*.5+(s.v-v0)*.55/S.gdp*400*.5).toFixed(4);
  if(S.q%4===0){s.Y.push([Math.floor(yN()),s.v,zqbN()]);if(s.Y.length>40)s.Y.shift();}
@@ -30869,46 +30871,176 @@ function zqbTn(R){const s=zqbS();for(const k of ZQBK){const t=ZQBP[k][1][s.p[k]]
  pgQ("zqbx",s,ZQBV,.08,d=>d);}
 eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{swgS();zqbTn(R);}catch(e){console.error(e);}})(eraEvents);
 /* ---------- อาคารบนแผนที่ ---------- */
-const zqbO=Object.keys(ZQBC).map((k,i)=>{const c=ZQBC[k],a=(c[2]+90)/57.29578;return{k:"zqb"+k,t:"zqb",id:k,i:i*11+3,j:i,la:c[0],lo:c[1],n:"อาคารครบวงจร "+c[3],w:84,d:62,get h(){return S&&S.zqbx?16+ZQBF[zqbUp(k)||1]*3.4:40;},R:54,co:Math.cos(a),si:Math.sin(a),a,on:()=>!!S&&!!S.zqbx&&!!S.zqbx.C[k]};});
+const zqbO=Object.keys(ZQBC).map((k,i)=>{const c=ZQBC[k],a=(c[2]+90)/57.29578;return{k:"zqb"+k,t:"zqb",id:k,i:i*11+3,j:i,la:c[0],lo:c[1],n:"อาคารครบวงจร "+c[3],w:84,d:62,get h(){return S&&S.zqbx?zqbFl(k,zqbUp(k)||1)*3.4+16:40;},R:54,co:Math.cos(a),si:Math.sin(a),a,on:()=>!!S&&!!S.zqbx&&!!S.zqbx.C[k]};});
 zqbO.forEach(o=>SCNH.push({o:{la:o.la,lo:o.lo},ok:o.on,w:106,d:106,fn:(X,Y)=>{scnXy(o);const x=(X-o.xy[0])/o.u,y=-(Y-o.xy[1])/o.u,p=x*o.co+y*o.si,q=-x*o.si+y*o.co;return Math.abs(p)<45&&q>-45&&q<34?1:0;}}));
-const zqbMk=o=>{const G0=vslG(),{co,si,a}=o,T=p=>[p[0]*co-p[1]*si,p[0]*si+p[1]*co,...p.slice(2)],G={bx:(x,y,w,d,z,Z,c,r=0,m=0)=>{const p=T([x,y]);G0.bx(p[0],p[1],w,d,z,Z,c,r+a,m);},q:(A,B,C,D,c,m)=>G0.q(T(A),T(B),T(C),T(D),c,m),cy:(x,y,r,z,Z,c,n,m)=>{const p=T([x,y]);G0.cy(p[0],p[1],r,z,Z,c,n,m);},dm:(x,y,r,z,Z,c,n,m)=>{const p=T([x,y]);G0.dm(p[0],p[1],r,z,Z,c,n,m);},bm:(A,B,r,c)=>G0.bm(T(A),T(B),r,c)},
+/* อาคารครบวงจร: แต่ละเมืองหน้าตาของตัวเอง ด้านหน้าคือ y ติดลบ ที่ดิน 84 x 62 */
+const zqbSty=(o,G,r,up)=>{const V=vslC,cy=5,wt=V(0xf2eee6),dk=V(0x1c1c24),st=V(0xd8d4cc),wd=V(0x5a3822),wl=V(0x8a5a34),gr=V(0x4f8a42),wa=V(0x38b8dc),gl=V(0x2c3c52),gd=V(0xc99a3a),K=NLGC,LI=[0xffd8a0,0xffc8a0,0xffe8c8,0xffb8c8].map(V),li=(a,b)=>LI[Math.floor(r(a,b)*3.99)],F=zqbFl(o.id,up);
+ /* หน้าต่างบนผนังทั้งสี่ด้าน */const win=(x,y,w,d,z,h,s=3.2,p=.6,cg=gl)=>{for(let i=0;i<Math.floor((w-1)/s);i++)for(const e of[-1,1]){const X=x-w/2+s*.65+i*s,on=r(i+z*3,e+x+5)<p;G.bx(X,y+e*(d/2+.05),s*.66,.16,z,z+h,on?li(i,z):cg,0,on?4:0);}for(let i=0;i<Math.floor((d-1)/s);i++)for(const e of[-1,1]){const Y=y-d/2+s*.65+i*s,on=r(i+z*5,e+y+15)<p;G.bx(x+e*(w/2+.05),Y,.16,s*.66,z,z+h,on?li(z,i):cg,0,on?4:0);}},
+ /* หลังคาจั่ว สันหลังคาตามแกน x หรือ y */gab=(x,y,w,d,z,h,c,al=0,ov=1.2,gc=wl)=>{const W=(al?d:w)/2+ov,D=(al?w:d)/2+ov,k=h*ov/D,p=(a,b,q)=>al?[x-b,y+a,q]:[x+a,y+b,q],zz=z-k;for(const t of[0,.35]){G.q(p(-W,-D,zz+t),p(W,-D,zz+t),p(W,0,z+h+t),p(-W,0,z+h+t),c,0);G.q(p(W,D,zz+t),p(-W,D,zz+t),p(-W,0,z+h+t),p(W,0,z+h+t),c,0);}for(const e of[-1,1]){const X=e*(W-ov);e<0?G.q(p(X,D-ov,z),p(X,-D+ov,z),p(X,0,z+h),null,gc,0):G.q(p(X,-D+ov,z),p(X,D-ov,z),p(X,0,z+h),null,gc,0);}},
+ /* หลังคาปั้นหยา */hip=(x,y,w,d,z,h,c,ov=1.2,tw=.25)=>{const W=w/2+ov,D=d/2+ov,a=Math.max(w*tw,.2),b=d>w?(d-w)/2+.2:.2;G.q([x-W,y-D,z],[x+W,y-D,z],[x+a,y-b,z+h],[x-a,y-b,z+h],c,0);G.q([x+W,y+D,z],[x-W,y+D,z],[x-a,y+b,z+h],[x+a,y+b,z+h],c,0);G.q([x+W,y-D,z],[x+W,y+D,z],[x+a,y+b,z+h],[x+a,y-b,z+h],c,0);G.q([x-W,y+D,z],[x-W,y-D,z],[x-a,y-b,z+h],[x-a,y+b,z+h],c,0);G.bx(x,y,a*2,b*2,z+h-.3,z+h+.06,c,0,0);},
+ palm=(x,y,h)=>{G.cy(x,y,.2,.2,h,V(0x8a7458),6,0);for(let i=0;i<8;i++){const a=i*.785+x,c=Math.cos(a),s=Math.sin(a),q=.45;G.q([x-s*q,y+c*q,h],[x+c*1.7-s*q,y+s*1.7+c*q,h+.75],[x+c*1.7+s*q,y+s*1.7-c*q,h+.75],[x+s*q,y-c*q,h],V(0x4c8c3e),0);G.q([x+c*1.7-s*q,y+s*1.7+c*q,h+.75],[x+c*3.1,y+s*3.1,h-.5],[x+c*1.7+s*q,y+s*1.7-c*q,h+.75],null,V(0x3f7a36),0);}},
+ rail=(x,y,w,d,z,c)=>{for(const e of[-1,1]){G.bx(x,y+e*d/2,w,.2,z,z+1.05,c,0,0);G.bx(x+e*w/2,y,.2,d,z,z+1.05,c,0,0);}},
+ tree=(x,y,h,R)=>{G.cy(x,y,.18,.2,h,V(0x7a6248),6,0);G.dm(x,y,R,h-.5,R*1.4,V([0x4a8040,0x5a9048,0x437838][Math.floor(r(x,y)*2.99)]),8,0);},
+ pool=(x,y,w,d,z)=>{G.bx(x,y,w+1.6,d+1.6,z,z+.2,V(0xe6dcc8),0,0);G.bx(x,y,w,d,z+.2,z+.26,wa,0,4);},
+ clinic=(x,y,z=.2)=>{G.bx(x,y,8.6,5,z,z+4,V(0xf4f6f4),0,0);G.bx(x,y-2.6,1.9,.12,z+1.4,z+3.4,V(0x20a068),0,4);G.bx(x,y-2.6,3.6,.14,z+2.1,z+2.75,V(0x20a068),0,4);G.bx(x,y,9.2,5.6,z+4,z+4.35,st,0,0);},
+ door=(x,y,w,c)=>{G.bx(x,y,w,.4,.2,3.6,V(0xffdca0),0,4);G.bx(x,y-3,w*.5,5.6,.28,.34,V(0x8a2038),0,0);G.bx(x,y-3.4,w+4,6.4,4.3,4.7,c,0,0);for(const e of[-1,1])G.cy(x+e*(w/2+1.4),y-6.2,.28,.2,4.3,st,8,0);},
+ sign=(x,y,w,z,h,c,b)=>{G.bx(x,y,w,.7,z,z+h,dk,0,0);const n=Math.max(3,Math.round(w/3.4));for(let i=0;i<n;i++)G.bx(x-w/2+(i+.5)*w/n,y-.45,w/n*.62,.2,z+h*.2,z+h*.8,i%2?c:b,0,4);},
+ A=V(K[o.j%7]),B=V(K[(o.j+3)%7]);
+ const T={
+ /* ตึกแฝดกระจกกับสะพานลอยฟ้า */bkk(){const H=13.6;G.bx(0,cy,62,36,.2,H,gl,0,0);for(let z=0;z<4;z++)G.bx(0,cy,62.8,36.8,3.2+z*3.4,3.65+z*3.4,wt,0,0);for(let i=0;i<21;i++)G.bx(-30+i*3,cy-18.7,.35,.9,4,H,i%2?A:B,0,4);G.bx(0,cy,63.4,37.4,H,H+.7,wt,0,0);
+  G.bx(-15,cy-19.3,20,.7,5.2,12.6,dk,0,0);for(let i=0;i<10;i++)for(let j=0;j<4;j++)G.bx(-24+i*2,cy-19.75,1.9,.2,5.5+j*1.72,7.1+j*1.72,V(K[(i+j*2+Math.floor(r(i,j)*3))%7]),0,4);door(12,cy-18.3,12,wt);clinic(27,cy-20.6);
+  for(const e of[-1,1]){const x=e*17,z0=H+.7;for(let z=0;z<F;z++){const Z=z0+z*3.3,k=1-Math.pow(z/F,3)*.3,w=22*k,d=24*k;G.bx(x,8,w,d,Z,Z+2.8,gl,0,0);G.bx(x,8,w+.7,d+.7,Z+2.75,Z+3.3,wt,0,0);win(x,8,w,d,Z+.5,2,3,.55);}const z1=z0+F*3.3,c=e<0?A:B;for(const g of[-1,1])G.bx(x+g*4,8-9,.7,.7,z0,z1,c,0,4);G.cy(x,8,3.6,z1,z1+4,wt,14,0);G.cy(x,8,.5,z1+4,z1+16,c,8,4);}
+  const zb=H+.7+Math.round(F*.55)*3.3;for(const q of[0,3.6]){G.bx(0,8,16,6,zb+q,zb+q+.5,wt,0,0);G.bx(0,8,15,5.4,zb+q+.5,zb+q+3.1,V(0xbfe0f0),0,4);}G.bx(0,8,16,6,zb+7.2,zb+7.7,wt,0,0);G.bm([-6,8,zb],[-6.4,8,zb-9],.45,st);G.bm([6,8,zb],[6.4,8,zb-9],.45,st);},
+ /* ตึกคลื่นขาวริมทะเล ระเบียงโค้งสลับทุกชั้น */pty(){G.bx(0,cy,64,34,.2,9,wt,0,0);for(const z of[4.2,8.6])G.bx(0,cy,66,36,z,z+.5,V(0x38a8c8),0,0);for(let i=0;i<18;i++)G.bx(-30+i*3.5,cy-17.1,2.6,.2,.8,4,li(i,1),0,4);door(-14,cy-17.3,12,wt);clinic(27,cy-19.6);pool(-18,8,18,14,9.1);for(let i=0;i<6;i++){G.bx(-28+i*4,cy-7,1.1,2.4,9.1,9.6,wt,0,0);G.cy(-26+i*4,cy-7,1.4,11.4,11.6,i%2?A:V(0x38a8c8),8,0);}
+  const n=14;for(let z=0;z<F;z++){const Z=9.1+z*3.2;for(let i=0;i<n;i++){const x=-9+i*3,s=Math.sin(i*.55+z*.42)*2.6;G.bx(x,9+s,3.05,13,Z,Z+.45,wt,0,0);G.bx(x,9+s*.5,3,10,Z+.45,Z+3.2,r(i,z)<.5?li(i,z):gl,0,r(i,z)<.5?4:0);G.bx(x,9+s-6.4,3.05,.2,Z+.45,Z+1.4,V(0xa8dce8),0,0);G.bx(x,9+s+6.4,3.05,.2,Z+.45,Z+1.4,V(0xa8dce8),0,0);}}
+  const z1=9.1+F*3.2;G.bx(10.5,9,40,12,z1,z1+.6,wt,0,0);sign(10.5,3.4,30,z1+.6,5,V(0x40d8f0),A);for(const[x,y]of[[-34,-15],[-30,-17],[36,-14],[37,20],[-37,22]])palm(x,y,8);},
+ /* รีสอร์ตขั้นบันไดล้อมสระ ชั้นล่างเป็นซุ้มโค้งแบบเมืองเก่าภูเก็ต */pkt(){const cr=V(0xf4e2b8),pk=V(0xe8a898),bl=V(0x8cc0c8),tl=V(0xb85838);pool(0,2,26,16,.2);G.cy(9,2,3.4,.4,.5,wa,18,4);for(let i=0;i<7;i++){for(const y of[-8.5,12.5]){G.bx(-11+i*3.6,y,1,2.3,.2,.75,wt,0,0);if(i%2)G.cy(-9.4+i*3.6,y,1.5,2.6,2.8,i%4>1?pk:cr,8,0);}}
+  const wing=(x,y,w,d,dx,dy)=>{for(let z=0;z<F;z++){const Z=.2+z*3.3,sx=dx*z*1.15,sy=dy*z*1.15,W=w-Math.abs(dx)*z*2.3,D=d-Math.abs(dy)*z*2.3;if(W<4||D<4)break;const X=x+sx,Y=y+sy;G.bx(X,Y,W,D,Z,Z+3,[cr,pk,bl][z%3],0,0);G.bx(X,Y,W+.6,D+.6,Z+3,Z+3.3,wt,0,0);win(X,Y,W,D,Z+.5,2,3.2,.6);for(let i=0;i<Math.floor(Math.max(W,D)/4);i++){const q=-Math.max(W,D)/2+2+i*4;W>D?G.dm(X+q,Y-dy*(D/2),1,Z+3.3,1.1,gr,6,0):G.dm(X-dx*(W/2),Y+q,1,Z+3.3,1.1,gr,6,0);}}};
+  wing(-31,3,16,40,-.6,0);wing(31,3,16,40,.6,0);wing(0,23,44,15,0,.6);hip(-31-F*.6,3,9,24,.2+F*3.3,4,tl);hip(31+F*.6,3,9,24,.2+F*3.3,4,tl);hip(0,23+F*.6,30,8,.2+F*3.3,4,tl);
+  /* ล็อบบี้หน้า */G.bx(0,-15,34,8,.2,7.6,cr,0,0);for(let i=0;i<8;i++){const x=-14.7+i*4.2;G.bx(x,-19.1,2.7,.2,.3,3.2,li(i,2),0,4);G.dm(x,-19.1,1.35,3.2,1.2,li(i,2),10,4);G.bx(x,-19.1,1.5,.2,5,7,V(0x3a7a78),0,0);}G.bx(0,-15,35,9,4.4,4.8,wt,0,0);gab(0,-15,34,8,7.6,3.4,tl,0,1.2,cr);sign(0,-19.8,14,8,2.4,A,B);clinic(27,-20);for(const[x,y]of[[-16,-7],[16,-7],[-16,14],[16,14],[-37,-20],[-20,-21],[20,-9]])palm(x,y,7.5);},
+ /* เรือนล้านนา หลังคาจั่วซ้อนมีกาแล ผนังขาวกับไม้สัก */cnx(){const rf=V(0x9a5a40),rl=V(0xb06c4c);const H=(x,y,w,d,f,al,h=6)=>{for(let z=0;z<f;z++){const Z=.2+z*3.4,up2=z>=f-1;G.bx(x,y,w,d,Z,Z+3.4,up2?V(0xb07a4c):wt,0,0);G.bx(x,y,w+1.6,d+1.6,Z+3.2,Z+3.5,wd,0,0);win(x,y,w,d,Z+.7,1.9,3.4,.65,wd);if(z){rail(x,y,w+1.5,d+1.5,Z,wd);}for(let i=0;i<=Math.floor(w/5);i++)for(const e of[-1,1])G.bx(x-w/2+i*w/Math.floor(w/5),y+e*(d/2+.7),.35,.35,Z,Z+3.3,wd,0,0);}
+   const z=.2+f*3.4;{const W=(al?d:w)/2+2.2;for(const e of[-1,1])for(const g of[-1,1]){const D=(al?w:d)/2+2.2,q=z-h*2.2/D;al?G.bm([x+e*D,y+g*W,q+.5],[x,y+g*W,z+h+.5],.22,gd):G.bm([x+g*W,y+e*D,q+.5],[x+g*W,y,z+h+.5],.22,gd);}}gab(x,y,w,d,z,h,rf,al,2.2,wl);gab(x,y,w*(al?1.02:.62),d*(al?.62:1.02),z+1.1,h,rl,al,1.8,wl);const L=(al?d:w)/2,k=al?.62:.62;for(const e of[-1,1])for(const g of[-1,1]){const q=e*(L*k+1.8);al?G.bm([x,y+q,z+h+1.1],[x+g*1.5,y+q,z+h+3.8],.16,gd):G.bm([x+q,y,z+h+1.1],[x+q,y+g*1.5,z+h+3.8],.16,gd);}};
+  H(0,12,40,18,F,0,8);H(-28,0,15,30,Math.max(2,F-1),1,7);H(28,3,15,24,Math.max(2,F-1),1,7);H(0,-14,18,8,2,1,5.5);
+  G.bx(0,-4,34,9,.2,.35,V(0xb89a70),0,0);pool(0,-3.6,16,5,.3);for(let i=0;i<22;i++){const x=-31+i*2.95;G.bm([x,-20.5,5.2],[x+1.48,-20.5,4.9],.04,wd);G.cy(x,-20.5,.42,4,4.9,V([0xffb050,0xff7048,0xffd070][i%3]),8,4);}for(const x of[-31,-10.5,10.5,31])G.cy(x,-20.5,.12,.2,5.4,wd,6,0);door(0,-18.4,8,wl);clinic(27,-16);for(const[x,y]of[[-16,-8],[16,-8],[-20,-17],[14,-17]])tree(x,y,4.5,2.2);},
+ /* หอกลมกระจกทองกับโคมแดงแบบหาดใหญ่ */hdy(){const rd=V(0xc8282c);G.bx(0,cy,62,34,.2,12,V(0x7a2024),0,0);for(const z of[3.8,7.6,11.6])G.bx(0,cy,63.4,35.4,z,z+.5,gd,0,0);for(const z of[.8,4.6,8.4])win(0,cy,62,34,z,2.6,3.1,.75);door(0,cy-17.3,14,rd);clinic(26,cy-19.6);for(let i=0;i<17;i++){const x=-29+i*3.6;if(Math.abs(x)<9||x>20)continue;G.cy(x,cy-18.8,.08,9.6,11.4,dk,5,0);G.dm(x,cy-18.8,.95,8.3,1.5,V(0xff4030),10,4);G.cy(x,cy-18.8,.7,7.9,8.3,gd,8,0);}
+  const R=12.5;for(let z=0;z<F;z++){const Z=12.2+z*3.3;G.cy(0,8,R,Z,Z+2.8,V(z%2?0x8a6a30:0x9a783a),30,0);G.cy(0,8,R+.8,Z+2.75,Z+3.3,gd,30,0);for(let i=0;i<20;i++){const a=i*.3142;if(r(i,z)<.6)G.bx(Math.cos(a)*(R+.02),8+Math.sin(a)*(R+.02),.3,2.4,Z+.4,Z+2.5,li(i,z),a,4);}}
+  const z1=12.2+F*3.3;G.cy(0,8,R+3,z1,z1+1,rd,30,0);G.cy(0,8,R+2.4,z1+1,z1+4,V(0xffd890),30,4);G.cy(0,8,R+3.4,z1+4,z1+4.8,rd,30,0);G.dm(0,8,R,z1+4.8,6,gd,30,0);G.cy(0,8,.4,z1+10,z1+19,rd,8,4);for(const e of[-1,1]){G.bx(e*23,8,12,16,12.1,15.6,wt,0,0);hip(e*23,8,12,16,15.6,4,V(0x2f7a58),2);}},
+ /* แคน: ลำไม้ไผ่สูงต่ำเรียงกัน */kkn(){const bb=[0xd8b468,0xc8a050,0xe0c080].map(V);G.bx(0,cy,60,32,.2,10.4,V(0xb86a3a),0,0);for(const z of[3.4,6.8,10.2])G.bx(0,cy,61,33,z,z+.45,V(0xf0dcb0),0,0);for(const z of[.8,4.2,7.6])win(0,cy,60,32,z,2.2,3.2,.6);for(let i=0;i<20;i++)for(let j=0;j<3;j++)G.bx(-28.5+i*3,cy-16.5,1,.2,3.95+j*0+(i+j)%2*.5+j*2,4.7+(i+j)%2*.5+j*2,V([0xd84a3a,0xe8b030,0x3a8a78][(i+j)%3]),0.78,4);door(-10,cy-16.3,12,V(0xb86a3a));clinic(25,cy-18.6);
+  const N=8;for(let i=0;i<N;i++)for(let j=0;j<2;j++){const x=-21+i*6,y=4+j*9,f=Math.max(3,Math.round(F*(1-.095*(N-1-i))-j*1.5)),z0=10.6,z1=z0+f*3.3;G.cy(x,y,3.3,z0,z1,bb[(i+j)%3],14,0);for(let z=0;z<f;z++){const Z=z0+z*3.3;if(z%4===3)G.cy(x,y,3.55,Z+2.8,Z+3.3,V(0x7a5228),14,0);for(let a=0;a<5;a++){const t=-2.6+a*.63+(j?3.1416:0),on=r(i*5+a,z+j*9)<.6;G.bx(x+Math.cos(t)*3.25,y+Math.sin(t)*3.25,.3,1.2,Z+.6,Z+2.4,on?li(a,z):gl,t,on?4:0);}}G.cy(x,y,2.7,z1,z1+.7,V(0x4a3018),14,0);G.cy(x,y,1.6,z1+.7,z1+1.1,A,12,4);}
+  const zb=10.6+Math.round(F*.3)*3.3;G.bx(0,8.5,50,17.6,zb,zb+2.4,V(0x5a3418),0,0);G.bx(0,-.4,46,.3,zb+.6,zb+1.8,B,0,4);},
+ /* ทรงไหบ้านเชียง ป่องกลาง ลายก้นหอยแดงบนครีม */udn(){const rd=V(0xa83c28),cm=V(0xe8d2ac);G.bx(0,cy,58,32,.2,8.4,cm,0,0);for(const z of[4,8.2])G.bx(0,cy,59.4,33.4,z,z+.5,rd,0,0);for(const z of[.8,4.8])win(0,cy,58,32,z,2.4,3.2,.6);door(0,cy-16.3,12,rd);clinic(25,cy-18.6);
+  const f=F,R0=z=>{const t=z/f;return 9+8*Math.sin(Math.min(1,t*1.12)*2.7)**1.1-(t>.86?(t-.86)*10:0);};for(let z=0;z<f;z++){const Z=8.7+z*3.3,R=R0(z+.5);G.cy(0,7,R,Z,Z+3.3,cm,36,0);G.cy(0,7,R+.6,Z+3,Z+3.3,V(0xd8bc90),36,0);for(let i=0;i<26;i++){const a=i*.24166,s=Math.sin(a*3+z*.7),q=s>.35;if(q)G.bx(Math.cos(a)*R,7+Math.sin(a)*R,.5,R*.25,Z,Z+3,rd,a,0);else if(r(i,z)<.6)G.bx(Math.cos(a)*(R+.02),7+Math.sin(a)*(R+.02),.3,1.9,Z+.6,Z+2.6,li(i,z),a,4);}}
+  const z1=8.7+f*3.3;G.cy(0,7,R0(f)+2.6,z1,z1+1.2,rd,36,0);G.cy(0,7,R0(f)+1.6,z1+1.2,z1+1.5,V(0xffc890),36,4);for(let i=0;i<6;i++){const a=i*1.047;G.dm(Math.cos(a)*4,7+Math.sin(a)*4,1.3,z1+1.3,2,gr,7,0);}},
+ /* หอบิดดินเผาด่านเกวียน หมุนทีละชั้น */nma(){const tc=V(0xb0603a),td=V(0x7a3a26),sn=V(0xd8b890);for(let k=0;k<3;k++){const w=62-k*7,d=36-k*5,z=.2+k*4;G.bx(0,cy+1,w,d,z,z+4,[sn,tc,sn][k],0,0);G.bx(0,cy+1,w+1,d+1,z+3.6,z+4.1,td,0,0);win(0,cy+1,w,d,z+.8,2.3,3.3,.6);for(let i=0;i<Math.floor(w/5);i++)G.dm(-w/2+2.5+i*5,cy+1-d/2+1.2,1,z+4.1,1.2,gr,6,0);}door(-8,cy-17.2,12,tc);clinic(26,cy-19.4);
+  for(let z=0;z<F;z++){const Z=12.3+z*3.3,a=z*.075;G.bx(0,7,22,22,Z,Z+2.8,V(0x3a2a2a),a,0);G.bx(0,7,24,24,Z+2.7,Z+3.3,z%2?tc:sn,a,0);const c=Math.cos(a),s=Math.sin(a);for(let q=0;q<4;q++){const b=a+q*1.5708,C=Math.cos(b),S1=Math.sin(b);for(let i=0;i<6;i++)if(r(i+q*7,z)<.6){const u=-8.6+i*3.44;G.bx(C*11.05-S1*u,7+S1*11.05+C*u,.25,2.5,Z+.4,Z+2.4,li(i,z),b,4);}G.bx(C*11.6-S1*11.6,7+S1*11.6+C*11.6,1,1,Z,Z+3.3,q%2?A:td,b,q%2?4:0);}}
+  const z1=12.3+F*3.3,a=F*.075;G.bx(0,7,20,20,z1,z1+3,td,a,0);G.bx(0,7,16,16,z1+3,z1+6,tc,a+.2,0);G.bx(0,7,10,10,z1+6,z1+9,sn,a+.4,0);},
+ /* ตึกกระจกมรกต สอบเข้าและปาดยอดเฉียง */ubn(){const em=V(0x1c7a60),el=V(0x3fae88);G.bx(0,cy,60,34,.2,8.8,wt,0,0);for(const z of[4.2,8.6])G.bx(0,cy,61.4,35.4,z,z+.5,el,0,0);for(const z of[.8,5])win(0,cy,60,34,z,2.6,3.1,.6,em);door(0,cy-17.3,14,wt);clinic(25,cy-19.6);const kk=z=>1-.32*Math.pow(z/F,1.6);for(let z=0;z<F;z++){const Z=9.1+z*3.2,k=kk(z),w=34*k,d=22*k,X=-12*(1-k);G.bx(X,7,w,d,Z,Z+3.05,em,0,0);G.bx(X,7,w+.15,d+.15,Z+3,Z+3.2,el,0,0);for(let i=0;i<9;i++)for(const e of[-1,1]){const x=X-w/2+(i+.5)*w/9,on=r(i+e*3,z)<.42;G.bx(x,7+e*(d/2+.04),w/9*.84,.12,Z+.25,Z+2.85,on?li(i,z):(i+z)%5?em:el,0,on?4:0);}for(let i=0;i<6;i++)for(const e of[-1,1]){const y=7-d/2+(i+.5)*d/6,on=r(i+e*7,z+3)<.42;G.bx(X+e*(w/2+.04),y,.12,d/6*.84,Z+.25,Z+2.85,on?li(z,i):em,0,on?4:0);}}
+  const z1=9.1+F*3.2,k=kk(F),w=17*k,d=11*k,X=-12*(1-k),h=Math.max(6,F*.5);G.q([X-w,7-d,z1+h],[X+w,7-d,z1],[X+w,7+d,z1],[X-w,7+d,z1+h],el,0);G.q([X-w,7-d,z1],[X+w,7-d,z1],[X-w,7-d,z1+h],null,em,0);G.q([X+w,7+d,z1],[X-w,7+d,z1],[X-w,7+d,z1+h],null,em,0);G.q([X-w,7+d,z1],[X-w,7-d,z1],[X-w,7-d,z1+h],[X-w,7+d,z1+h],em,0);for(const e of[-1,1])G.bm([X-w,7+e*d,z1+h],[X+w,7+e*d,z1],.35,V(0x70ffc0),4);},
+ /* ตึกโรงแรมรถไฟยุคเก่า ครีมแดง มีหอนาฬิกาและระเบียงไม้ */hhn(){const cr=V(0xf6ead0),rd=V(0xb03a30),wh=V(0xffffff);const W=(x,y,w,d,f)=>{for(let z=0;z<f;z++){const Z=.2+z*3.6;G.bx(x,y,w,d,Z,Z+3.6,cr,0,0);G.bx(x,y,w+3.4,d+3.4,Z+3.3,Z+3.6,wh,0,0);win(x,y,w,d,Z+.4,2.4,2.9,.6,rd);if(z)rail(x,y,w+3.2,d+3.2,Z,rd);const n=Math.max(2,Math.round(w/4));for(let i=0;i<=n;i++)for(const e of[-1,1])G.bx(x-w/2-1.5+i*(w+3)/n,y+e*(d/2+1.5),.28,.28,Z,Z+3.3,wh,0,0);}hip(x,y,w,d,.2+f*3.6,5,rd,2.4,.32);};
+  W(0,14,56,11,F);W(-26,-2,11,20,Math.max(2,F-1));W(26,0,11,16,Math.max(2,F-1));G.bx(0,12,9,9,.2,F*3.6+9,cr,0,0);for(const e of[-1,1]){G.cy(0,12+e*4.6,2.3,F*3.6+4.2,F*3.6+4.3,wh,16,0);G.bx(0,12+e*4.55,3.8,.2,F*3.6+3,F*3.6+6.8,V(0xfff0c0),0,4);G.bx(0,12+e*4.7,.25,.1,F*3.6+4.9,F*3.6+6.4,dk,0,0);}hip(0,12,9,9,F*3.6+9,9,rd,1.4,.03);pool(0,-3,20,9,.2);for(const e of[-1,1])for(let i=0;i<5;i++)G.bx(-8+i*4,-3+e*6.6,1,2.2,.2,.7,wh,0,0);G.bx(0,-15,24,7,.2,4.4,cr,0,0);hip(0,-15,24,7,4.4,3.4,rd,1.6);door(0,-18.7,8,rd);sign(0,-19.4,11,4.8,1.9,V(0xffd060),B);clinic(25,-17);for(const[x,y]of[[-15,-9],[15,-9],[-36,16],[36,18]])palm(x,y,7);},
+ /* บ้านพักหลังคามุงจากล้อมสระรูปถั่ว ใต้ดงมะพร้าว */usm(){const th=V(0xa88a58),tk=V(0x8c6e42);G.bx(0,2,76,48,.2,.3,V(0x7aa858),0,0);G.cy(-6,0,8,.3,.55,V(0xe8dcc0),26,0);G.cy(5,3,9.5,.3,.55,V(0xe8dcc0),26,0);G.cy(-6,0,7.2,.55,.62,wa,26,4);G.cy(5,3,8.7,.55,.63,wa,26,4);const hut=(x,y,w,d,f,h)=>{for(let z=0;z<f;z++){const Z=.6+z*3.1;G.bx(x,y,w,d,Z,Z+3,z%2?wl:V(0xf0e4c8),0,0);G.bx(x,y,w+2.4,d+2.4,Z-.2,Z,wd,0,0);if(z)rail(x,y,w+2.3,d+2.3,Z,wd);win(x,y,w,d,Z+.5,2,2.6,.7,wd);}hip(x,y,w,d,.6+f*3.1,h,th,2.2,.06);hip(x,y,w*.6,d*.6,.6+f*3.1+h*.45,h*.72,tk,1,.05);};
+  hut(0,22,22,11,F+1,8);for(const[x,y]of[[-30,18],[-32,3],[-29,-11],[30,19],[32,4],[-17,18.5]])hut(x,y,8.5,8.5,Math.max(1,F-1),5.5);hut(0,-15.5,18,7,1,6);door(0,-19.2,7,wd);clinic(27,-14);for(let i=0;i<14;i++){const a=i*.449;G.bx(Math.cos(a)*18.5,2+Math.sin(a)*13.4,1,2.2,.3,.75,wt,a,0);}for(let i=0;i<20;i++){const x=-36+r(i,31)*72,y=-13+r(i,32)*41;if(Math.hypot(x/19,(y-2)/13)>1.05)palm(x,y,7+r(i,33)*5);}for(let i=0;i<9;i++){G.cy(-12+i*3,-9.5,.07,.3,1.6,wd,5,0);G.dm(-12+i*3,-9.5,.28,1.6,.5,V(0xffb050),6,4);}},
+ /* ตู้คอนเทนเนอร์ซ้อนในโครงเหล็กโรงงาน */ryg(){const C=[0xd8562c,0x2a7a9a,0xe8b030,0x3a8a5a,0xd8d8d0,0x8a3a5a].map(V),sl=V(0x4a5058),yl=V(0xf0b820);G.bx(0,cy,62,34,.2,8,V(0x9a9a96),0,0);for(let i=0;i<30;i++)G.bx(-30+i*2.07,cy-17.1,.25,.3,.2,8,sl,0,0);for(const z of[.8,4.6])win(0,cy,62,34,z,2.3,4.1,.7);G.bx(0,cy,63,35,8,8.5,yl,0,0);door(-12,cy-17.3,13,yl);clinic(26,cy-19.6);
+  for(let z=0;z<F;z++){const Z=8.6+z*3.1;G.bx(0,8,48,20,Z,Z+.25,sl,0,0);for(let i=0;i<7;i++)for(const e of[-1,1]){if(r(i+e*9,z)<.1)continue;const x=-20+i*6.7,j=(r(i,z+e*5)-.5)*2.4,c=C[Math.floor(r(i*3+e,z*2+1)*5.99)];G.bx(x,8+e*5+j,6.1,9.4,Z+.25,Z+3,c,0,0);const on=r(i+4,z+e)<.65;G.bx(x,8+e*9.75+j,4.6,.2,Z+.7,Z+2.6,on?li(i,z):gl,0,on?4:0);for(let q=0;q<4;q++)for(const g of[-1,1])G.bx(x+g*3.08,8+e*5+j-3.6+q*2.4,.08,.5,Z+.4,Z+2.9,sl,0,0);}}
+  const z1=8.6+F*3.1;for(const e of[-1,1])for(let i=0;i<5;i++)G.bx(-24+i*12,8+e*11.4,.7,.7,.2,z1+3,yl,0,0);for(const e of[-1,1])for(let z=0;z<F;z+=4){const Z=8.6+z*3.1,Y=Math.min(z1,Z+12.4);for(let i=0;i<4;i++)G.bm([-24+i*12,8+e*11.4,i%2?Z:Y],[-12+i*12,8+e*11.4,i%2?Y:Z],.22,yl);}G.bx(0,8,50,24,z1+2.6,z1+3.2,sl,0,0);for(const x of[-16,-9]){G.cy(x,10,1.4,z1+3,z1+13,st,14,0);G.cy(x,10,1.5,z1+10,z1+11.2,V(0xd83a2c),14,0);G.cy(x,10,1.1,z1+13,z1+13.4,A,14,4);}sign(10,-2.6,22,z1+3.2,4.6,yl,A);}};
+ (T[o.id]||T.bkk)();};
+const zqbMk=o=>{const G0=vslG(),{co,si,a}=o,T=p=>[p[0]*co-p[1]*si,p[0]*si+p[1]*co,...p.slice(2)],G={bx:(x,y,w,d,z,Z,c,r=0,m=0)=>{const p=T([x,y]);G0.bx(p[0],p[1],w,d,z,Z,c,r+a,m);},q:(A,B,C,D,c,m)=>G0.q(T(A),T(B),T(C),D?T(D):null,c,m),cy:(x,y,r,z,Z,c,n,m)=>{const p=T([x,y]);G0.cy(p[0],p[1],r,z,Z,c,n,m);},dm:(x,y,r,z,Z,c,n,m)=>{const p=T([x,y]);G0.dm(p[0],p[1],r,z,Z,c,n,m);},bm:(A,B,r,c,m)=>G0.bm(T(A),T(B),r,c,m)},
  up=zqbUp(o.id),r=(p,q)=>sfH(p*7+o.i,q*5+2),K=NLGC,cA=K[o.j%7],cB=K[(o.j+3)%7],V=vslC,wt=V(0xfff2dc),dk=V(0x1c1c24),gl=V(0x2c3c52),st=V(0xd8d4cc),A=V(cA),B=V(cB),W=V(0xe9e4da);
  /* ลานหน้า ทางรถเข้า และรั้วต้นไม้ */G.bx(0,0,84,62,.05,.2,V(0xb4aea2),0,0);G.bx(0,-24.5,70,8,.2,.28,V(0x55565c),0,0);for(const e of[-1,1])G.bx(e*31,-29.5,8,3.6,.2,.29,V(0x55565c),0,0);G.bx(0,-29.4,50,2.4,.2,.8,V(0x5c8a48),0,0);
  for(let i=0;i<9;i++){const x=-24+i*6;G.cy(x,-29.4,.16,.6,3.2,V(0x7a6248),6,0);G.dm(x,-29.4,1.5,2.6,2.4,V(0x4f8a42),8,0);}for(const e of[-1,1])for(let i=0;i<7;i++){const y=-16+i*7.4;G.cy(e*39.6,y,.2,.2,3.8,V(0x7a6248),6,0);G.dm(e*39.6,y,2.1,3,3.4,V([0x4a8040,0x5a9048,0x437838][i%3]),8,0);}
  if(!up){/* กำลังสร้าง */const c=S.zqbx.C[o.id],f=clamp(1-(c.q-S.q)/4,.2,1),n=Math.ceil(f*7);G.bx(0,4,60,36,.2,.6,V(0x8e887c),0,0);for(let z=0;z<n;z++){G.bx(0,6,z<3?58:26,z<3?34:24,3.6+z*3.6,4+z*3.6,V(0xa8a296),0,0);for(let i=0;i<(z<3?6:3);i++)for(const e of[-1,1])G.bx((i-(z<3?2.5:1))*(z<3?10.5:10),6+e*(z<3?14:10),.9,.9,.6+z*3.6,3.7+z*3.6,V(0x9a9488),0,0);}
   G.bx(-34,18,1.6,1.6,.2,46,V(0xe0a020),0,0);G.bx(-20,18,48,1.2,44,45.4,V(0xe0a020),0,0);G.bx(-38,18,4,2.6,41.5,44,V(0x6a6a6a),0,0);G.bm([-6,18,44],[-6,18,26],.12,dk);const m=vslUp(G0.M.v);vslIn(m,[0,0,0,1,0,0,0,0]);return[{m}];}
- const F=ZQBF[up],H=13.6,X=62,D=36,cy=5;
- /* ฐานสี่ชั้น กระจกกับครีบไฟ */G.bx(0,cy,X,D,.2,H,gl,0,0);for(let z=0;z<4;z++)G.bx(0,cy,X+.8,D+.8,3.2+z*3.4,3.65+z*3.4,W,0,0);for(let i=0;i<21;i++){const x=-X/2+1+i*3;G.bx(x,cy-D/2-.7,.35,.9,4,H,i%2?A:B,0,4);}for(const e of[-1,1])for(let i=0;i<9;i++)G.bx(e*(X/2+.5),cy-D/2+3+i*3.8,.7,.3,3.8,H,W,0,0);
- G.bx(0,cy,X+1.4,D+1.4,H,H+.7,W,0,0);G.bx(0,cy,X+1.6,D+1.6,H+.1,H+.4,A,0,4);
- /* จอไฟใหญ่หน้าตึก */G.bx(-15,cy-D/2-1.3,20,.7,5.2,12.6,dk,0,0);for(let i=0;i<10;i++)for(let j=0;j<4;j++)G.bx(-24+i*2,cy-D/2-1.75,1.9,.2,5.5+j*1.72,7.1+j*1.72,V(K[(i+j*2+Math.floor(r(i,j)*3))%7]),0,4);
- /* ทางเข้าและกันสาด */G.bx(12,cy-D/2-5,20,9.4,4.6,5.2,W,0,0);G.bx(12,cy-D/2-9.8,20.2,.25,4.5,5.4,A,0,4);for(const e of[-1,1])G.cy(12+e*9,cy-D/2-9,.35,.2,4.6,st,10,0);G.bx(12,cy-D/2-.3,12,.4,.2,3.8,V(0xffdca0),0,4);G.bx(12,cy-D/2-3.4,5,6,.28,.34,V(0x8a2038),0,0);
- /* คลินิกด้านข้าง */G.bx(27,cy-D/2-2.6,8.6,5,.2,4.2,V(0xf4f6f4),0,0);G.bx(27,cy-D/2-5.2,1.9,.12,1.6,3.6,V(0x20a068),0,4);G.bx(27,cy-D/2-5.2,3.6,.14,2.3,2.95,V(0x20a068),0,4);
- /* หอห้องพัก สูงตามจำนวนคน */const Q=[[7,8,26,24,F]];if(up>1)Q.push([-17,8,20,20,Math.round(F*.62)]);Q.forEach(([x,y,w,d,f],qi)=>{const z0=H+.7,z1=z0+f*3.3,c=qi?B:A;G.bx(x,y,w,d,z0,z1,gl,0,0);for(let z=0;z<f;z++){const Z=z0+z*3.3;G.bx(x,y,w+.7,d+.7,Z+2.75,Z+3.3,W,0,0);for(let i=0;i<Math.floor(w/3.2);i++){const X0=x-w/2+1.9+i*3.2;for(const e of[-1,1])if(r(i+z*13,e+qi+4)<.6)G.bx(X0,y+e*(d/2+.08),2.3,.2,Z+.5,Z+2.5,V([0xffd8a0,0xffb8c8,0xffe8c8,0xe0a0d8][Math.floor(r(z,i+qi)*3.99)]),0,4);}for(let i=0;i<Math.floor(d/3.4);i++)for(const e of[-1,1])if(r(i+z*7,e+qi+14)<.5)G.bx(x+e*(w/2+.08),y-d/2+2+i*3.4,.2,2.3,Z+.5,Z+2.5,V(r(z,i)<.5?0xffd8a0:0xffb8c8),0,4);}
-  for(const e of[-1,1])for(const g of[-1,1])G.bx(x+e*(w/2+.35),y+g*(d/2+.35),.9,.9,z0,z1+1.4,c,0,4);G.bx(x,y,w+1,d+1,z1,z1+.5,W,0,0);G.bx(x,y,w-.6,d-.6,z1+.5,z1+.56,V(0x9aa09a),0,0);for(const e of[-1,1]){G.bx(x,y+e*(d/2+.2),w+1,.3,z1+.5,z1+1.5,W,0,0);G.bx(x+e*(w/2+.2),y,.3,d+1,z1+.5,z1+1.5,W,0,0);}
-  /* ดาดฟ้า: สระกับบาร์ หรือป้ายไฟ */if(qi){G.bx(x-3,y,8,13,z1+.56,z1+.8,V(0x38b8dc),0,4);for(let i=0;i<5;i++){G.bx(x+5,y-6+i*3,3.2,1.1,z1+.56,z1+1,V(0xf4f0e8),0,0);G.cy(x+7.6,y-6+i*3,1.3,z1+2.5,z1+2.7,i%2?A:B,8,0);}}else{G.bx(x+3,y+4,12,9,z1+.5,z1+4.6,st,0,0);G.bx(x,y-d/2+1.2,w-4,.8,z1+1.4,z1+7.4,dk,0,0);for(const e of[-.6,.6])for(let i=0;i<5;i++)G.bx(x-8.8+i*4.4,y-d/2+1.2+e,3.4,.2,z1+2.2,z1+6.6,i%2?B:A,0,4);G.bx(x,y-d/2+1.2,w-3.6,1,z1+7.2,z1+7.6,wt,0,4);for(let i=0;i<4;i++)G.bx(x-9+i*2.6,y+6,1.9,1.9,z1+.5,z1+2,V(0xb8bcc0),0,0);}});
- /* สวนบนฐาน */for(let i=0;i<9;i++)G.dm(-27+i*6.7,cy-D/2+3,1.4,H+.6,1.9,V(0x4f8a42),8,0);
+  zqbSty(o,G,r,up);
  /* รถรับส่งและคนหน้าอาคาร */for(let i=0;i<6;i++){const x=-28+i*9.6+r(i,1)*2,c=V([0xf0a0c0,0x30a050,0xf2f2f0,0x22252c,0x3a6ab8,0xe8c020][i%6]);G.bx(x,-25,4.5,1.9,.5,1.25,c,0,0);G.bx(x-.2,-25,2.5,1.7,1.25,1.85,dk,0,0);}
  for(let i=0;i<34;i++){const x=-28+r(i,3)*58,y=-20+r(i,4)*5.2,h=1.62+r(i,5)*.16,c=V([0xd8406a,0x23262e,0xf0ece4,0x3a5a9a,0xc89030,0x6a3a8a][i%6]);G.bx(x,y,.44,.3,.25,h-.24,c,r(i,6)*3,0);G.bx(x,y,.22,.24,h-.24,h,V(0xf0cdb0),0,0);G.bx(x,y+.05,.26,.26,h-.06,h+.03,V(0x1c1614),0,0);}
  const m=vslUp(G0.M.v);vslIn(m,[0,0,0,1,0,0,0,0]);return[{m}];};
 SCNP.push({id:"zqbx",al:"ดูอาคาร",R:o=>o.R,ky:o=>o.id+"|"+(zqbUp(o.id)||"c"+(S.zqbx.C[o.id].q-S.q)),ls:(kw,cx,cy)=>!S||!S.zqbx||kw>9?[]:scnNr(zqbO,kw,cx,cy,o=>o.R,5,o=>o.on()),lb:(o,kw)=>kw<6?[o.n,zqbSt(o.id),0,o.h]:null,go:()=>{closeSheet();tab="world";wTab="zqbx";render();},mk:zqbMk});
-const zqbSt=id=>{const c=S.zqbx.C[id];return!c?"ยังไม่มี":S.q<c.q?`กำลังสร้าง อีก ${c.q-S.q} ไตรมาส`:`${ZQBF[c.l]} ชั้น ${zqbRm(c.l)} ห้อง คนเต็ม ${f0(c.o*100)}%`;};
+const zqbSt=id=>{const c=S.zqbx.C[id];return!c?"ยังไม่มี":S.q<c.q?`กำลังสร้าง อีก ${c.q-S.q} ไตรมาส`:`${zqbFl(id,c.l)} ชั้น ${zqbRm(c.l,id)} ห้อง คนเต็ม ${f0(c.o*100)}%`;};
 nwOn("zqbgo",k=>{const o=zqbO.find(o=>o.id===k);if(!o||!o.on())return;try{closeSheet();}catch(e){}try{go("map");}catch(e){}rsnGo(o.la,o.lo,.3,52,.5);});
 const zqbBd=id=>{const s=zqbS();if(s.C[id]||!pay(zqbBc(id)*nwIn()))return 0;s.C[id]={q:S.q+4,l:1,o:.3,u:S.q+4};pgL(s,"เริ่มสร้างอาคาร "+ZQBC[id][3]);return 1;};
 nwOn("zqbb",id=>{if(ZQBC[id]&&zqbBd(id)){nwAp(-.2);toast(`เริ่มสร้างที่${ZQBC[id][3]} เสร็จใน 1 ปี`);}});
 nwOn("zqbba",()=>{let n=0;for(const id in ZQBC)if(!zqbS().C[id]&&S.cash>=zqbBc(id)*nwIn()&&zqbBd(id))n++;if(n)nwAp(-.1*n);toast(n?`เริ่มสร้าง ${n} เมือง เสร็จใน 1 ปี`:"งบไม่พอหรือสร้างครบแล้ว");});
 nwOn("zqbp",(k,i)=>n27Set(ZQBP,zqbS(),k,i));nwOn("zqba",()=>pgAll(ZQBP,zqbS(),zqbBe,0,"ธุรกิจผู้ใหญ่แบบใหม่"));
 function zqbView(){swIni();swgS();const s=zqbS(),I=nwIn(),Y=n27Y(s),ok=ZQBK.every(k=>s.p[k]===zqbBe(k)),le=swLe(swLw()),lf=Object.keys(ZQBC).filter(k=>!s.C[k]),R=ZQBK.map(k=>[k,((s.u[k]||{}).r||0)*S.gdp/611*swgL(),((s.u[k]||{}).n||0)*1e3*swgL()]).filter(x=>x[1]>.01).sort((a,b)=>b[1]-a[1]),cr=zqbCr()*swgL(),mx=Math.max(cr,...R.map(x=>x[1]),.01),M=v=>v>=1?"$"+f1(v)+"B":"$"+f0(v*1000)+"M";
- return`<div class="card"><h3>ทำเงินปีละ ${M(s.v)}</h3><table><tr><td>คนทำงานในธุรกิจกลุ่มนี้</td><td class="r num">${f0(zqbN())} คน${n27D(zqbN(),Y&&Y[2],v=>f0(v)+" คน",50)}</td></tr><tr><td>ภาษีที่รัฐได้</td><td class="r num up">${bt(I*s.v/S.gdp)} ต่อปี</td></tr><tr><td>รัฐจ่าย</td><td class="r num">${bt(zqbCo()*I)} ต่อปี</td></tr><tr><td>คนถูกบังคับในบริการทางเพศทั้งหมด</td><td class="r num">${f1(S.swx.t)}%</td></tr></table>
+ return`<div class="card"><h3>ทำเงินปีละ ${M(s.v)}</h3><table><tr><td>คนทำงานในธุรกิจกลุ่มนี้</td><td class="r num">${f0(zqbN())} คน${n27D(zqbN(),Y&&Y[2],v=>f0(v)+" คน",50)}</td></tr><tr><td>ภาษีที่รัฐได้</td><td class="r num up">${bt(I*s.v/S.gdp)} ต่อปี</td></tr><tr><td>รัฐจ่าย</td><td class="r num">${bt(zqbCo()*I)} ต่อปี</td></tr>${frcR()}</table>
  <p>${ok?nwT("เลือกครบแล้ว","on"):nwB("zqba","","เลือกแบบโตเร็วสุดทุกข้อ",0,1)}</p></div>
  ${le?"":`<div class="card">${nwR("<b>ตอนนี้ยังผิดกฎหมาย</b><p>ทุกข้อในหน้านี้ได้ผลแค่ 30%</p>",nwB("swgl",1,"ออกใบอนุญาตทั่วประเทศ"),0)}</div>`}
- <h3 class="cat">อาคารครบวงจร</h3><div class="card"><p>ห้องทำงาน คลินิก โรงแรม และรปภ. อยู่ในตึกเดียว สร้างเสร็จใน 1 ปี คนเต็มแล้วต่อชั้นเองจนถึง 32 ชั้น</p>${lf.length>1?`<p>${nwB("zqbba","","สร้างทุกเมืองที่เหลือ "+bt(lf.reduce((a,k)=>a+zqbBc(k),0)*I),0,1)}</p>`:""}${Object.keys(ZQBC).map((k,i)=>nwR(`<b>${ZQBC[k][3]}</b><p>${zqbSt(k)}</p>${zqbUp(k)?n27Bar(s.C[k].o*100):""}`,s.C[k]?nwB("zqbgo",k,"ดูบนแผนที่"):nwB("zqbb",k,"สร้าง "+bt(zqbBc(k)*I)),i)).join("")}</div>
- ${R.length||cr>.001?`<h3 class="cat">เงินมาจากไหน</h3><div class="card">${[...R.map(x=>[ZQBP[x[0]][0],x[1],x[2]]),["อาคารครบวงจร",cr,Object.keys(ZQBC).reduce((a,k)=>a+zqbRm(zqbUp(k))*4.5,0)*swgL()]].filter(x=>x[1]>.001).sort((a,b)=>b[1]-a[1]).map((x,i)=>nwR(`<b>${x[0]}</b>${n27Bar(x[1]/mx*100)}${x[2]>1?`<p>คนทำงาน ${f0(x[2])} คน</p>`:""}`,`<span class="num">${M(x[1])}</span>`,i)).join("")}</div>`:""}
+ <h3 class="cat">อาคารครบวงจร</h3><div class="card"><p>ห้องทำงาน คลินิก โรงแรม และรปภ. อยู่ในตึกเดียว สร้างเสร็จใน 1 ปี คนเต็มแล้วต่อเติมเอง เมืองใหญ่สูงได้ถึง 32 ชั้น เมืองเก่าและเมืองทะเลเตี้ยแต่กว้าง</p>${lf.length>1?`<p>${nwB("zqbba","","สร้างทุกเมืองที่เหลือ "+bt(lf.reduce((a,k)=>a+zqbBc(k),0)*I),0,1)}</p>`:""}${Object.keys(ZQBC).map((k,i)=>nwR(`<b>${ZQBC[k][3]}</b><p>${zqbSt(k)}</p>${zqbUp(k)?n27Bar(s.C[k].o*100):""}`,s.C[k]?nwB("zqbgo",k,"ดูบนแผนที่"):nwB("zqbb",k,"สร้าง "+bt(zqbBc(k)*I)),i)).join("")}</div>
+ ${R.length||cr>.001?`<h3 class="cat">เงินมาจากไหน</h3><div class="card">${[...R.map(x=>[ZQBP[x[0]][0],x[1],x[2]]),["อาคารครบวงจร",cr,Object.keys(ZQBC).reduce((a,k)=>a+zqbRm(zqbUp(k),k)*4.5,0)*swgL()]].filter(x=>x[1]>.001).sort((a,b)=>b[1]-a[1]).map((x,i)=>nwR(`<b>${x[0]}</b>${n27Bar(x[1]/mx*100)}${x[2]>1?`<p>คนทำงาน ${f0(x[2])} คน</p>`:""}`,`<span class="num">${M(x[1])}</span>`,i)).join("")}</div>`:""}
  <h3 class="cat">ธุรกิจ</h3>${pgV(ZQBP,s,"zqbp",zqbBe,(k,i)=>n27E(ZQBP,k,i),I)}
- ${pgH(s)}<p class="note">คนทำงาน คนแสดง และลูกค้าอายุ 20 ปีขึ้นไปทุกธุรกิจ ผลกับจำนวนคนทำงานไปรวมในหน้าเพิ่มคนทำงานบริการทางเพศ รายได้ จำนวนคน และค่าก่อสร้างเป็นค่าประมาณของเกม ที่ดินทั้ง 12 แห่งติดถนนจริง แต่อาคารเป็นของสมมุติ ของจริงตอนนี้ไทยยังห้ามทั้งหนังผู้ใหญ่และของเล่นผู้ใหญ่</p>`;}
+ ${pgH(s)}<p class="note">คนทำงาน คนแสดง และลูกค้าอายุ 20 ปีขึ้นไปทุกธุรกิจ ผลกับจำนวนคนทำงานไปรวมในหน้าเพิ่มคนทำงานบริการทางเพศ รายได้ จำนวนคน และค่าก่อสร้างเป็นค่าประมาณของเกม ที่ดินทั้ง 12 แห่งติดถนนจริง แต่อาคารเป็นของสมมุติ แต่ละเมืองหน้าตาไม่เหมือนกัน ของจริงตอนนี้ไทยยังห้ามทั้งหนังผู้ใหญ่และของเล่นผู้ใหญ่</p>`;}
 nxW("goal","zqbx",["ธุรกิจผู้ใหญ่แบบใหม่","อาคารครบวงจร 12 เมือง คู่เดท ไลฟ์ หนัง ของเล่น หุ่น และเรือสำราญ"]);
 SRC.push(["สัญญาจ้างคนทำงานบริการทางเพศแบบเบลเยียม","กฎหมายเริ่มใช้ 1 ธันวาคม 2024 ให้สัญญาจ้าง ลาป่วย ลาคลอด บำนาญ และปุ่มฉุกเฉินในห้อง","https://www.npr.org/2024/12/01/nx-s1-5212435/belgium-sex-workers-labor-protections-rights-first"]);
 SRC.push(["อาคารรวมบริการทางเพศ","แนวคิดจากแผน Erotic Centre 100 ห้องของอัมสเตอร์ดัม อาคารในเกมเป็นของสมมุติ","https://www.dutchnews.nl/2023/12/amsterdam-zuid-recommended-as-best-place-for-new-erotic-centre"]);
 render=(o=>(...a)=>{if(S)try{zqbS();}catch(e){}return o(...a);})(render);
+/* ===== สายสัมพันธ์: ระบบเดิมส่งผลถึงกันจริง ===== */
+/* ต้นทาง: ชื่อ, ค่าหลัก, ช่วงที่ถือว่าเปลี่ยนเต็มที่, รูปแบบ (r = เทียบเป็นสัดส่วน), ตัวหนังสือ */
+const LKZN={
+bht:["ค่าเงินบาท",()=>S.fxv/FXB(yN())*33,4,0,v=>f1(v)+" บาทต่อดอลลาร์"],tvx:["เวลาเดินทาง",()=>tvAv(),12,0,v=>f0(v)+" นาทีต่อวัน"],rsx:["ถนนปลอดภัย",()=>rsN(),9,0,v=>"เสียชีวิต "+f1(v)+" ต่อแสนคน"],hzx:["หมอกควัน",()=>hzAv(-1),9,0,v=>"ฝุ่น "+f1(v)],
+edx:["มหาวิทยาลัย",()=>S.edx.en,14,0,v=>"ได้เรียน "+f0(v)+" จาก 100"],scx:["วิทยาศาสตร์",()=>{const a=Object.values(S.scx.K);return a.reduce((x,y)=>x+y,0)/a.length;},12,0,v=>f0(v)+"% ของชาตินำ"],egx:["วิศวกรรม",()=>S.egx.n||0,5,0,v=>"ต้นแบบผ่าน "+f0(v)],
+axx:["งานที่เครื่องทำแทน",()=>axA(),28,0,v=>f0(v)+"%"],aic:["สายพาน AI",()=>aicMw(),3000,0,v=>f0(v)+" เมกะวัตต์"],avx:["รถไร้คนขับ",()=>avxA(),35,0,v=>f1(v)+"% ของการเดินทาง"],ugc:["เมืองใต้ดิน",()=>ugcKm(),8,0,v=>f1(v)+" กม."],wir:["สายไฟลงดิน",()=>wirS().u*100,45,0,v=>f0(v)+"%"],
+rnw:["ยกเครื่องใจกลางเมือง",()=>rnwDn().length,30,0,v=>f0(v)+" ย่าน"],srx:["ซีรีส์ไทย",()=>srSk(),20,0,v=>"ฝีมือ "+f0(v)],sng:["คอนเสิร์ตโลก",()=>sgKd(),350,0,v=>"คนดู "+f0(v)+" พัน"],gmx:["วงการเกม",()=>gmxPw(),28,0,v=>"พลัง "+f0(v)],otk:["การ์ตูน",()=>zkPw(),24,0,v=>"พลัง "+f0(v)],
+mvw:["โรงหนัง",()=>mvSh(),22,0,v=>"หนังไทย "+f0(v)+"%"],bty:["ความงามไทย",()=>vyTh(),16,0,v=>"ความนิยม "+f0(v)],cbx:["คลินิกความงาม",()=>cbRp(),14,0,v=>"ชื่อเสียง "+f0(v)],bch:["ชายหาด",()=>bchQ(),12,0,v=>"น้ำสะอาด "+f0(v)],nct:["เมืองกลางคืน",()=>nctTh(),.5,1,v=>f1(v)+" ล้านคนต่อปี"],
+zqbx:["ธุรกิจผู้ใหญ่แบบใหม่",()=>S.zqbx?S.zqbx.v:0,12,0,v=>"$"+f1(v)+"B ต่อปี"],kcr:["ช่วยเลี้ยงลูก",()=>S.kcr.u*100,45,0,v=>f0(v)+"% มีที่ฝาก"],ife:["เศรษฐกิจนอกระบบ",()=>ifeFm()*100,40,0,v=>"เข้าระบบ "+f0(v)+"%"],rvl:["ริมแม่น้ำ",()=>S.rvl.w,1.5,0,v=>"น้ำสะอาด "+f1(v)],klx:["คลอง",()=>klAv(),30,0,v=>"น้ำสะอาด "+f0(v)],
+pwo:["ท่าเรือโลก",()=>pwoL().v,10,0,v=>"เรือรอ "+f0(v)],air:["สนามบินโลก",()=>airTv(),.5,1,v=>f0(v)+" ล้านคนต่อปี"],mal:["ห้าง",()=>malE().h,12,0,v=>"คึกคัก "+f0(v)],neo:["ป้ายไฟไทยทั่วโลก",()=>neoE().v,25,0,v=>f0(v)+" คะแนน"],art:["ศิลปะบนผนัง",()=>artE().a*100,25,0,v=>f0(v)+"%"],
+wlh:["เศรษฐีย้ายมาไทย",()=>wlhTh(),.6,1,v=>f0(v)+" พันคน"],enk:["คนต่างชาติในไทย",()=>Object.keys(ENKR).reduce((a,o)=>a+enkN(o),0),.3,1,v=>f1(v/1000)+" ล้านคน"],veh:["รถไฟฟ้า",()=>S.veh.e*100,45,0,v=>f0(v)+"% ของรถ"],fcx:["ศูนย์กลางการเงิน",()=>S.fcx.v,16,0,v=>"คะแนน "+f0(v)],
+mkx:["ชื่อเสียงของไทย",()=>mkA(),12,0,v=>f0(v)+" จาก 100"],ydn:["ย่านดัง",()=>ydBig().length,7,0,v=>f0(v)+" ย่าน"],bks:["ร้านหนังสือ",()=>bksEx(),1,1,v=>"ขายนอก "+f0(v*1000)+" ล้านบาท"],tnx:["โทรศัพท์และเน็ต",()=>tnkAv(S.tnx),20,0,v=>"เชื่อมต่อ "+f0(v)],twb:["ชายแดน"],mry:["แต่งงานและมีลูก"],swx:["คนถูกบังคับ"]};
+/* ปลายทาง: t ตารางนโยบาย+ช่องที่เติม / หน่วย / 1 = ยิ่งมากยิ่งดี */
+const LKZT={tvx:["เวลาเดินทาง",-1],rsx:["คนเสียชีวิตบนถนน",-1],hzx:["ฝุ่น",-1],air:["ผู้โดยสาร",1],pwo:["ตู้สินค้า",1],srx:["ฝีมือซีรีส์",1,"แต้ม"],gmx:["พลังเกม",1,"แต้ม"],otk:["พลังการ์ตูน",1,"แต้ม"],mvw:["ส่วนแบ่งหนังไทย",1,"จุด"],bty:["ความนิยมความงามไทย",1,"แต้ม"],cbx:["ชื่อเสียงคลินิก",1,"แต้ม"],
+axx:["ความพร้อม AI ของประเทศ",1,"แต้ม"],mal:["ความคึกคักของห้าง",1,"แต้ม"],nct:["ความดังของเมืองกลางคืน",1],enk:["คนต่างชาติในไทย",1],fcx:["คะแนนการเงิน",1,"แต้ม"],ydn:["ความดังของย่าน",1,"แต้ม"],mkx:["คุณภาพของไทยต่อปี",1,"แต้ม"],scx:["ความรู้ต่อปี",1,"แต้ม"],bht:["ดอลลาร์หนึ่งแลกได้",0,"บาท"],bks:["หนังสือที่ขายนอก",1],
+bch:["ความสะอาดของน้ำทะเล",1,"แต้ม"],wlh:["คะแนนดึงเศรษฐี",1,"แต้ม"],rnw:["ความคุ้มของการสร้างย่านใหม่",1],ife:["กิจการที่เข้าระบบ",1],mry:["ลูกต่อผู้หญิงหนึ่งคน",1,"คน"],sng:["คะแนนกรุงเทพฯ ในสายตาผู้จัดทัวร์",1,"แต้ม"],aic:["คะแนนไฟและคนสำหรับ AI",1,"แต้ม"],avx:["รถไร้คนขับที่เพิ่มต่อปี",1],swx:["สัดส่วนคนถูกบังคับ",-1]};
+/* [ต้นทาง, ปลายทาง, ผลเมื่อต้นทางเปลี่ยนเต็มที่, เหตุผล] ถ้าต้นทางยิ่งน้อยยิ่งดี ผลติดลบ */
+const LKZL=[
+["avx","tvx",-.05,"รถไร้คนขับวิ่งชิดกันได้ คนถึงบ้านเร็วขึ้น"],["ugc","tvx",-.04,"เดินทะลุใต้ดินไม่ต้องอ้อมแยก"],["rnw","tvx",-.03,"มีงานอยู่ใกล้รถไฟฟ้าหน้าบ้านมากขึ้น"],["axx","tvx",-.03,"งานเอกสารให้เครื่องทำ คนเข้าออฟฟิศน้อยวันลง"],
+["wir","rsx",-.05,"เสาไฟริมถนนหายไป รถหลุดโค้งไม่ชนเสา"],["ugc","rsx",-.04,"คนข้ามถนนใต้ดิน"],["tvx","rsx",.05,"ขับรถสั้นลง หลับในน้อยลง"],["veh","rsx",-.03,"รถใหม่เบรกเองได้"],
+["veh","hzx",-.06,"ท่อไอเสียหายจากถนน"],["avx","hzx",-.02,"รถไม่ติดเครื่องทิ้งไว้"],["tvx","hzx",.04,"รถวิ่งสั้นลง ควันน้อยลง"],
+["bch","air",.05,"น้ำทะเลใส คนบินมาเล่นเพิ่ม"],["srx","air",.03,"แฟนซีรีส์บินมาดูที่ถ่ายทำ"],["sng","air",.03,"แฟนเพลงบินมาดูคอนเสิร์ตกรุงเทพฯ"],["nct","air",.03,"คนบินมาเที่ยวกลางคืน"],["cbx","air",.03,"คนไข้ต่างชาติบินมาทำสวย"],["bht","air",.05,"เงินบาทถูกลง เที่ยวไทยถูกลง"],["hzx","air",-.03,"ฟ้าใส เครื่องบินลงได้ทั้งปี"],
+["bht","pwo",.05,"ของไทยถูกลงในสายตาคนซื้อ ตู้ออกเพิ่ม"],["mkx","pwo",.05,"ของไทยมีชื่อ สั่งซ้ำมากขึ้น"],["aic","pwo",.02,"เซิร์ฟเวอร์และชิปลงเรือที่แหลมฉบัง"],["axx","pwo",.03,"เครนอัตโนมัติยกได้ทั้งคืน"],
+["otk","srx",2.5,"การ์ตูนไทยถูกซื้อไปทำซีรีส์"],["bks","srx",2,"นิยายขายดีเป็นบทซีรีส์ที่ไม่ต้องเดา"],["sng","srx",1.5,"นักร้องดังมาเล่น คนดูตามมา"],["bty","srx",1.5,"ช่างแต่งหน้าไทยเก่งขึ้น ภาพสวยขึ้น"],["art","srx",1,"เมืองมีฉากให้ถ่ายโดยไม่ต้องสร้าง"],
+["otk","gmx",3,"ตัวการ์ตูนไทยกลายเป็นเกม"],["edx","gmx",2,"มีคนเขียนโปรแกรมให้จ้าง"],["axx","gmx",2,"AI ช่วยทำฉาก ทีมเล็กทำเกมใหญ่ได้"],["tnx","gmx",2,"เน็ตเร็ว แข่งเกมกับต่างชาติได้"],
+["gmx","otk",2.5,"คนเล่นเกมไทยตามไปอ่านการ์ตูน"],["art","otk",1.5,"ศิลปินกำแพงหันมาวาดการ์ตูน"],["bks","otk",2,"มีร้านวางขายมากขึ้น"],
+["srx","mvw",4,"นักแสดงซีรีส์พาคนเข้าโรงหนัง"],["mal","mvw",1.5,"ห้างคึกคัก โรงหนังในห้างก็เต็ม"],["neo","mvw",1.5,"ป้ายไฟไทยโฆษณาหนังไทยได้ทั้งโลก"],
+["srx","bty",3,"คนดูอยากใช้แป้งแบบนางเอก"],["sng","bty",2,"แฟนเพลงซื้อของที่นักร้องใช้"],["cbx","bty",2,"คลินิกดังขายครีมต่อได้"],["nct","bty",1,"คนแต่งหน้าออกเที่ยวมากขึ้น"],
+["scx","cbx",2,"งานวิจัยผิวและเซลล์ไปถึงคลินิก"],["edx","cbx",1.5,"หมอและพยาบาลจบใหม่มากขึ้น"],["bty","cbx",2,"คนที่ชอบเครื่องสำอางไทยไว้ใจคลินิกไทย"],["wlh","cbx",1,"ลูกค้ากระเป๋าหนักอยู่ในเมืองแล้ว"],
+["aic","axx",4,"มีเครื่องในประเทศให้เช่าใช้"],["edx","axx",2,"มีคนทำเป็น"],["scx","axx",3,"งานวิจัยคณิตศาสตร์และชิปหนุนอยู่"],["tnx","axx",1.5,"ข้อมูลวิ่งถึงกันทั้งประเทศ"],
+["bty","mal",2,"ชั้นหนึ่งเต็มด้วยเคาน์เตอร์แบรนด์ไทย"],["nct","mal",1.5,"ห้างปิดดึกขึ้น"],["air","mal",2.5,"นักท่องเที่ยวลงเครื่องแล้วมาเดินห้าง"],["tvx","mal",-2,"เลิกงานแล้วยังมีแรงเดิน"],["wlh","mal",2,"เศรษฐีใหม่ช็อปทุกสัปดาห์"],["ugc","mal",1.5,"ทางใต้ดินเข้าห้างได้ไม่เปียกฝน"],
+["sng","nct",.05,"จบคอนเสิร์ตแล้วไปต่อ"],["avx","nct",.04,"ดื่มแล้วกลับบ้านได้โดยไม่ต้องขับ"],["zqbx","nct",.05,"ร้านใหม่มีใบอนุญาต คนกล้าเข้า"],["neo","nct",.03,"ป้ายไฟทำให้ถนนกลางคืนน่าเดิน"],["wir","nct",.02,"ถนนโล่ง เห็นไฟทั้งย่าน"],
+["edx","enk",.04,"นักศึกษาต่างชาติอยู่ต่อ"],["fcx","enk",.04,"ธนาคารย้ายพนักงานเข้ามา"],["aic","enk",.03,"วิศวกรชิปจากไต้หวันและญี่ปุ่นย้ายมา"],["bht","enk",.03,"เงินบาทถูก อยู่ไทยได้นานขึ้น"],["kcr","enk",.02,"มีที่ฝากลูก ครอบครัวต่างชาติกล้าย้ายมา"],
+["wlh","fcx",3,"มีเงินให้ธนาคารดูแล"],["edx","fcx",2,"นักบัญชีและนักการเงินพอจ้าง"],["tnx","fcx",2,"ระบบซื้อขายไม่ล่ม"],["ife","fcx",2,"ร้านค้ามีบัญชี กู้ได้"],["mkx","fcx",1.5,"โลกเชื่อชื่อประเทศไทย"],
+["srx","ydn",3,"ฉากในซีรีส์ทำให้ซอยธรรมดาคนแน่น"],["art","ydn",3,"กำแพงสวย คนมาถ่ายรูป"],["wir","ydn",2,"ไม่มีสายไฟบังตึกเก่า"],["klx","ydn",2,"ริมคลองไม่เหม็น ร้านเปิดได้"],["enk","ydn",2,"ร้านของชาติใหม่ทำให้ย่านมีเอกลักษณ์"],
+["egx","mkx",.12,"ของที่ออกแบบเองดีกว่าของที่รับจ้างทำ"],["axx","mkx",.08,"หุ่นยนต์ตรวจของเสียก่อนออกโรงงาน"],["scx","mkx",.1,"วัสดุดีขึ้น"],
+["aic","scx",.2,"มีเครื่องให้นักวิจัยคำนวณ"],["edx","scx",.16,"มีคนเรียนต่อปริญญาเอก"],["egx","scx",.12,"ต้นแบบที่พังสอนอะไรมากกว่าตำรา"],
+["air","bht",-.5,"นักท่องเที่ยวแลกเงินบาทเพิ่ม"],["pwo","bht",.3,"ของค้างท่า เงินส่งออกเข้าช้า"],["fcx","bht",-.5,"เงินต่างชาติพักในกรุงเทพฯ"],["aic","bht",-.3,"ส่งออกเซิร์ฟเวอร์ได้ดอลลาร์"],
+["srx","bks",.12,"คนดูจบแล้วซื้อนิยายต้นฉบับ"],["otk","bks",.12,"การ์ตูนไทยได้แปลหลายภาษา"],["enk","bks",.04,"คนต่างชาติเรียนภาษาไทย"],
+["rvl","bch",.6,"น้ำเสียจากแม่น้ำไม่ไหลลงทะเล"],["klx","bch",.3,"คลองสะอาด ปากแม่น้ำก็สะอาด"],
+["hzx","wlh",-.6,"ฟ้าใส กล้าพาครอบครัวมาอยู่"],["fcx","wlh",.6,"ธนาคารที่ใช้อยู่มีสาขาในไทย"],["cbx","wlh",.3,"หมอเก่งอยู่ใกล้บ้าน"],["air","wlh",.4,"บินตรงไปได้ทั่วโลก"],["bch","wlh",.4,"ทะเลใสหน้าบ้าน"],["mal","wlh",.3,"มีที่ใช้เงิน"],
+["ugc","rnw",.1,"ตึกต่อกับสถานีได้ใต้ดิน"],["wir","rnw",.08,"หน้าตึกไม่มีสายไฟ ขายได้แพงขึ้น"],["fcx","rnw",.12,"บริษัทการเงินเช่าทั้งตึก"],["axx","rnw",-.06,"ออฟฟิศบางส่วนว่างเพราะเครื่องทำงานแทน"],["klx","rnw",.05,"วิวคลองกลายเป็นข้อดี"],
+["tnx","ife",.06,"รับเงินผ่านมือถือ รายได้มีบันทึก"],["axx","ife",-.05,"คนตกงานไปขายของไม่จดทะเบียน"],["fcx","ife",.05,"จดทะเบียนแล้วกู้เงินได้จริง"],["zqbx","ife",.03,"ร้านกลางคืนจ้างมีสัญญา"],
+["kcr","mry",.02,"มีที่ฝาก คนกล้ามีลูกคนที่สอง"],["tvx","mry",-.012,"ถึงบ้านทันกินข้าวเย็นกับลูก"],["hzx","mry",-.004,"อากาศดี กล้าเลี้ยงเด็กในเมือง"],
+["srx","sng",2,"ผู้จัดเห็นว่าแฟนคลับไทยเสียงดัง"],["air","sng",3,"ขนเวทีและแฟนเพลงมาง่าย"],["nct","sng",2,"จบงานแล้วเมืองยังไม่ปิด"],["tvx","sng",-1.5,"คนดูกลับบ้านได้หลังจบงาน"],
+["edx","aic",2.5,"มีวิศวกรให้จ้าง"],["scx","aic",2,"ห้องวิจัยชิปอยู่ในประเทศ"],["wir","aic",1.5,"ไฟไม่ดับเพราะกิ่งไม้"],["gmx","aic",1,"คนทำเกมใช้การ์ดจอเป็นอยู่แล้ว"],
+["tnx","avx",.003,"รถคุยกันได้ทุกถนน"],["aic","avx",.004,"มีเครื่องฝึกสมองของรถในไทย"],["veh","avx",.003,"รถไฟฟ้าใส่ระบบขับเองง่ายกว่า"],["egx","avx",.002,"วิศวกรไทยปรับรถให้เข้ากับมอเตอร์ไซค์"],
+["ife","swx",-.12,"ร้านมีชื่อเจ้าของ นายหน้าซ่อนคนยากขึ้น"],["tnx","swx",-.05,"คนที่ถูกขังมีโทรศัพท์ขอความช่วยเหลือ"],["edx","swx",-.05,"คนมีทางเลือกอื่น นายหน้าหลอกยากขึ้น"]];
+/* ช่องนโยบายของปลายทางที่รับผล */
+const LKZP=()=>[[TVP,"tvx","m",-1],[BCHX,"bch","w",1],[WLHP,"wlh","v",1],[RNWP,"rnw","v",1],[IFEP,"ife","v",1],[MRYP,"mry","t",1],[SGP,"sng","v",1],[AICP,"aic","s",1],[AVXP,"avx","r",1]];
+let lkPm=null;
+window.lkB=(P,p,f)=>{if(!S||!S.lkx)return 0;if(!lkPm){lkPm=new Map();for(const a of LKZP())lkPm.set(a[0],a);}const a=lkPm.get(P);return a&&a[2]===f&&S[a[1]]&&S[a[1]].p===p?a[3]*(S.lkx.o[a[1]]||0):0;};
+/* ค่าเริ่มของระบบที่ยังไม่เปิดใช้จะจดเมื่อระบบนั้นเริ่ม */
+window.lkA=k=>S&&S.lkx&&S.lkx.o[k]||0;window.lkF=k=>1+window.lkA(k);
+const lkSt={axx:"aix"},lkV=k=>{try{if(k!=="bht"&&!S[lkSt[k]||k])return null;const v=LKZN[k][1]&&LKZN[k][1]();return isFinite(v)?v:null;}catch(e){return null;}},
+lkS=()=>{if(!S.lkx){S.lkx={b:{},x:{},o:{},f:{},H:[],q:-1};}return S.lkx;},
+/* ต้นทางห่างจากวันเริ่มเท่าไร -1 ถึง 1 */
+lkX=k=>{const s=S.lkx,n=LKZN[k],v=lkV(k);if(v==null)return 0;if(s.b[k]==null)s.b[k]=+v.toFixed(4);const b=s.b[k];return clamp(n[3]?(v/Math.max(1e-6,b)-1)/n[2]:(v-b)/n[2],-1,1);},
+lkE=l=>(S.lkx.x[l[0]]||0)*l[2],
+lkSum=()=>{const o={};for(const l of LKZL)o[l[1]]=(o[l[1]]||0)+lkE(l);for(const k in o)o[k]=+o[k].toFixed(5);S.lkx.o=o;};
+function lkTn(R){const s=lkS();if(s.q===S.q)return;s.q=S.q;for(const k in LKZN)if(LKZN[k][1]){const t=lkX(k),a=s.x[k]||0;s.x[k]=+(a+(t-a)*.2).toFixed(4);}lkSum();
+ for(const k in S.scx&&S.scx.K||{})S.scx.K[k]=clamp(S.scx.K[k]+(s.o.scx||0)/4,0,100);
+ /* ข่าวเมื่อสายหนึ่งเริ่มเห็นผล ไตรมาสละไม่เกินหนึ่งข่าว */
+ const L=LKZL.filter(l=>{const x=s.x[l[0]]||0,g=(LKZT[l[1]][1]||1)*l[2]*x;return Math.abs(x)>.45&&g>0&&!s.f[l[0]+l[1]];});if(L.length&&S.q%2===0){const l=L[Math.floor(Math.random()*L.length)];s.f[l[0]+l[1]]=S.q;const t=`${l[3]} (${LKZN[l[0]][0]} → ${LKZN[l[1]][0]})`;R.news.push(t);pgL(s,t);}}
+eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{lkTn(R);}catch(e){console.error(e);}})(eraEvents);
+render=(o=>(...a)=>{if(S&&!S.lkx)try{lkS();for(const k in LKZN)if(LKZN[k][1])lkX(k);}catch(e){console.error(e);}return o(...a);})(render);
+/* ผลเป็นตัวหนังสือ */
+const lkTx=(k,v)=>{const t=LKZT[k],u=t[2],a=Math.abs(v)*(k==="mkx"?4:1),g=t[1]*v;const s=u?(a<.1?a.toFixed(3):a<10?a.toFixed(1):f0(a))+" "+u:(a*100).toFixed(1)+"%";return`<span class="num ${Math.abs(v)<1e-6||!t[1]?"mut":g>0?"up":"down"}">${v>0?"+":v<0?"−":""}${s}</span>`;},
+lkSh=v=>Math.abs(v)>1e-4,
+lkPg={axx:"aix",otk:"otx",swx:"swx",enk:"enk",twb:"twb"},lkGo=k=>nwB("wtab",lkPg[k]||k,"ดู");
+/* การ์ดท้ายหน้าของทุกระบบที่มีสาย */
+const lkCard=k=>{if(!S.lkx)return"";const I=LKZL.filter(l=>l[1]===k),O=LKZL.filter(l=>l[0]===k);if(!I.length&&!O.length)return"";const x=S.lkx.x[k]||0,sm=S.lkx.o[k]||0,row=(l,d)=>{const e=lkE(l),o=d?l[1]:l[0];return nwR(`<b>${LKZN[o][0]}</b><p>${l[3]}</p>`,`${lkSh(e)?lkTx(l[1],e):nwT("ยังไม่ขยับ")} ${lkGo(o)}`,0);},st=(A,d)=>A.slice().sort((a,b)=>Math.abs(lkE(b)/b[2])-Math.abs(lkE(a)/a[2])||0).map(l=>row(l,d)).join("");
+ return`<h3 class="cat">ระบบอื่นที่เกี่ยวกัน</h3>${I.length?`<div class="card"><h3>รับมาจาก</h3><p>${LKZT[k][0]} ${lkSh(sm)?lkTx(k,sm):"ยังไม่เปลี่ยน"}</p>${st(I,0)}</div>`:""}${O.length?`<div class="card"><h3>ส่งต่อให้</h3>${LKZN[k][1]?`<p>ตอนเริ่ม ${LKZN[k][4](S.lkx.b[k]??lkV(k)??0)} ตอนนี้ ${LKZN[k][4](lkV(k)??0)}</p>`:""}${st(O,1)}</div>`:""}`;};
+const lkKy=w=>w==="aix"?"axx":w==="otx"?"otk":LKZN[w]?w:null;
+window.lkC=w=>{const k=lkKy(w);try{return k&&S?lkCard(k):"";}catch(e){console.error(e);return"";}};
+/* หน้ารวม: ระบบไหนลากระบบไหน */
+function lkView(){const s=lkS(),A=LKZL.map(l=>[l,lkE(l),Math.abs(s.x[l[0]]||0)]),on=A.filter(a=>a[2]>.03),good=a=>(LKZT[a[0][1]][1]||0)*a[1]>=0,ks=Object.keys(LKZN).filter(k=>LKZN[k][1]).map(k=>[k,s.x[k]||0,LKZL.filter(l=>l[0]===k)]).filter(x=>x[2].length).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),
+ gn=ks.map(([k,x,L])=>[k,x,L,L.reduce((a,l)=>a+Math.sign((LKZT[l[1]][1]||0)*l[2]*(x||1)),0)]),nx=ks.map(([k,x,L])=>{const up=L.filter(l=>(LKZT[l[1]][1]||0)*l[2]>0).length,dn=L.filter(l=>(LKZT[l[1]][1]||0)*l[2]<0).length;return[k,(1-Math.abs(x))*Math.abs(up-dn),L,up>=dn,x];}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return`<div class="card"><table><tr><td>สายทั้งหมด</td><td class="r num">${LKZL.length} สาย ${ks.length} ระบบ</td></tr><tr><td>สายที่กำลังส่งผลดี</td><td class="r num up">${on.filter(good).length}</td></tr><tr><td>สายที่กำลังฉุด</td><td class="r num ${on.some(a=>!good(a))?"down":""}">${on.filter(a=>!good(a)).length}</td></tr></table><p class="note" style="margin-bottom:0">วัดจากวันที่เริ่มเล่น ระบบไหนดีขึ้น ระบบที่ต่อกันได้ผลเองโดยไม่ต้องกดอะไร ระบบไหนแย่ลงก็ฉุดกัน</p></div>
+ <h3 class="cat">ดันตัวนี้ ได้หลายระบบพร้อมกัน</h3><div class="card">${nx.map(([k,,L,up],i)=>nwR(`<b>${LKZN[k][0]}</b> ${i===0?nxRc(1):""}<p>${up?"เพิ่ม":"ลด"}แล้วดีกับ ${L.filter(l=>(LKZT[l[1]][1]||0)*l[2]*(up?1:-1)>0).map(l=>LKZN[l[1]][0]).join(" · ")}</p>`,lkGo(k),i)).join("")}</div>
+ <h3 class="cat">เปลี่ยนไปแค่ไหนแล้ว</h3>${ks.map(([k,x,L])=>`<div class="card">${nwR(`<b>${LKZN[k][0]}</b><p>${LKZN[k][4](s.b[k]??0)} → ${LKZN[k][4](lkV(k)??0)}</p>${n27Bar(Math.abs(x)*100)}`,lkGo(k),0)}${Math.abs(x)>.03?L.map((l,i)=>nwR(`<p>${LKZN[l[1]][0]}: ${l[3]}</p>`,lkTx(l[1],lkE(l)),1)).join(""):""}</div>`).join("")}${pgH(s)}<p class="note">ขนาดของผลเป็นค่าประมาณของเกม ทิศทางอิงเหตุผลที่เขียนไว้ในแต่ละสาย</p>`;}
+nxW("goal","lkx",["ระบบไหนช่วยระบบไหน","ซีรีส์ ความงาม ท่าเรือ AI ถนน คลอง และอีกกว่าสามสิบระบบ ส่งผลถึงกัน"]);
+/* ===== คนถูกบังคับ: โตเร็วกว่าที่ตรวจไหว สัดส่วนเพิ่ม ===== */
+const frcG=()=>{const v=S.swx&&S.swx.v||[],o=v[3]||v[v.length-1];return o&&o[0]?swN()/o[0]-1:0;},
+frcC=()=>{const p=S.swx.p,n=SWPo.tr[1].length-1;return.03+.05*p.tr/Math.max(1,n)+(S.trz&&S.trz.p.ag>0?.02:0)+(S.swg&&S.swg.p.ck>0?.02:0)+(S.zqbx&&S.zqbx.p.ct>0?.03:0);},
+frcN=()=>swgN().a*S.swx.t/100;
+window.frcX=()=>{try{return(1+clamp((frcG()-frcC())*6,0,1.2))*clamp(window.lkF("swx"),.7,1.2);}catch(e){return 1;}};
+window.frcR=()=>{const v=S.swx.v||[],o=v[4]||0,n=frcN(),g=frcG(),c=frcC();return`<tr><td>คนถูกบังคับหรือถูกหลอกมา</td><td class="r num">${f0(n)} คน (${f1(S.swx.t)}%)${o?pgD(n,o[0]*o[3]/100,1,-1):""}</td></tr><tr><td>คนทำงานเพิ่มต่อปี</td><td class="r num ${g>c?"down":""}">${g<0?"−":"+"}${f1(Math.abs(g)*100)}%</td></tr><tr><td>เพิ่มได้โดยยังตรวจทัน</td><td class="r num">${f1(c*100)}% ต่อปี</td></tr>${g>c+.002?`<tr><td colspan="2">โตเร็วกว่าที่ตรวจไหว นายหน้าแทรกคนถูกหลอกเข้ามาเพิ่ม</td></tr>`:""}`;};
 /* พักการวาดแผนที่ระหว่างหน้าโหลด แล้ววาดครั้งเดียวเมื่อข้อมูลครบ */
 var ldzH=!!document.getElementById("ld")&&location.hash!=="#test";{const h=o=>(...a)=>ldzH?undefined:o(...a);bcvDraw=h(bcvDraw);z3Far=h(z3Far);z3Draw=h(z3Draw);z3Near=h(z3Near);dmzCloud=h(dmzCloud);
 /* แผนที่ทั้งโลกสร้างรอบเดียวเมื่อข้อมูลมาครบ ไม่สร้างใหม่ทุกครั้งที่ไฟล์หนึ่งมาถึง */
