@@ -30192,7 +30192,7 @@ rbzLb=(f=>()=>{let L=f();if(!S)return L;const kw=vb.w/KM;if(kw>9)return L;const 
 nwOn("nlgo",k=>{const o=NLGL.find(o=>o.k===k||o.c===k);if(o){const p=[o.la+o.m[1]/111195,o.lo+o.m[0]/111195/Math.cos(o.la/57.3)];try{closeSheet();}catch(e){}if(window.tab!==undefined)try{go("map");}catch(e){}rsnGo(p[0],p[1],o.k==="soi"?.24:.32,50,o.k==="soi"||o.k==="nana"?180:0);}});
 const nlgBt=k=>NLGL.some(o=>o.c===k)?nwB("nlgo",k,"ดูบนแผนที่"):"";
 SRC.push(["ย่านกลางคืนบนแผนที่","ผังตึกและแนวถนนจาก Overture Maps / © OpenStreetMap contributors (ODbL) ความสูงบางหลังและหน้าร้านเป็นของเกม ป้ายไม่ใช้ชื่อร้านจริง","https://overturemaps.org"]);
-HLV.stv=[2027,"วัคซีนรวมโรคติดต่อทางเพศ",4,6,.7,"hiv",30,.005];
+HLV.stv=[2027,"วัคซีนรวมโรคติดต่อทางเพศ",2,6,.7,"hiv",30,.005];
 /* ===== ผลจากคนทำงานบริการทางเพศที่เพิ่มขึ้น: ตัวเลขดึงเศรษฐกิจจริงในเกม และของที่เห็นบนแผนที่ ===== */
 const SWIB=()=>4.5e5*S.pop/70.5,swiP=k=>S&&S.swg&&S.swg.p[k]||0,
 /* วัคซีนฉีดครบใน 6 ไตรมาสหลังวิจัยสำเร็จ · เก็บปืนหมดใน 4 ไตรมาสหลังห้าม */
