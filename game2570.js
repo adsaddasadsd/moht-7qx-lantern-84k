@@ -30292,7 +30292,19 @@ swnaT=i=>{const t=SWNA[i][1];return typeof t==="function"?t():t;},swnaI=i=>"img/
 eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{const s=swgS();if(s.lf===undefined){if(swgOn()){s.lf=0;s.lq=S.q;}}else if(s.lf<6&&S.q-s.lq>=2){s.lf++;s.lq=S.q;const t="ณัชชา: "+SWNA[s.lf][0]+" "+swnaT(s.lf);pgL(s,t);if(s.lf===6)R.news.push("ร้านใหม่ในย่านกลางคืน เจ้าของเคยเป็นคนงานโรงงาน");}}catch(e){console.error(e);}})(eraEvents);
 nwOn("swnv",i=>{S.swg.lv=+i;});
 function swnaV(){const s=swgS();if(s.lf===undefined)return"";const n=s.lf,i=clamp(s.lv??n,0,n);return`<div class="card"><h3>ณัชชา หนึ่งใน ${f0((s.im||swiS()).a)} คน</h3><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><img src="${swnaI(i)}" alt="${SWNA[i][0]}" style="width:min(100%,300px);aspect-ratio:2/3;object-fit:cover;border-radius:10px"><div style="flex:1;min-width:220px"><h3>${i+1}. ${SWNA[i][0]}</h3><p>${swnaT(i)}</p></div></div><p>${SWNA.map((x,j)=>j<=n?nwB("swnv",j,(j+1)+". "+x[0],j===i):"").join(" ")}</p>${n<6?`<p class="note">ตอนต่อไปอีก ${Math.max(1,2-(S.q-s.lq))} ไตรมาส ข้อความเปลี่ยนตามนโยบายที่เลือก</p>`:""}</div>`;}
-window.swiW=()=>swnaV()+swiV();/* พักการวาดแผนที่ระหว่างหน้าโหลด แล้ววาดครั้งเดียวเมื่อข้อมูลครบ */
+
+/* ===== คนในย่านและคนรอบย่าน: โผล่ตามสิ่งที่เกิดขึ้น ภาพจากผู้เล่น ===== */
+const SWPK=[
+["มะลิ หัวหน้าย่าน",()=>swgOn()&&swiS().a>6e5,()=>swiP("b8")?"อายุ 35 ถือกุญแจ 14 ร้าน สมุดเล่มนี้จดว่าใครรับซองวันไหน ตำรวจมาขอดู เธอถามว่าขอดูหน้าของตัวเองใช่ไหม":"อายุ 35 ถือกุญแจ 14 ร้าน จดค่าแรงทุกคนด้วยมือ สรรพากรขอยืมสมุดไปเป็นตัวอย่าง"],
+["ห้องแต่งตัว ตีสี่",()=>swgOn(),()=>swgR()<.8?"สั่งบะหมี่สามชาม ขอตะเกียบหกคู่ คืนนี้ลูกค้าน้อยกว่าคนในรูป":"กินบะหมี่ก่อนกลับบ้าน เรื่องที่ขำคือลูกค้าขอใบกำกับภาษีเต็มรูปแบบ"],
+["พี่แอน รุ่นพี่",()=>swiS().a>1e6,()=>swiP("bn")===2?"อายุ 48 ทำมา 25 ปี ได้บำนาญแล้ว ยังมานั่งหน้าร้านทุกเช้า บอกว่ากาแฟที่บ้านไม่อร่อย":"อายุ 48 ทำมา 25 ปี ไม่มีบำนาญ เอารองเท้ามาสองคู่ คู่หนึ่งใส่ทำงาน อีกคู่ตั้งไว้ขาย"],
+["เจ้าพ่อ",()=>swiP("b1")||swiP("b12")||swiP("b18"),()=>swiG()===1?"ลูกน้องคืนปืนหมดแล้ว ตอนนี้ยืนกอดอกอย่างเดียว กล้วยไม้ออกดอกดีขึ้นเพราะห้องเงียบ":swiP("b18")===2?"ปกครองห้าจังหวัด ปัญหาใหญ่สุดคือชาวบ้านร้องเรียนเรื่องท่อระบายน้ำ":"พูดเบามาก ทุกคนเลยต้องก้มเข้าไปฟัง กล้วยไม้ต้นนี้ตายไม่ได้ คนรดน้ำคนก่อนย้ายงานแล้ว"],
+["ยายกับหลาน",()=>swiS().kid>2e5,()=>`เด็กแบบนี้มี ${swiN(swiS().kid)}คน แม่โทรมาตอนสองทุ่มก่อนเข้างาน ยายถือกลับหัวทุกครั้ง หลานคุยกับหน้าผากแม่มาสองปีแล้ว`],
+["ห้องข่าว",()=>swiP("b17")>0,()=>swiP("b17")===2?"คนสุดท้ายออกไปซื้อขนมปังเมื่อวันอังคาร กาแฟยังอุ่น ไม่มีใครกล้าถามว่าใครเป็นคนชง":"เหลือคนเดียว เขียนข่าวเอง ตรวจเอง และขึ้นศาลเอง"],
+["คนสุดท้ายของร้าน",()=>swiS().fc>1500,()=>`เพื่อนในกะลาออกหมด เธอเป็นแคชเชียร์ คนจัดของ และผู้จัดการ ใบในมือคือตารางงาน ทุกช่องเป็นชื่อเธอ ทั้งประเทศขาดคนในโรงงานอีก ${swiN(swiS().fj)}คน`]];
+nwOn("swpv",i=>{S.swg.pv=+i;});
+function swpV(){const s=swgS(),L=SWPK.map((x,i)=>i).filter(i=>SWPK[i][1]());if(!L.length)return"";const i=L.includes(s.pv)?s.pv:L[0],x=SWPK[i];return`<div class="card"><h3>คนในย่านและคนรอบย่าน</h3><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><img src="img/swp${i}.webp" alt="${x[0]}" style="width:min(100%,300px);border-radius:10px"><div style="flex:1;min-width:220px"><h3>${x[0]}</h3><p>${x[2]()}</p></div></div><p>${L.map(j=>nwB("swpv",j,SWPK[j][0],j===i)).join(" ")}</p>${L.length<SWPK.length?`<p class="note">อีก ${SWPK.length-L.length} คนจะโผล่ตามสิ่งที่เกิดในประเทศ</p>`:""}</div>`;}
+window.swiW=()=>swnaV()+swpV()+swiV();/* พักการวาดแผนที่ระหว่างหน้าโหลด แล้ววาดครั้งเดียวเมื่อข้อมูลครบ */
 var ldzH=!!document.getElementById("ld")&&location.hash!=="#test";{const h=o=>(...a)=>ldzH?undefined:o(...a);bcvDraw=h(bcvDraw);z3Far=h(z3Far);z3Draw=h(z3Draw);z3Near=h(z3Near);dmzCloud=h(dmzCloud);
 /* แผนที่ทั้งโลกสร้างรอบเดียวเมื่อข้อมูลมาครบ ไม่สร้างใหม่ทุกครั้งที่ไฟล์หนึ่งมาถึง */
 let pc=0;paintMap=(o=>(...a)=>{if(ldzH&&pc++>1&&!window.ldzPf){window.ldzPm=1;return;}window.ldzPm=0;return o(...a);})(paintMap);}
