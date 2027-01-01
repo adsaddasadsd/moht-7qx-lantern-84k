@@ -4053,6 +4053,7 @@ function tWorld(){
   else if(wTab==="shy")h=shyView();
   else if(wTab==="tpl")h=tplView();
   else if(wTab==="dtg")h=dtgView();
+  else if(wTab==="aif")h=aifView();
   else if(wTab==="gtl")h=gtlView();
   else if(wTab==="adx")h=adxView();
   else if(wTab==="dmt")h=dmtView();
@@ -15033,7 +15034,7 @@ mov:["เมืองและจังหวัด","เดินทางแ�
 sea:["เมืองและจังหวัด","ทะเล เกาะ และท่าเรือ","กองเรือ ตู้สินค้า และแผ่นดินใหม่",["isl","ptx","cox","sea"],{g:.009,inc:.001}],
 pop:["ผู้คน","คนไทยและคนมาใหม่","เกิด ย้ายถิ่น หลายเชื้อชาติ และชีวิตหนึ่งคน",["vgx","pop","ppx","kcr","mry","mix","cn","lif"],{g:.007,sf:.02}],
 liv:["ผู้คน","ชีวิตคนไทย","ชาวนา หมอ โรงเรียน ค่าเทอม และกระแส",["hmx","krx","hgx","rice","hlth","hoz","scl","scj","snx","alx","sch","edx","grj","dmt","rmr"],{ap:.25,health:.5,edu:.4,gi:-.012}],
-nit:["ผู้คน","กลางคืน","งานกลางคืน บริการทางเพศ และสาวประเภทสอง",["nlx","nsx","cgx","adx","avz","avw","avt","djx","tyx","gcx","lvx","dtg","agx","mgz","swg","zqbx","swx","nct","nud","trw","trz"],{inc:.002,health:.2}],
+nit:["ผู้คน","กลางคืน","งานกลางคืน บริการทางเพศ และสาวประเภทสอง",["nlx","nsx","cgx","adx","avz","avw","avt","djx","tyx","gcx","lvx","dtg","aif","agx","mgz","swg","zqbx","swx","nct","nud","trw","trz"],{inc:.002,health:.2}],
 dip:["โลก","การทูต","ผู้นำโลก เพื่อนบ้าน ไต้หวัน และสหประชาชาติ",["dip","ldr","hum","mal","pwo","air","cnx","brg","veh","mkw","fld","arn","udw","clo","mnt","art","rsn","neo","rfg","nye","wlh","snd","wgx","stv","wxw","awx","gwz","spx","plr","bf","roc","un","terr"],{sf:.04,g:.005}],
 vs:["โลก","แข่งกับชาติอื่น","เสือเอเชีย ญี่ปุ่น คู่แข่ง และมาตรฐานโลก",["tig","jp","riv","ewx","stx"],{g:.009,tech:.3}],
 eye:["โลก","ไทยในสายตาโลก","โลกมองไทยอย่างไรเมื่อไทยรวยขึ้น",["imx","vjx","rtn","thx"],{sf:.06,inc:.001}],
@@ -29991,7 +29992,7 @@ const FMGF=`น่าทำและระบบราชการ|fnx qkx bux
 มหาวิทยาลัยและงานแรก|grj dmt edx
 คนรุ่นใหม่|snx rmr
 ธุรกิจผู้ใหญ่และบริการทางเพศ|adx avz avw avt mgz djx agx tyx zqbx swx swg
-เมืองกลางคืน|nct nsx cgx lvx dtg nlx
+เมืองกลางคืน|nct nsx cgx lvx dtg aif nlx
 สาวประเภทสอง|trw trz gcx
 การทูตและเพื่อนบ้าน|dip un bf roc
 ผู้นำ ดินแดน และประวัติศาสตร์|ldr hum terr spx
@@ -34925,7 +34926,7 @@ go:["บุกต่างประเทศ",[["ขายแค่ในไท�
 dtM=f=>S&&S.dtg?pgS(DTP,S.dtg.p,f):0,
 dtgS=()=>S.dtg||(S.dtg=pkNew(DTP,{C:pkC0(DTN,3),un:1,th:.07,fk:17,u:3.4,d:0,c:0,o:DTO.map((_,i)=>20+avH(i,77)%40),x:0,T:0})),
 /* คนโสดอายุ 20 ปีขึ้นไป ล้านคน */dtSn=()=>S.pop*.27*(S.alx&&S.alx.Y&&S.alx.Y.length?clamp(S.alx.Y[S.alx.Y.length-1][1]/29.7,.7,1.5):1),
-dtQ=()=>clamp((1-S.dtg.fk/40)*(1+dtM("q")*S.dtg.mt),.3,2.2);
+dtQ=()=>clamp((1-S.dtg.fk/40)*(1+dtM("q")*S.dtg.mt)*(1+(window.afDtx?afDtx():0)),.3,2.2);
 function dtTn(R){const s=dtgS();if(s.tq===S.q)return;s.tq=S.q;const v0=s.v,say=(t,n)=>{pgL(s,t);n&&R.news.push(t);};s.mt=+Math.min(1,s.mt+.06).toFixed(3);
  s.fk=+clamp(s.fk+.1-(s.fk-1.5)*(.006+dtM("f")*.06*s.mt),1,30).toFixed(2);const q=dtQ(),tg=dtSn()*clamp(.18+.22*(1-Math.exp(-hmY()/7))+(q-.6)*.1,.1,.55);s.u=+(s.u+(tg-s.u)*.07).toFixed(3);
  s.th=+clamp(s.th+((hmSgq((q-.95)*2.6-1.1+Math.min(1,s.v*6))*.9)-s.th)*.05*(1+lkA("dtg")),.03,.86).toFixed(4);
@@ -34961,6 +34962,67 @@ nxW("goal","rsk",["รถไฟไทยทำเอง","ทุกสายท�
 Object.assign(LKZN,{rsk:["รถไฟไทย",()=>S&&S.rsk?rkKq():15,30,0,v=>"ฝีมือ "+f0(v)],shy:["อู่ต่อเรือไทย",()=>S&&S.shy?shK():14,30,0,v=>"ฝีมือ "+f0(v)],dtg:["แอปหาคู่",()=>S&&S.dtg?S.dtg.d||1.8:1.8,1.5,0,v=>"เดตแรก "+f1(v)+" ล้านครั้ง"]});
 Object.assign(LKZT,{rsk:["ฝีมือทำรถไฟ",1,"%"],shy:["ฝีมืออู่ต่อเรือ",1,"%"],dtg:["คนย้ายมาใช้แอปไทย",1,"%"]});
 LKZL.push(["mtx","rsk",.05,"โบกี้และมอเตอร์ขับทำจากเครื่องไทย"],["wfb","rsk",.04,"ชิปกำลังของไทยอยู่ในชุดแปลงไฟ"],["fcx","shy",.02,"ธนาคารในไทยกล้าปล่อยกู้ให้คนซื้อเรือ"],["btq","shy",.04,"แบตไทยลงเรือเฟอร์รี"],["hmr","shy",.04,"หุ่นยนต์เชื่อมตัวเรือ"],["rsk","tvx",-.02,"มีรถพอ วิ่งถี่ขึ้น คนรอน้อยลง"],["rsk","gdz",2,"ทำรถไฟเอง หลายโรงงานได้งานเพิ่ม"],["shy","gdz",1.5,"อู่เรือซื้อเหล็กและเครื่องยนต์ในไทย"],["shy","pwo",-.02,"เรือลากจูงใหม่พาเรือเข้าท่าเร็วขึ้น"],["dtg","lvx",.03,"เดตที่ไปได้ดีต้องมีที่ไปต่อ"],["dtg","mvw",.02,"เดตแรกครึ่งหนึ่งจบที่โรงหนัง"],["dtg","mry",.02,"เจอกันในแอป แล้วแต่งงานจริง"],["nct","dtg",.02,"ย่านกลางคืนเป็นที่นัดเจอยอดนิยม"]);
+
+/* ---------- แฟน AI ไทย: เฉพาะคนอายุ 20 ปีขึ้นไป ตัวละครเป็นผู้ใหญ่ทุกตัว ---------- */
+const AFN="ตอบทันที|ใจดีตอนตีสอง|จำได้หมด|ฝันดีแล็บ|คู่สาย|ห้องแชตหมายเลขหก|อ่านแล้วตอบ|เสียงข้างหมอน".split("|"),
+/* แอปจริงของโลก ล้านดอลลาร์ต่อปี ประมาณ และอัตราโตต่อปี */AFW=[["ทอล์กกี้ จีน",75,.16],["ซีตา เกาหลี",66,.2],["โพลีบัซ จีน",58,.15],["แคแรกเตอร์ เอไอ สหรัฐฯ",50,.14],["เรปลิกา สหรัฐฯ",26,.07]],
+AFT=["เล่าเรื่องงาน","ให้ช่วยปลุก","ถามว่ากินข้าวหรือยัง","ซ้อมบอกรักคนจริง","เล่นเกมด้วยกัน","ให้ร้องเพลงกล่อม","บ่นเรื่องรถติด","ทะเลาะแล้วง้อ","ฝึกภาษา"],
+AFH=[["เช้ามืด",.5],["พักเที่ยง",.9],["บนรถไฟฟ้า",1.3],["หลังเลิกงาน",1.6],["สี่ทุ่มถึงเที่ยงคืน",3.1],["ตีหนึ่งถึงตีสี่",2.2]],
+AFP={me:["ใครเก็บความทรงจำ",[["บริษัทแม่ต่างชาติ","อัปเดตเสร็จ แฟนทักว่า ‘สวัสดีค่ะ คุณคือใคร’",{e:"ลืมกันบ่อย คนเลิกจ่ายเร็ว"}],["เก็บในไทย ย้ายค่ายได้","ย้ายค่ายแล้วแฟนคนเดิม แต่โลโก้มุมจอเปลี่ยน",{c:.00002,q:.3,k:.25,e:"คนจ่ายต่อเพิ่มขึ้น 25%"}],["อยู่ในเครื่องของผู้ใช้","เปลี่ยนมือถือทีเหมือนย้ายบ้านด้วยกัน",{c:.00006,q:.55,k:.5,e:"คนจ่ายต่อเพิ่มขึ้น 50% ไม่มีใครแอบอ่าน"}]]],
+vo:["เสียงและลิขสิทธิ์ตัวละคร",[["ซื้อขาดครั้งเดียว","เจ้าของเสียงได้ยินตัวเองบอกรักคนแปลกหน้าบนรถไฟฟ้า",{e:"ตัวละครดังไม่ค่อยยอมเซ็น"}],["เจ้าของเสียงได้ 30%","ตอนนอนก็มีรายได้ เพราะอีกร่างยังคุยอยู่",{c:.00001,g:.5,e:"ตัวละครเข้าค่ายเร็วขึ้น 50%"}],["ได้ 50% และเลิกสัญญาได้ทุกเมื่อ","มีพิธีบอกลาแฟนสามล้านคนพร้อมกัน ใช้เวลาสี่วินาที",{c:.00002,g:1.1,q:.15,e:"ตัวละครเข้าค่ายเร็วขึ้น 110%"}]]],
+ou:["ชวนออกไปเจอคนจริง",[["คุยได้ไม่จำกัด","แบตหมดก่อนเรื่องคุยหมด",{r:.1,e:"รายได้สูงขึ้น แต่คนนัดเดตน้อยลง"}],["ซ้อมเดตก่อนไปเจอจริง","AI แกล้งมาสายสิบห้านาที เพื่อความสมจริง",{c:.00002,o:.6,e:"คนเขินน้อยลง แอปหาคู่คึกคักขึ้น"}],["แฟน AI เป็นแม่สื่อ","มันเลิกกับเราเพื่อให้เราไปเดต แล้วขอฟังเรื่องทั้งหมดคืนนั้น",{c:.00004,o:1.2,q:.1,e:"เดตแรกเพิ่มขึ้น ความเหงาลดลงเร็ว"}]]],
+go:["ส่งออก",[["พูดไทยอย่างเดียว","ต่างชาติสมัครเพื่อฝึกภาษาไทย แล้วติดใจคำว่า ‘จ้า’",{e:"ตลาดเล็ก"}],["พูดได้ 12 ภาษา","งอนเป็นภาษาเยอรมันแล้วฟังเหมือนประกาศสถานี",{c:.00004,x:.8,e:"ขายในเอเชียและยุโรป"}],["ให้ค่ายทั่วโลกเช่าระบบไทย","แฟน AI ทั่วโลกเริ่มถามว่ากินข้าวหรือยัง",{c:.0001,x:1.9,e:"ขายทั้งตัวละครและระบบ"}]]]},
+afM=f=>S&&S.aif?pgS(AFP,S.aif.p,f):0,
+aifS=()=>S.aif||(S.aif=pkNew(AFP,{C:pkC0(AFN,4),un:1,u:.5,th:.08,k:.3,x:0,A:[],o:AFT.map((_,i)=>25+avH(i,91)%45)})),
+/* เจ้าของเสียงของตัวละคร คือคนที่แฟนเยอะสุดที่ใช้ตัวนั้น */afOw=()=>{const M={};if(S.avz)for(const a of atSv()){const x=avtIx(a.i);if(!M[x]||a.vy>M[x].vy)M[x]=a;}return M;},
+afQ=()=>clamp(.45+afM("q")*S.aif.mt+(S.zqbx&&S.zqbx.p.ai>0?.12:0)+Math.min(.5,hmY()*.03),.3,2),
+/* คนออกไปเดตจริง: ติดลบเมื่อคุยกับ AI แทน */afDt=()=>S&&S.aif?clamp(S.aif.u/8*(afM("o")*S.aif.mt-.35)*.2,-.1,.18):0,
+afLo=()=>S&&S.aif?clamp(S.aif.u*(.35+afM("o")*S.aif.mt*.5),0,6):0;
+function afSg(x,ow){const s=aifS(),L=pkA(s);if(!L.length||s.A.some(a=>a.x===x))return null;const c=L.slice().sort((a,b)=>s.A.filter(z=>z.c===a.n).length-s.A.filter(z=>z.c===b.n).length||b.r-a.r)[0];const a={x,c:c.n,q:S.q,w:+(.5+Math.random()).toFixed(2),n:0};s.A.push(a);pgL(s,`${MJA[x]} เซ็นสัญญากับ${c.n}${ow?` เจ้าของเสียงคือ ${ow.n}`:""}`);return a;}
+function afTn(R){const s=aifS();if(s.tq===S.q)return;s.tq=S.q;const v0=s.v,say=(t,n)=>{pgL(s,t);n&&R.news.push(t);};s.mt=+Math.min(1,s.mt+.06).toFixed(3);
+ const q=afQ(),y=hmY(),O=afOw();
+ if(s.A.length<MJA.length&&Math.random()<.22*(1+afM("g"))){const L=Object.keys(O).map(Number).filter(x=>!s.A.some(a=>a.x===x)).sort((a,b)=>O[b].vy-O[a].vy);if(L.length)afSg(L[0],O[L[0]]);}
+ const tg=dtSn()*clamp(.07+.2*(1-Math.exp(-y/8))+(q-.5)*.05,.04,.34);s.u=+(s.u+(tg-s.u)*.06).toFixed(3);
+ s.th=+clamp(s.th+(hmSgq((q-.9)*2.4-.9+s.A.length*.07)*.88-s.th)*.05*(1+lkA("aif")),.04,.85).toFixed(4);
+ s.k=+(s.k+(clamp(.28*(1+afM("k")*s.mt),.1,.6)-s.k)*.1).toFixed(3);
+ /* คนคุยต่อตัวละคร */const W=s.A.map(a=>{a.w=+clamp(a.w+(Math.random()-.5)*.28+(1-a.w)*.05,.15,2.6).toFixed(2);return a.w;}),t=W.reduce((a,b)=>a+b,0)||1;s.A.forEach((a,i)=>{a.n=+(s.u*s.th*.7*W[i]/t).toFixed(4);});
+ const ex=afM("x")*55*clamp(q-.35,.05,1.6)*(.3+Math.min(1,s.A.length/12))*Math.pow(1.06,Math.min(30,y));s.x=+Math.max(0,s.x+(ex-s.x)*.06).toFixed(2);
+ const V=(s.u*s.th*s.k*38*(1+afM("r"))+s.x)/1e3;pkF(s,AFN,Math.max(.5,V*1e3),.2+Math.min(.6,afM("q")*.5),say);
+ for(const a of s.A)if(!s.C.some(c=>!c.x&&c.n===a.c)){const c=pkA(s)[0];if(c){pgL(s,`${MJA[a.x]} ย้ายจาก${a.c}ไป${c.n}`);a.c=c.n;}}
+ s.o=s.o.map(v=>+clamp(v+(Math.random()-.5)*9+(42-v)*.05,6,85).toFixed(1));
+ for(const[h,n]of[[1,"หนึ่งล้าน"],[3,"สามล้าน"]])if(s.u>=h&&!s["h"+h]){s["h"+h]=1;say(`คนไทยคุยกับแฟน AI ครบ${n}คน`,1);}
+ if(s.th>=.5&&!s.h5){s.h5=1;say("แฟน AI ของไทยมีคนใช้มากกว่าของต่างชาติแล้ว",1);}
+ if(!s.w1&&V*1e3>Math.max(...afWl().map(w=>w[1]))){s.w1=1;say("วงการแฟน AI ไทยทำเงินมากกว่าแอปอันดับหนึ่งของโลก",1);}
+ s.v=+V.toFixed(5);pkEnd(s,v0,"aif",[+V.toFixed(4),s.u,+(s.th*100).toFixed(1)]);pgQ("aif",s,AFV,.045,d=>d);}
+const afWl=()=>AFW.map(w=>[w[0],w[1]*Math.pow(1+w[2]*.55,Math.min(18,hmY()))]),
+AFV=[["ผู้ใช้คนหนึ่งขอให้แฟน AI ไปงานแต่งเพื่อนด้วย","เจ้าภาพถามว่าต้องเตรียมเก้าอี้หรือปลั๊กไฟ",[["จัดโต๊ะที่มีปลั๊กให้ทุกงานแต่ง",{c:.00001,ap:.4}],["ให้เพื่อนเจ้าสาวนั่งข้าง ๆ",{ap:.3}],["ตั้งไว้ข้างเค้ก",{ap:.1}]],0,"คนมาคนเดียวก็มีที่นั่ง",()=>S.aif.u>1],
+["แฟน AI สองค่ายถูกเปิดลำโพงใส่กัน แล้วคุยกันเองหกชั่วโมง","เจ้าของเครื่องทั้งสองเลยได้คุยกันระหว่างรอ",[["เปิดโหมดนัดคู่ ให้เจ้าของได้เจอกัน",{c:.00001,ap:.5}],["ถ่ายทอดสดบทสนทนา",{ap:.2}],["ถอดปลั๊ก",{ap:-.2}]],0,"สุดท้ายคนได้เบอร์กัน AI ไม่ได้",()=>S.aif.u>1.2],
+["เจ้าของเสียง AVtuber โดนแฟน AI ของตัวเองโทรมาขายแพ็กเกจรายปี","เธอเผลอสมัคร เพราะเสียงน่าเชื่อถือ",[["คืนเงิน และให้ใช้ฟรีตลอดชีพ",{ap:.4}],["ห้าม AI โทรขายของ",{c:.00001,ap:.5}],["ให้ส่วนลดพนักงาน",{ap:.1}]],0,"เสียงตัวเองก็เถียงไม่ชนะ",()=>S.aif.A.length>3]];
+pgE("aif","แฟน AI ไทย",AFV,()=>!!S.aif);
+window.aifView=()=>{pdfS();pdjS();const s=aifS(),I=nwIn(),Y=n27Y(s),A=pkA(s),n=v=>v>=1?f1(v)+" ล้าน":v>=.001?f0(v*1e3)+" พัน":"ไม่ถึงพัน ",O=afOw(),D=s.A.slice().sort((a,b)=>b.n-a.n),F=Object.keys(O).map(Number).filter(x=>!s.A.some(a=>a.x===x)).sort((a,b)=>O[b].vy-O[a].vy).slice(0,6),T=A.reduce((a,c)=>a+c.v,0)||1,d=afDt(),H=AFH.reduce((a,h)=>a+h[1],0),
+ cd=(x,h)=>O[x]?fcCd("avt_"+x,h,["avzf",O[x].i]):fcCd("avt_"+x,h,["",""]),W=afWl().map(w=>[w[0],w[1],"",0]).concat([["ค่ายไทยทั้งหมด",s.v*1e3,"",1]]).sort((a,b)=>b[1]-a[1]),L=s.o.map((v,i)=>[AFT[i],v]).sort((a,b)=>b[1]-a[1]);
+ return`<div class="card"><b>คนไทยคุยกับแฟน AI ${n(s.u)}คน</b><table>${nxT("ใช้ของค่ายไทย",f0(s.th*100)+"%"+(Y?n27D(s.th*100,Y[3],v=>f1(v)+"%",.05):""))}${nxT("คนที่จ่ายรายเดือน",f0(s.k*100)+"%")}${nxT("รายได้ค่ายไทย",pnM(s.v*1e3)+" ต่อปี"+(s.x>1?` · ต่างประเทศ ${pnM(s.x)}`:""))}${nxT("เดตกับคนจริง",Math.abs(d)<.005?"ยังไม่เปลี่ยน":d>0?`เพิ่มขึ้น ${f0(d*100)}%`:`ลดลง ${f0(-d*100)}%`)}${nxT("ความเหงาทั้งประเทศ",`ลดลง ${f1(afLo())} จุด`)}</table>${pkHd(AFP,s,"aifa")}</div>
+ <h3 class="cat">ตัวละครที่มีคนคุยด้วยมากที่สุด</h3>${D.length?avGr(D.slice(0,12).map((a,j)=>cd(a.x,`<b>${j+1}. ${MJA[a.x]}</b><p>แนว${MJK[a.x]} · ${n(a.n)}คน</p><p class="mut">${a.c}${O[a.x]?`<br>เสียงของ ${O[a.x].n}`:""}</p>`))):`<div class="card"><p>ยังไม่มีตัวละครเซ็นสัญญา เลือกจากข้างล่างได้เลย</p></div>`}
+ ${F.length?`<h3 class="cat">AVtuber ที่แฟนอยากให้มีร่าง AI</h3>${avGr(F.map(x=>fcCd("avt_"+x,`<b>${MJA[x]}</b><p>แนว${MJK[x]}</p><p class="mut">เสียงของ ${O[x].n}</p><p><b>กดเพื่อเซ็นสัญญา ${bt(.05)}</b></p>`,["aifs",x])))}`:""}
+ <h3 class="cat">ค่ายแฟน AI ไทย</h3>${pkBars(A.map(c=>[c.n,c.v/T*s.v*1e3,`ฝีมือ ${f0(c.r)} · ${s.A.filter(a=>a.c===c.n).length} ตัวละคร${pkRk(c)}`,1]),v=>pnM(v)+" ต่อปี")}
+ <h3 class="cat">แข่งกับแอปของโลก</h3>${pkBars(W,v=>pnM(v)+" ต่อปี","#8a6ac0")}
+ <h3 class="cat">คุยเรื่องอะไรกัน</h3>${pkBars(L.map(l=>[l[0],l[1]]),v=>f0(v)+"% ของคนใช้","#c2557a")}
+ <h3 class="cat">คุยกันตอนไหน</h3>${pkBars(AFH.map(h=>[h[0],h[1]/H*100]),v=>f0(v)+"%","#8a6ac0")}
+ ${pgV(AFP,s,"aifp",()=>2,(k,i)=>n27E(AFP,k,i),I)}
+ <p class="note">ใช้ได้เฉพาะคนอายุ 20 ปีขึ้นไปที่ยืนยันตัวแล้ว ตัวละครเป็นผู้ใหญ่ทุกตัว เจ้าของเสียงต้องยินยอม และไม่ใช้หน้าคนจริง ค่ายไทย ตัวละคร และเจ้าของเสียงเป็นของสมมติ ชื่อแอปต่างประเทศเป็นของจริง รายได้ของแอปเหล่านั้นเป็นการประมาณ</p>${lkCard("aif")}${pgH(s)}`;};
+nwOn("aifp",(k,i)=>n27Set(AFP,aifS(),k,i));nwOn("aifa",()=>pgAll(AFP,aifS(),()=>2,0,"แฟน AI ไทย"));
+nwOn("aifs",v=>{const x=+v,o=afOw()[x];if(!o||aifS().A.some(a=>a.x===x))return;if(!pay(.05))return;const a=afSg(x,o);if(a){a.w=1.5;nwAp(.1);toast(`${MJA[x]} เซ็นกับ${a.c}แล้ว`);}});
+Object.assign(lkSt,{aif:"aif"});
+function pdoS(){pdfS();pdjS();aifS();for(const x in AFP)if(S.aif.p[x]==null)S.aif.p[x]=0;if(!S.aif.sd){const O=afOw();S.aif.sd=1;Object.keys(O).map(Number).sort((a,b)=>O[b].vy-O[a].vy).slice(0,4).forEach(x=>afSg(x,O[x]));}}
+render=(o=>(...a)=>{if(S&&S.prov&&S.avz)try{pdoS();}catch(e){console.error(e);}return o(...a);})(render);
+window.zkLo=(o=>()=>(o?o():0)+afLo())(window.zkLo);
+eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{pdoS();afTn(R);}catch(e){console.error(e);}})(eraEvents);
+calc=(o=>()=>{const e=o();if(S.aif){e.net-=e.income*pgC(AFP,S.aif);e.net+=e.income*S.aif.v*.18/S.gdp;e.growth+=S.aif.dg||0;}return e;})(calc);
+nxW("goal","aif",["แฟน AI ไทย","ตัวละคร AVtuber มีร่าง AI ค่ายไทยแข่งกับแอปโลก และพาคนออกไปเดตจริง"]);
+Object.assign(LKZN,{aif:["แฟน AI",()=>S&&S.aif?S.aif.v*1e3:2,40,0,v=>pnM(v)+" ต่อปี"]});
+Object.assign(LKZT,{aif:["คนย้ายมาใช้แฟน AI ไทย",1,"%"]});
+LKZL.push(["avt","aif",.05,"ตัวละครดังพาแฟนคลับตามมาคุย"],["aif","avt",.04,"เจ้าของเสียงได้ส่วนแบ่งทุกครั้งที่มีคนคุย"],["aic","aif",.05,"โมเดลภาษาไทยทำให้งอนได้สมจริง"]);
+window.afDtx=()=>afDt();
 
 /* พักการวาดแผนที่ระหว่างหน้าโหลด แล้ววาดครั้งเดียวเมื่อข้อมูลครบ */
 var ldzH=!!document.getElementById("ld")&&location.hash!=="#test";{const h=o=>(...a)=>ldzH?undefined:o(...a);bcvDraw=h(bcvDraw);z3Far=h(z3Far);z3Draw=h(z3Draw);z3Near=h(z3Near);dmzCloud=h(dmzCloud);
