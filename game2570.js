@@ -35397,11 +35397,10 @@ LKZL.push(["mtx","opq",.05,"เครื่องขัดเลนส์แม�
 
 /* ===== ของที่ไทยสร้าง โผล่ในเมืองจริง: หุ่นยนต์บนทางเท้า แท็กซี่บินเหนือถนน เรือไทยจอดรอเข้าท่า และปลากัดแสงเหนือห้าง ===== */
 const FCVP={st:["หุ่นยนต์บนทางเท้า",[["อยู่ในโรงงานเท่านั้น","ทางเท้าว่างสำหรับคน ร้านลูกชิ้น และมอเตอร์ไซค์",{k:0,e:"ไม่มีหุ่นยนต์บนถนน"}],["เดินได้ แต่ต้องหลบคน","เจอหน้ากันแล้วหลบไปทางเดียวกันสามรอบ เหมือนคนเลย",{c:.00005,k:.5,e:"หุ่นยนต์ส่งของเดินปนกับคน"}],["เดินได้ทุกถนน ส่งของถึงหน้าบ้าน","แม่บ้านทั้งซอยรู้จักหุ่นยนต์ตัวเดียวกัน และนินทาให้มันฟัง",{c:.0002,k:1,e:"เมืองได้แรงส่งของเพิ่มเต็มที่"}]]]},
-fcvS=()=>S.fcv||(S.fcv={p:{st:1},f:{},H:[]}),/* ดูตัวอย่างเมื่อทุกอย่างโตเต็มที่ ไม่เปลี่ยนเกม */fcvF=()=>vzS().fv===1,
-fcvK=()=>fcvF()?1:S.fcv?FCVP.st[1][S.fcv.p.st][2].k:0,
-/* สัดส่วนคนเดินที่เป็นหุ่นยนต์ */fcvR=()=>fcvF()?.34:S.hmr?.4*(1-Math.exp(-hmF()/600))*fcvK():0,
-/* แท็กซี่บินในจอ */fcvT=()=>fcvF()?30:S.avx?Math.min(30,Math.round(S.avx.fl*2.2)):0,
-fcvB=()=>fcvF()?12:S.shy?Math.min(12,Math.ceil(S.shy.N/2)):0,fcvH=()=>fcvF()?99:S.phx?Math.max(0,Math.floor((S.phx.a[5]-32)/3)):0,
+fcvS=()=>S.fcv||(S.fcv={p:{st:1},f:{},H:[]}),fcvK=()=>S.fcv?FCVP.st[1][S.fcv.p.st][2].k:0,
+/* สัดส่วนคนเดินที่เป็นหุ่นยนต์ */fcvR=()=>S.hmr?.4*(1-Math.exp(-hmF()/600))*fcvK():0,
+/* แท็กซี่บินในจอ */fcvT=()=>S.avx?Math.min(30,Math.round(S.avx.fl*2.2)):0,
+fcvB=()=>S.shy?Math.min(12,Math.ceil(S.shy.N/2)):0,fcvH=()=>S.phx?Math.max(0,Math.floor((S.phx.a[5]-32)/3)):0,
 fcvTh=k=>!!(rbzTk(k)||k.startsWith("s_")&&!fzS(k)),
 fcvD=[["รุ่น 1","ส่งก๋วยเตี๋ยว ห้ามเอียง"],["รุ่น 2","เดินอ้อมแมวตัวเดิมเป็นรอบที่สี่"],["รุ่น 3","ถือร่มให้คนแปลกหน้าเมื่อวาน ได้รีวิวห้าดาว"],["รุ่น 4","หลงทาง แต่เดินอย่างมั่นใจ"],["รุ่น 5","ส่งพัสดุชิ้นที่ 41 ของวัน ยังไม่บ่น"],["รุ่น 6","โดนป้าหน้าปากซอยชวนคุยมายี่สิบนาที"]];
 /* ทรงไข่ */const fcvE=(G,x,y,z,a,b,c,col,n=12,m=7,fl=0)=>{const P=(i,j)=>{const t=i/n*6.2832,s=-1.5708+j/m*3.1416;return[x+Math.cos(t)*Math.cos(s)*a,y+Math.sin(t)*Math.cos(s)*b,z+Math.sin(s)*c];};for(let i=0;i<n;i++)for(let j=0;j<m;j++)G.q(P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1),col,fl);},
@@ -35438,7 +35437,7 @@ window.mntGl=(o=>(c,U,nt,t,w)=>{const on=fcvBad<3&&S&&S.fcv&&tab==="map"&&mapMod
 z3Tap=(o=>(px,py,e)=>{if(fcvHit.length&&tab==="map")try{const c=z3Cm();let b=null,d=17;for(const h of fcvHit){const q=z3Pr(c,h[1],h[2],h[3]);if(!q)continue;const r=Math.hypot(q[0]-px,q[1]-py);if(r<d){d=r;b=h;}}if(b){const p=b[4];if(b[0]==="r"){const x=fcvD[p.n];toast(`หุ่นยนต์${x[0]}: ${x[1]}`);}else toast(`แท็กซี่บิน 12 ที่นั่ง สูง ${f0(p.al)} เมตร ความเร็ว ${f0(p.v*3.6)} กม./ชม. ผู้โดยสาร${["กำลังถ่ายรูปบ้านตัวเอง","หลับตั้งแต่ขึ้น","ถามว่ากดมิเตอร์หรือยัง"][p.cv]}`);return;}}catch(x){console.error(x);}return o(px,py,e);})(z3Tap);
 /* ---------- เรือที่อู่ไทยต่อ จอดรอเข้าท่า ---------- */
 const FCVW=[[13.0905,100.8275],[13.0785,100.822],[13.066,100.8285],[13.0985,100.8165],[13.0535,100.821],[13.085,100.8085],[7.243,100.63],[7.256,100.622],[13.0705,100.8055],[13.104,100.803],[13.0575,100.8],[13.092,100.7925]].map((p,i)=>({k:"fw"+i,i,la:p[0],lo:p[1],a:.5+sfH(i,5)*.5}));
-const fcvSh=i=>{const E=S.shy&&S.shy.E[i];return E?[E[2],E[1]]:[fcvF()?[5,6,4,3,1,5,2,0,6,4,5,3][i]:i%3,SHNq[i%12]+" "+(i%7+1)];};
+const fcvSh=i=>{const E=S.shy&&S.shy.E[i];return E?[E[2],E[1]]:[i%3,SHNq[i%12]+" "+(i%7+1)];};
 SCNP.push({id:"fcw",al:"",R:()=>140,ky:o=>fcvSh(o.i).join(),ls:(kw,cx,cy)=>kw>14||!S||!S.fcv||!S.shy?[]:scnNr(FCVW,kw,cx,cy,()=>140,8,o=>o.i<fcvB()),lb:(o,kw)=>{const s=fcvSh(o.i);return kw<8?[s[1],SHTq[s[0]][1]+"ต่อในไทย",0,42]:null;},go(){},mk:o=>{const s=fcvSh(o.i),t=SHTq[s[0]];return[{m:scnG(G=>VSLT[t[0]][5](G.at(0,0,o.a),t[2],yN(),o.i))}];}});
 /* ---------- ปลากัดแสงเหนือห้าง เห็นเมื่อแว่น AR ไทยใช้ได้ ---------- */
 const fcvFh=()=>scnG(G=>{const C=vslC,c=[0x1f6fe0,0x3a9cf0,0x7a4ae0,0xe0409a,0xff7ab0].map(C),B=x=>Math.pow(Math.max(0,Math.sin(Math.pow(clamp((x+7)/14.5,0,1),.85)*3.1416)),.75),N=14,M=12,P=(i,j)=>{const x=-7+i*14.5/N,a=j/M*6.2832;return[x,Math.cos(a)*(B(x)*1.5+.12),Math.sin(a)*(B(x)*2.3+.35)];};
@@ -35451,15 +35450,14 @@ const fcvFh=()=>scnG(G=>{const C=vslC,c=[0x1f6fe0,0x3a9cf0,0x7a4ae0,0xe0409a,0xf
 SCNP.push({id:"fch",al:"",R:()=>30,ky:()=>1,ls:(kw,cx,cy)=>{if(kw>3.2||!S||!S.fcv)return[];const n=fcvH();return n?scnNr(MALL,kw,cx,cy,()=>30,4,o=>o.cc==="th"&&malOk(o)&&!malDd(o)&&MALL.indexOf(o)%Math.max(1,Math.round(24/n))===0):[];},lb:()=>null,go(){},mk:o=>{const h=(+o.h||30)+46,m=fcvFh();return[{m,dy:(g,u,t)=>{t/=1e3;const a=t*.16+o.i,r=24,s=2.3;vslIn(m,[Math.cos(a)*r,Math.sin(a)*r,h+Math.sin(t*.5)*3,s,a+1.5708+Math.sin(t*1.4)*.07,0,0,0],1);g.bindVertexArray(m.va);g.drawArraysInstanced(g.TRIANGLES,0,m.n,m.k);}}];}});
 /* ---------- การ์ดในหน้าเดิมของแต่ละเรื่อง ---------- */
 const FCVG={r:[13.7565,100.5018,.14,45],t:[13.7265,100.5335,.72,58],b:[13.08,100.822,3.4,62],h:[13.7462,100.5347,.62,62]},
-fcvC=k=>{fcvS();const F=fcvF(),x=F?null:{r:fcvR()>.004?`บนทางเท้า 100 ชีวิต เป็นหุ่นยนต์ ${f1(fcvR()*100)} ตัว`:S.fcv.p.st?"ยังไม่มีหุ่นยนต์บนทางเท้า ต้องผลิตให้ได้มากกว่านี้":"ไม่อนุญาตให้ขึ้นทางเท้า",t:S.avx&&S.avx.fl>=1?`จุดขึ้นลงเปิดแล้ว ${f0(S.avx.fl)} จุด แท็กซี่บินตามแนวถนนใหญ่`:"ยังไม่มีแท็กซี่บิน เปิดได้จากนโยบายในหน้านี้",b:fcvB()?`เรือที่ต่อในไทยจอดรอหน้าแหลมฉบังและสงขลา ${f0(fcvB())} ลำ`:"ยังไม่มีเรือลำไหนต่อเสร็จ",h:fcvH()?"ปลากัดแสงว่ายอยู่เหนือห้างใหญ่แล้ว":`เลนส์แว่น AR ต้องมีฝีมือ 35 ตอนนี้ ${f0(S.phx?S.phx.a[5]:0)}`}[k];
- return`<div class="card">${nwR(`<b>เห็นในเมืองจริง</b><p>${x||"กำลังแสดงตัวอย่างเมื่อโตเต็มที่ ไม่ใช่ของที่มีตอนนี้"}</p>`,nwB("fcvg",k+"|0","ดูตอนนี้")+" "+nwB("fcvg",k+"|1","ดูเมื่อโตเต็มที่"),0)}</div>`;};
-nwOn("fcvg",(k,i)=>{const g=FCVG[k];if(!g)return;vzS().fv=+i?1:0;try{closeSheet();}catch(e){}hesOn="";rsnGo(...g,0);toast(+i?"ตัวอย่างเมื่อโตเต็มที่":"ของที่มีตอนนี้");});
-nwOn("fcvv",()=>{const v=vzS();v.fv=v.fv===1?0:1;setTimeout(mpSheet,0);});nwOn("fcvp",(k,i)=>n27Set(FCVP,fcvS(),k,i));
-mpSheet=(o=>()=>{o();const e=document.querySelector("[data-act=mpz][data-v=rz]");if(e)e.insertAdjacentHTML("afterend",`<button class="chip" data-act="fcvv" data-v="1" aria-pressed="${fcvF()}">ตัวอย่างเมืองอนาคต</button>`);})(mpSheet);
+fcvC=k=>{fcvS();const x={r:fcvR()>.004?`บนทางเท้า 100 ชีวิต เป็นหุ่นยนต์ ${f1(fcvR()*100)} ตัว`:S.fcv.p.st?"ยังไม่มีหุ่นยนต์บนทางเท้า ต้องผลิตให้ได้มากกว่านี้":"ไม่อนุญาตให้ขึ้นทางเท้า",t:S.avx&&S.avx.fl>=1?`จุดขึ้นลงเปิดแล้ว ${f0(S.avx.fl)} จุด แท็กซี่บินตามแนวถนนใหญ่`:"ยังไม่มีแท็กซี่บิน เปิดได้จากนโยบายในหน้านี้",b:fcvB()?`เรือที่ต่อในไทยจอดรอหน้าแหลมฉบังและสงขลา ${f0(fcvB())} ลำ`:"ยังไม่มีเรือลำไหนต่อเสร็จ",h:fcvH()?"ปลากัดแสงว่ายอยู่เหนือห้างใหญ่แล้ว":`เลนส์แว่น AR ต้องมีฝีมือ 35 ตอนนี้ ${f0(S.phx?S.phx.a[5]:0)}`}[k];
+ return`<div class="card">${nwR(`<b>เห็นในเมืองจริง</b><p>${x}</p>`,nwB("fcvg",k,"ดูบนแมพ"),0)}</div>`;};
+nwOn("fcvg",k=>{const g=FCVG[k];if(!g)return;try{closeSheet();}catch(e){}hesOn="";rsnGo(...g,0);});
+nwOn("fcvp",(k,i)=>n27Set(FCVP,fcvS(),k,i));
 for(const[v,k]of[["hmrView","r"],["avxView","t"],["shyView","b"],["phxView","h"]]){const f=o=>()=>{const h=o(),c=fcvC(k)+(k==="r"?pgV(FCVP,S.fcv,"fcvp",()=>2,(a,i)=>n27E(FCVP,a,i),nwIn()):""),i=h.indexOf('<h3 class="cat"');return i<0?h+c:h.slice(0,i)+c+h.slice(i);};if(v==="avxView")avxView=f(avxView);else window[v]=f(window[v]);}
 /* ---------- ผลในเกมและข่าวครั้งแรก ---------- */
 render=(o=>(...a)=>{if(S&&S.prov)fcvS();return o(...a);})(render);
-eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{const s=fcvS(),pv=vzS().fv;vzS().fv=0;for(const[k,ok,t]of[["r",fcvR()>.01,"หุ่นยนต์ไทยเริ่มเดินส่งของบนทางเท้า คนแรกที่เจอยกมือไหว้ มันไหว้ตอบ"],["b",fcvB()>0,"เรือที่ต่อในไทยลำแรกจอดรอเข้าท่าแหลมฉบัง มองเห็นจากแผนที่"],["h",fcvH()>0,"ปลากัดแสงตัวแรกว่ายเหนือห้าง คนทั้งลานแหงนหน้าพร้อมกัน"]])if(ok&&!s.f[k]){s.f[k]=S.q;R.news.push(t);}vzS().fv=pv;}catch(e){console.error(e);}})(eraEvents);
+eraEvents=(o=>(R,a,b)=>{o(R,a,b);try{const s=fcvS();for(const[k,ok,t]of[["r",fcvR()>.01,"หุ่นยนต์ไทยเริ่มเดินส่งของบนทางเท้า คนแรกที่เจอยกมือไหว้ มันไหว้ตอบ"],["b",fcvB()>0,"เรือที่ต่อในไทยลำแรกจอดรอเข้าท่าแหลมฉบัง มองเห็นจากแผนที่"],["h",fcvH()>0,"ปลากัดแสงตัวแรกว่ายเหนือห้าง คนทั้งลานแหงนหน้าพร้อมกัน"]])if(ok&&!s.f[k]){s.f[k]=S.q;R.news.push(t);}}catch(e){console.error(e);}})(eraEvents);
 calc=(o=>()=>{const e=o();if(S.fcv&&S.hmr){e.net-=e.income*pgC(FCVP,S.fcv);e.growth+=.4*(1-Math.exp(-hmF()/600))*FCVP.st[1][S.fcv.p.st][2].k*.3;}return e;})(calc);
 
 /* พักการวาดแผนที่ระหว่างหน้าโหลด แล้ววาดครั้งเดียวเมื่อข้อมูลครบ */
